@@ -1,0 +1,361 @@
+"use client"
+
+import React, { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  ArrowRight,
+  MessageCircle,
+  CheckCircle2,
+  ShieldCheck,
+  Clock,
+  Award,
+} from 'lucide-react'
+import { SectionHeading } from './ui/SectionHeading'
+import { Reveal } from './ui/Reveal'
+import { SERVICES, PRODUCTS, IMAGES, WHATSAPP_LINK } from '../data/site'
+
+const FEATURED_SERVICES = SERVICES.slice(0, 3)
+const FEATURED_PRODUCTS = PRODUCTS.slice(0, 3)
+
+const TRUST = [
+  {
+    icon: Award,
+    label: 'Genuine Philips Parts',
+  },
+  {
+    icon: ShieldCheck,
+    label: 'Expert Fitting',
+  },
+  {
+    icon: Clock,
+    label: 'Same-Day Service',
+  },
+]
+
+const PAYMENT_IMAGES = [
+  '/images/koko pay.webp',
+  '/images/mintpay.jpg',
+  '/images/card payment 2.png'
+]
+
+export function Home() {
+  const [currentSlide, setCurrentSlide] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % PAYMENT_IMAGES.length)
+    }, 6000)
+    return () => clearInterval(timer)
+  }, [])
+
+  return (
+    <div>
+      {/* ── Hero Section ─────────────────────────────────────────── */}
+      <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-950">
+        <div className="absolute inset-0">
+          <img
+            src={IMAGES.hero}
+            alt="Sleek sports car custom headlight upgrade"
+            className="h-full w-full object-cover opacity-60"
+          />
+          <div className="absolute inset-0 bg-slate-950/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40" />
+        </div>
+
+        <div className="relative mx-auto w-full max-w-7xl px-4 pt-32 pb-20 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <motion.span
+              initial={{
+                opacity: 0,
+                y: 14,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#E11D2E]/40 bg-[#E11D2E]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#E11D2E]"
+            >
+              Nugegoda · Automotive Lighting &amp; Sound
+            </motion.span>
+
+            <motion.h1
+              initial={{
+                opacity: 0,
+                y: 22,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                delay: 0.1,
+              }}
+              className="mt-5 font-display text-6xl font-normal uppercase leading-[0.9] tracking-wider text-white sm:text-7xl md:text-8xl"
+            >
+              Upgrade Your Drive with{' '}
+              <span className="text-[#E11D2E] shadow-[#E11D2E]/40 drop-shadow-[0_0_15px_rgba(225,29,46,0.6)]">
+                Custom Lighting
+              </span>{' '}
+              &amp; Sound
+            </motion.h1>
+
+            <motion.p
+              initial={{
+                opacity: 0,
+                y: 22,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                delay: 0.2,
+              }}
+              className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300"
+            >
+              Headlight repairs, LED &amp; projector upgrades, custom lighting
+              and horn systems — professionally fitted with genuine parts. Make
+              your ride brighter, louder and bolder.
+            </motion.p>
+
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 22,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                delay: 0.3,
+              }}
+              className="mt-8 flex flex-col gap-3 sm:flex-row"
+            >
+              <Link
+                href="/services"
+                className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-[#b81422] shadow-[0_0_20px_rgba(225,29,46,0.5)]"
+              >
+                View Services
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 bg-white/5 px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white backdrop-blur transition-all hover:scale-[1.03] hover:border-[#25D366] hover:text-[#25D366]"
+              >
+                <MessageCircle className="h-5 w-5" />
+                Contact on WhatsApp
+              </a>
+            </motion.div>
+
+            <motion.ul
+              initial={{
+                opacity: 0,
+              }}
+              animate={{
+                opacity: 1,
+              }}
+              transition={{
+                delay: 0.45,
+              }}
+              className="mt-12 flex flex-wrap gap-x-6 gap-y-3"
+            >
+              {TRUST.map((t) => (
+                <li
+                  key={t.label}
+                  className="flex items-center gap-2 text-sm font-semibold text-slate-300"
+                >
+                  <t.icon className="h-4 w-4 text-[#E11D2E]" />
+                  {t.label}
+                </li>
+              ))}
+            </motion.ul>
+          </div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#E11D2E] to-transparent" />
+      </section>
+
+      {/* ── Key Services ─────────────────────────────────── */}
+      <section className="bg-slate-950 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="What We Do"
+            title="Built for Headlights, Horns & Custom Mods"
+            subtitle="From simple bulb swaps to full custom lighting builds — everything your vehicle needs to see and be heard."
+          />
+
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {FEATURED_SERVICES.map((service, i) => (
+              <Reveal key={service.title} delay={i * 0.1}>
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-900 transition-all hover:border-[#E11D2E]/50">
+                  <div className="relative h-48 overflow-hidden">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent" />
+                    <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[#E11D2E] text-white shadow-[0_0_15px_rgba(225,29,46,0.6)]">
+                      <service.icon className="h-6 w-6" />
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-display text-2xl font-normal uppercase tracking-wider text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.2} className="mt-10 text-center">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 font-sans text-sm font-bold uppercase tracking-wider text-[#E11D2E] transition-colors hover:text-white"
+            >
+              See All Services
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Featured Products ────────────────────────────── */}
+      <section className="border-y border-white/10 bg-slate-900 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="In Store Now"
+            title="Featured Products"
+            subtitle="Quality headlights, bulbs and horn systems ready for your vehicle."
+          />
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURED_PRODUCTS.map((product, i) => (
+              <Reveal key={product.name} delay={i * 0.1}>
+                <div className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 transition-all hover:border-[#E11D2E]/50">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <span className="absolute right-3 top-3 rounded-full bg-[#25D366]/20 px-3 py-1 text-xs font-semibold text-[#4ade80] ring-1 ring-inset ring-[#25D366]/40">
+                      {product.availability}
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#E11D2E]">
+                      {product.category}
+                    </span>
+                    <h3 className="mt-1 font-display text-2xl font-normal uppercase tracking-wider text-white">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                      {product.description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.2} className="mt-10 text-center">
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-2 rounded-md border border-white/20 px-6 py-3 font-sans text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-[#E11D2E] hover:text-[#E11D2E]"
+            >
+              Browse Inventory
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Payment Banner Slideshow ───────────────────────────────── */}
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900 shadow-2xl">
+            <div className="relative w-full aspect-[2.35/1] min-h-[200px] sm:min-h-[300px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentSlide}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="absolute inset-0 h-full w-full"
+                >
+                  <img
+                    src={PAYMENT_IMAGES[currentSlide]}
+                    alt="Payment Partner Banner"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Dots Navigation */}
+              <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 z-10">
+                {PAYMENT_IMAGES.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentSlide(index)}
+                    className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
+                      currentSlide === index ? 'bg-[#E11D2E] scale-125' : 'bg-white/50 hover:bg-white'
+                    }`}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ── Bottom CTA Section ───────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-slate-950 py-20 sm:py-24">
+        <div className="absolute inset-0">
+          <img
+            src={IMAGES.taillight}
+            alt="Glowing LED taillight background"
+            className="h-full w-full object-cover opacity-20"
+          />
+          <div className="absolute inset-0 bg-slate-950/85" />
+        </div>
+        <Reveal className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="font-display text-4xl font-normal uppercase leading-tight tracking-widest text-white sm:text-6xl">
+            Ready to Light Up Your Ride?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">
+            Message us on WhatsApp for a quick quote or drop by the shop in
+            Wijerama, Nugegoda.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-transform hover:scale-[1.03] shadow-[0_0_20px_rgba(37,211,102,0.4)]"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Chat on WhatsApp
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-[#E11D2E] hover:text-[#E11D2E]"
+            >
+              <CheckCircle2 className="h-5 w-5" />
+              Visit / Contact Us
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+    </div>
+  )
+}

@@ -1,0 +1,122 @@
+"use client"
+
+import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Menu, X, MessageCircle } from 'lucide-react'
+import { Logo } from './Logo'
+import { NAV_LINKS, WHATSAPP_LINK } from '../data/site'
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-white/10 bg-slate-950/90 backdrop-blur-md shadow-lg shadow-black/30'
+          : 'bg-gradient-to-b from-slate-950/80 to-transparent'
+      }`}
+    >
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" aria-label="JK Electronics home">
+          <Logo className="scale-90 sm:scale-100" />
+        </Link>
+
+        {/* Desktop Links */}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {NAV_LINKS.map((link) => {
+            const isActive = pathname === link.to
+            return (
+              <li key={link.to}>
+                <Link
+                  href={link.to}
+                  className={`relative rounded-md px-4 py-2 font-display text-lg font-normal uppercase tracking-widest transition-colors ${
+                    isActive ? 'text-white' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-[#E11D2E] shadow-[0_0_10px_rgba(225,29,46,0.8)]"
+                    />
+                  )}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{
+              height: 0,
+              opacity: 0,
+            }}
+            animate={{
+              height: 'auto',
+              opacity: 1,
+            }}
+            exit={{
+              height: 0,
+              opacity: 0,
+            }}
+            transition={{
+              duration: 0.25,
+            }}
+            className="overflow-hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-md lg:hidden"
+          >
+            <ul className="flex flex-col gap-1 px-4 py-4 sm:px-6">
+              {NAV_LINKS.map((link) => {
+                const isActive = pathname === link.to
+                return (
+                  <li key={link.to}>
+                    <Link
+                      href={link.to}
+                      className={`block rounded-md px-4 py-3 font-display text-lg font-normal uppercase tracking-widest transition-colors ${
+                        isActive
+                          ? 'bg-[#E11D2E]/15 text-white border-l-4 border-[#E11D2E]'
+                          : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                )
+              })}
+              <li className="pt-2">
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 font-display text-base font-normal uppercase tracking-widest text-white shadow-[0_0_15px_rgba(37,211,102,0.3)] hover:scale-[1.01] transition-transform"
+                >
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  Contact on WhatsApp
+                </a>
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}
