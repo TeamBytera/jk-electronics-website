@@ -46,7 +46,7 @@ export const HOURS = [
 
 export const WHATSAPP_LINK = process.env.NEXT_PUBLIC_WHATSAPP_URL || 'https://wa.me/94770383637'
 export const MAPS_DIRECTIONS_URL = process.env.NEXT_PUBLIC_MAPS_DIRECTIONS_URL || `https://maps.google.com/?q=${encodeURIComponent(BUSINESS.address)}`
-export const MAPS_EMBED_URL = process.env.NEXT_PUBLIC_MAPS_EMBED_URL || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.1685160416976!2d79.91696227464731!3d6.882998318300262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25a3a0e698379%3A0x63eb3a2bc0d8e8b0!2sHigh%20Level%20Rd%2C%20Nugegoda!5e0!3m2!1sen!2slk!4v1716000000000!5m2!1sen!2slk'
+export const MAPS_EMBED_URL = process.env.NEXT_PUBLIC_MAPS_EMBED_URL || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.287367805087!2d79.9109445!3d6.856119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25be2e99b4e1d%3A0x5c7b12bf6b7eff35!2sJK%20ELECTRONICS!5e0!3m2!1sen!2slk!4v1784224199667!5m2!1sen!2slk'
 export const FACEBOOK_LINK = process.env.NEXT_PUBLIC_FACEBOOK_URL || '#'
 export const INSTAGRAM_LINK = process.env.NEXT_PUBLIC_INSTAGRAM_URL || '#'
 export const YOUTUBE_LINK = process.env.NEXT_PUBLIC_YOUTUBE_URL || '#'

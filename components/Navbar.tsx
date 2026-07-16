@@ -20,10 +20,6 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
-
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
@@ -33,7 +29,7 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="JK Electronics home">
+        <Link href="/" aria-label="JK Electronics home" onClick={() => setOpen(false)}>
           <Logo className="scale-90 sm:scale-100" />
         </Link>
 
@@ -61,6 +57,15 @@ export function Navbar() {
             )
           })}
         </ul>
+
+        {/* Mobile Toggle Button */}
+        <button
+          onClick={() => setOpen(!open)}
+          className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-900 hover:text-white lg:hidden"
+          aria-label="Toggle navigation menu"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </nav>
 
       {/* Mobile Drawer */}
@@ -91,6 +96,7 @@ export function Navbar() {
                   <li key={link.to}>
                     <Link
                       href={link.to}
+                      onClick={() => setOpen(false)}
                       className={`block rounded-md px-4 py-3 font-display text-lg font-normal uppercase tracking-widest transition-colors ${
                         isActive
                           ? 'bg-[#E11D2E]/15 text-white border-l-4 border-[#E11D2E]'
@@ -107,6 +113,7 @@ export function Navbar() {
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 font-display text-base font-normal uppercase tracking-widest text-white shadow-[0_0_15px_rgba(37,211,102,0.3)] hover:scale-[1.01] transition-transform"
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />

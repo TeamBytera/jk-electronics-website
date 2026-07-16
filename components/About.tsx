@@ -91,7 +91,7 @@ export function About() {
               <p>
                 {BUSINESS.name} started with a simple goal — help drivers see
                 the road clearly and give their vehicles a bold, standout look.
-                Today we're a full automotive lighting, sound and electrical
+                Today we&apos;re a full automotive lighting, sound and electrical
                 shop trusted by the local community.
               </p>
               <p>
@@ -167,7 +167,7 @@ export function About() {
             Come See the Difference
           </h2>
           <p className="mx-auto mt-3 max-w-xl font-sans text-slate-400">
-            Have a project in mind? Talk to us and let's plan your upgrade.
+            Have a project in mind? Talk to us and let&apos;s plan your upgrade.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <a

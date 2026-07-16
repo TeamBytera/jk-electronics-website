@@ -19,7 +19,7 @@ export default function NotFound() {
       </h2>
 
       <p className="mt-4 max-w-md text-base text-slate-400 leading-relaxed">
-        It looks like you've gone off-road. The page you are looking for doesn't exist, has been moved, or is temporarily unavailable.
+        It looks like you&apos;ve gone off-road. The page you are looking for doesn&apos;t exist, has been moved, or is temporarily unavailable.
       </p>
 
       <div className="mt-10 flex flex-col gap-4 sm:flex-row">

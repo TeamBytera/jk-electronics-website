@@ -35,7 +35,7 @@ export function Contact() {
               Get in Touch
             </h1>
             <p className="mt-4 text-base text-slate-300 sm:text-lg">
-              The fastest way to reach us is WhatsApp — send your vehicle details and we'll reply quickly.
+              The fastest way to reach us is WhatsApp — send your vehicle details and we&apos;ll reply quickly.
             </p>
           </Reveal>
         </div>
@@ -189,10 +189,10 @@ export function Contact() {
             <div className="relative flex flex-col items-center justify-between gap-6 md:flex-row text-center md:text-left">
               <div>
                 <h3 className="font-display text-2xl font-normal uppercase tracking-wider text-white sm:text-3xl">
-                  Prefer to message? We're one tap away.
+                  Prefer to message? We&apos;re one tap away.
                 </h3>
                 <p className="mt-1.5 text-slate-400">
-                  Send us your vehicle model and what you need — we'll get right back to you.
+                  Send us your vehicle model and what you need — we&apos;ll get right back to you.
                 </p>
               </div>
               <a
