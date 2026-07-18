@@ -1,4 +1,3 @@
-import React from 'react'
 import {
   MapPin,
   Phone,
@@ -31,7 +30,7 @@ export function Contact() {
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#E11D2E]">
               — Contact
             </span>
-            <h1 className="mt-3 font-display text-5xl font-normal uppercase tracking-wider text-white sm:text-6xl md:text-7xl">
+            <h1 className="mt-3 font-display text-4xl font-semibold uppercase tracking-wider text-white sm:text-5xl md:text-6xl">
               Get in Touch
             </h1>
             <p className="mt-4 text-base text-slate-300 sm:text-lg">

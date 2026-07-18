@@ -41,7 +41,7 @@ export function Navbar() {
               <li key={link.to}>
                 <Link
                   href={link.to}
-                  className={`relative rounded-md px-4 py-2 font-display text-lg font-normal uppercase tracking-widest transition-colors ${
+                  className={`relative rounded-md px-3.5 py-1.5 font-display text-xs font-semibold uppercase tracking-widest transition-colors ${
                     isActive ? 'text-white' : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -49,7 +49,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-[#E11D2E] shadow-[0_0_10px_rgba(225,29,46,0.8)]"
+                      className="absolute inset-x-2.5 bottom-0 h-0.5 rounded-full bg-[#E11D2E] shadow-[0_0_10px_rgba(225,29,46,0.8)]"
                     />
                   )}
                 </Link>
@@ -97,7 +97,7 @@ export function Navbar() {
                     <Link
                       href={link.to}
                       onClick={() => setOpen(false)}
-                      className={`block rounded-md px-4 py-3 font-display text-lg font-normal uppercase tracking-widest transition-colors ${
+                      className={`block rounded-md px-4 py-2.5 font-display text-sm font-semibold uppercase tracking-widest transition-colors ${
                         isActive
                           ? 'bg-[#E11D2E]/15 text-white border-l-4 border-[#E11D2E]'
                           : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -114,9 +114,9 @@ export function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 font-display text-base font-normal uppercase tracking-widest text-white shadow-[0_0_15px_rgba(37,211,102,0.3)] hover:scale-[1.01] transition-transform"
+                  className="flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-widest text-white shadow-[0_0_15px_rgba(37,211,102,0.3)] hover:scale-[1.01] transition-transform"
                 >
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Contact on WhatsApp
                 </a>
               </li>

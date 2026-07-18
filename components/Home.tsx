@@ -92,7 +92,7 @@ export function Home() {
               transition={{
                 delay: 0.1,
               }}
-              className="mt-5 font-display text-6xl font-normal uppercase leading-[0.9] tracking-wider text-white sm:text-7xl md:text-8xl"
+              className="mt-5 font-display text-4xl font-semibold uppercase leading-[1.05] tracking-wider text-white sm:text-5xl md:text-6xl"
             >
               Upgrade Your Drive with{' '}
               <span className="text-[#E11D2E] shadow-[#E11D2E]/40 drop-shadow-[0_0_15px_rgba(225,29,46,0.6)]">

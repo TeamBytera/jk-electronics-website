@@ -2,6 +2,9 @@ import {
   Lightbulb,
   Zap,
   Sparkles,
+  Volume2,
+  Car,
+  Wrench,
   type LucideIcon
 } from 'lucide-react'
 
@@ -61,7 +64,9 @@ export const IMAGES = {
   projector: '/images/projector.png',
   drl: '/images/drl.png',
   garage: '/images/garage.png',
-  carAbout: '/images/car_about.png'
+  carAbout: '/images/car_about.png',
+  horns: '/images/horns.png',
+  foglamps: '/images/foglamps.png'
 }
 
 export const SERVICES: Service[] = [
@@ -82,6 +87,24 @@ export const SERVICES: Service[] = [
     description: 'Daytime running lights, angel eyes and fully custom headlight styling built to make your ride stand out.',
     image: IMAGES.drl,
     icon: Sparkles
+  },
+  {
+    title: 'HORN UPGRADES & INSTALLATION',
+    description: 'Loud, reliable dual-tone and air horn systems professionally wired and mounted for a commanding presence.',
+    image: IMAGES.horns,
+    icon: Volume2
+  },
+  {
+    title: 'FOG LAMP REPAIR & FITTING',
+    description: 'Fog lamp repairs, replacements and new installs for safer driving through rain, mist and low-light roads.',
+    image: IMAGES.foglamps,
+    icon: Car
+  },
+  {
+    title: 'SPOILER & TAIL LIGHT REPAIR',
+    description: 'Spoiler light and all-vehicle tail light diagnosis, repair and custom LED upgrades with a clean OEM finish.',
+    image: IMAGES.taillight,
+    icon: Wrench
   }
 ]
 
@@ -106,5 +129,26 @@ export const PRODUCTS: Product[] = [
     category: 'HEADLIGHTS',
     availability: 'In Stock',
     image: IMAGES.drl
+  },
+  {
+    name: 'DUAL-TONE AIR HORN SYSTEM',
+    description: 'High-decibel dual trumpet air horn kit with compressor and full wiring harness.',
+    category: 'HORNS',
+    availability: 'Limited',
+    image: IMAGES.horns
+  },
+  {
+    name: 'LED FOG LAMP SET',
+    description: 'Bright, weather-sealed LED fog lamps for improved visibility in poor conditions.',
+    category: 'LIGHTING',
+    availability: 'In Stock',
+    image: IMAGES.foglamps
+  },
+  {
+    name: 'CUSTOM LED TAIL LIGHTS',
+    description: 'Sequential and static LED tail light assemblies for a premium custom rear look.',
+    category: 'LIGHTING',
+    availability: 'Pre-Order',
+    image: IMAGES.taillight
   }
 ]

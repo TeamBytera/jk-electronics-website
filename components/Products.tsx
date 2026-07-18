@@ -1,0 +1,193 @@
+"use client"
+
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { MessageCircle, Search } from 'lucide-react'
+import { PageHeader } from './PageHeader'
+import { Reveal } from './ui/Reveal'
+import { PRODUCTS, IMAGES, WHATSAPP_LINK } from '@/data/site'
+
+const CATEGORIES = ['ALL', 'BULBS', 'HEADLIGHTS', 'HORNS', 'LIGHTING']
+
+export function Products() {
+  const [activeCategory, setActiveCategory] = useState('ALL')
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const filteredProducts = PRODUCTS.filter((product) => {
+    const matchesCategory =
+      activeCategory === 'ALL' || product.category === activeCategory
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.description.toLowerCase().includes(searchQuery.toLowerCase())
+    return matchesCategory && matchesSearch
+  })
+
+  // Function to determine availability badge styling
+  const getAvailabilityStyle = (status: string) => {
+    switch (status.toUpperCase()) {
+      case 'IN STOCK':
+        return 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
+      case 'LIMITED':
+        return 'text-amber-400 bg-amber-500/10 border border-amber-500/20'
+      case 'PRE-ORDER':
+        return 'text-rose-400 bg-rose-500/10 border border-rose-500/20'
+      default:
+        return 'text-slate-400 bg-slate-500/10 border border-slate-500/20'
+    }
+  }
+
+  return (
+    <div className="relative min-h-screen bg-slate-950 pb-20">
+      {/* Products Header */}
+      <PageHeader
+        eyebrow="INVENTORY"
+        title="PRODUCTS IN STORE"
+        subtitle="A display of the headlights, bulbs, lighting and horn systems we stock. Message us to check current pricing and fitment."
+        image={IMAGES.projector}
+      />
+
+      {/* Filter and Search Bar Section */}
+      <section className="relative z-10 py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            {/* Category Filter Tabs (Pill Buttons) */}
+            <div className="flex flex-wrap gap-2.5">
+              {CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  className={`rounded-full px-5 py-2 font-display text-xs font-normal uppercase tracking-widest transition-all ${
+                    activeCategory === category
+                      ? 'bg-[#E11D2E] text-white shadow-lg shadow-[#E11D2E]/25'
+                      : 'border border-white/10 bg-slate-950/40 text-slate-400 hover:border-white/20 hover:text-white'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Input */}
+            <div className="relative w-full max-w-md">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                <Search className="h-4 w-4" />
+              </span>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search products..."
+                className="w-full rounded-md border border-white/10 bg-slate-900/50 py-2.5 pl-10 pr-4 font-sans text-sm text-slate-200 placeholder-slate-500 outline-none transition-colors focus:border-[#E11D2E]/50 focus:ring-1 focus:ring-[#E11D2E]/30"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Products Grid Section */}
+      <section className="py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {filteredProducts.length === 0 ? (
+            <Reveal className="py-20 text-center">
+              <h3 className="font-display text-xl font-normal uppercase tracking-wider text-slate-500">
+                No Products Found
+              </h3>
+              <p className="mt-2 font-sans text-sm text-slate-600">
+                Try adjusting your search query or category filters.
+              </p>
+            </Reveal>
+          ) : (
+            <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredProducts.map((product, i) => {
+                const whatsappUrl = `https://wa.me/94770383637?text=${encodeURIComponent(
+                  `Hi JK Electronics, I'm inquiring about the "${product.name}" listed in your inventory.`
+                )}`
+
+                return (
+                  <Reveal key={product.name} delay={i * 0.05}>
+                    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-slate-900 transition-all hover:border-[#E11D2E]/30 hover:shadow-xl hover:shadow-black/50">
+                      {/* Product Image Container */}
+                      <div className="relative overflow-hidden bg-slate-950 aspect-[16/10]">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-103"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
+                        
+                        {/* Availability Badge */}
+                        <div className="absolute right-4 top-4">
+                          <span className={`rounded-full px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-wider ${getAvailabilityStyle(product.availability)}`}>
+                            {product.availability}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Product Details */}
+                      <div className="flex flex-grow flex-col p-6">
+                        {/* Category */}
+                        <span className="font-display text-xs font-semibold tracking-wider text-[#E11D2E] uppercase">
+                          {product.category}
+                        </span>
+
+                        {/* Name */}
+                        <h3 className="mt-1.5 font-display text-2xl font-normal uppercase tracking-wider text-white">
+                          {product.name}
+                        </h3>
+
+                        {/* Description */}
+                        <p className="mt-2.5 flex-grow font-sans text-sm leading-relaxed text-slate-400">
+                          {product.description}
+                        </p>
+
+                        {/* Ask About This Button */}
+                        <div className="mt-6 border-t border-white/5 pt-5">
+                          <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/10 bg-slate-950/40 py-2.5 font-display text-sm font-normal uppercase tracking-wider text-slate-300 transition-all hover:border-[#E11D2E] hover:text-white hover:bg-slate-900"
+                          >
+                            <MessageCircle className="h-4 w-4" />
+                            Ask About This
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </Reveal>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Look for Something Specific section */}
+      <section className="relative py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="mx-auto max-w-4xl rounded-2xl border border-white/5 bg-slate-900/60 p-8 text-center sm:p-10">
+              <h2 className="font-display text-2xl font-normal uppercase tracking-wider text-white sm:text-3xl">
+                LOOKING FOR SOMETHING SPECIFIC?
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl font-sans text-sm leading-relaxed text-slate-400">
+                We stock and source many more parts than shown here. Message us with your vehicle and requirement — we&apos;ll find the right fit.
+              </p>
+              <div className="mt-6">
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-md bg-[#25D366] px-6 py-3.5 font-display text-sm font-normal uppercase tracking-widest text-white shadow-lg shadow-[#25D366]/20 transition-transform hover:scale-[1.02]"
+                >
+                  <MessageCircle className="h-5 w-5 fill-white text-[#25D366]" />
+                  ENQUIRE ON WHATSAPP
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </div>
+  )
+}
