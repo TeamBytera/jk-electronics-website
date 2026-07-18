@@ -118,7 +118,7 @@ export function Services() {
             <Reveal>
               <div className="group relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900 aspect-[16/11]">
                 <img
-                  src={IMAGES.bulbs}
+                  src={IMAGES.before}
                   alt="Headlight Before Upgrade"
                   className="h-full w-full object-cover brightness-[0.45] contrast-[0.8] grayscale opacity-70 transition-transform duration-500 group-hover:scale-102"
                 />
@@ -133,7 +133,7 @@ export function Services() {
             <Reveal delay={0.1}>
               <div className="group relative overflow-hidden rounded-2xl border border-[#E11D2E] bg-slate-900 shadow-[0_0_30px_rgba(225,29,46,0.25)] aspect-[16/11]">
                 <img
-                  src={IMAGES.drl}
+                  src={IMAGES.after}
                   alt="Headlight After Upgrade"
                   className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-102"
                 />

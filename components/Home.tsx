@@ -14,6 +14,7 @@ import {
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
 import { SERVICES, PRODUCTS, IMAGES, WHATSAPP_LINK } from '../data/site'
+import { WhatsAppCTAButton } from './WhatsAppChat'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
 const FEATURED_PRODUCTS = PRODUCTS.slice(0, 3)
@@ -141,15 +142,7 @@ export function Home() {
                 View Services
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
-              <a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 bg-white/5 px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white backdrop-blur transition-all hover:scale-[1.03] hover:border-[#25D366] hover:text-[#25D366]"
-              >
-                <MessageCircle className="h-5 w-5" />
-                Contact on WhatsApp
-              </a>
+              <WhatsAppCTAButton text="Chat on WhatsApp" className="!px-7 !py-4 font-sans !font-bold" />
             </motion.div>
 
             <motion.ul
@@ -191,7 +184,7 @@ export function Home() {
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {FEATURED_SERVICES.map((service, i) => (
-              <Reveal key={service.title} delay={i * 0.1}>
+              <Reveal key={service.title} delay={i * 0.1} className="h-full">
                 <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-900 transition-all hover:border-[#E11D2E]/50">
                   <div className="relative h-48 overflow-hidden">
                     <img
@@ -239,7 +232,7 @@ export function Home() {
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURED_PRODUCTS.map((product, i) => (
-              <Reveal key={product.name} delay={i * 0.1}>
+              <Reveal key={product.name} delay={i * 0.1} className="h-full">
                 <div className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 transition-all hover:border-[#E11D2E]/50">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img
@@ -316,6 +309,68 @@ export function Home() {
             </div>
           </div>
         </Reveal>
+      </section>
+
+      {/* ── Specialized Services & Capabilities Tags Section (SEO & Scope) ── */}
+      <section className="border-t border-white/5 bg-slate-950 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="text-center">
+              <span className="font-display text-xs font-bold uppercase tracking-widest text-[#E11D2E]">
+                {"// "}Complete Capabilities
+              </span>
+              <h2 className="mt-2 font-display text-3xl font-normal uppercase tracking-wider text-white sm:text-4xl">
+                OUR SPECIALIZED LIGHTING SERVICES
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl font-sans text-sm text-slate-400">
+                From high-end European modifications to routine fuse box wiring upgrades, we provide professional lighting and sound installations for all cars, SUVs, vans, and jeeps.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* Styled Tag Cloud Grid */}
+          <div className="mt-10">
+            <Reveal delay={0.1}>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                {[
+                  "Headlight Bulbs Replacement",
+                  "Daytime Running Light Repairing",
+                  "Fog Lamp Repairing",
+                  "Fog Light Replacement",
+                  "Spoiler Light Repairing",
+                  "DRL Repairing",
+                  "Horn Replacement",
+                  "All Vehicle Tail Lamp Repairing",
+                  "Vehicle modifications",
+                  "LED Lights system",
+                  "Vehicles wiring works",
+                  "Car Lights",
+                  "Car Headlights",
+                  "Car Hood lights",
+                  "SUV Headlight replacement",
+                  "Audi Headlights",
+                  "BMW Headlights",
+                  "KIA Headlights",
+                  "Hyundai Headlights",
+                  "Xenon Headlights",
+                  "LED Xenon Headlights",
+                  "Relay",
+                  "Fuse",
+                  "Fuse Holders",
+                  "Electronics repair center",
+                  "Car/Van/Jeep/SUV & all vehicles lighting services"
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center rounded-lg border border-white/5 bg-slate-900/60 px-4 py-2 font-sans text-xs font-semibold uppercase tracking-wider text-slate-300 hover:border-[#E11D2E]/30 hover:text-white transition-all cursor-default"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
       </section>
 
       {/* ── Bottom CTA Section ───────────────────────────────────── */}

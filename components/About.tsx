@@ -142,7 +142,7 @@ export function About() {
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((value, i) => (
-              <Reveal key={value.title} delay={i * 0.08}>
+              <Reveal key={value.title} delay={i * 0.08} className="h-full">
                 <div className="h-full rounded-2xl border border-white/5 bg-slate-900 p-6 transition-colors hover:border-[#E11D2E]/50">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[#E11D2E]/10 border border-[#E11D2E]/20 text-[#E11D2E]">
                     <value.icon className="h-5 w-5" />

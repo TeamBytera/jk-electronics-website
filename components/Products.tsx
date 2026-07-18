@@ -26,13 +26,13 @@ export function Products() {
   const getAvailabilityStyle = (status: string) => {
     switch (status.toUpperCase()) {
       case 'IN STOCK':
-        return 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
+        return 'text-white bg-emerald-600/90 border border-emerald-500 backdrop-blur-sm font-semibold shadow-lg shadow-emerald-900/30'
       case 'LIMITED':
-        return 'text-amber-400 bg-amber-500/10 border border-amber-500/20'
+        return 'text-white bg-amber-600/90 border border-amber-500 backdrop-blur-sm font-semibold shadow-lg shadow-amber-900/30'
       case 'PRE-ORDER':
-        return 'text-rose-400 bg-rose-500/10 border border-rose-500/20'
+        return 'text-white bg-rose-600/90 border border-rose-500 backdrop-blur-sm font-semibold shadow-lg shadow-rose-900/30'
       default:
-        return 'text-slate-400 bg-slate-500/10 border border-slate-500/20'
+        return 'text-white bg-slate-600/90 border border-slate-500 backdrop-blur-sm font-semibold'
     }
   }
 
@@ -104,10 +104,10 @@ export function Products() {
                 )}`
 
                 return (
-                  <Reveal key={product.name} delay={i * 0.05}>
+                  <Reveal key={product.name} delay={i * 0.05} className="h-full">
                     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-slate-900 transition-all hover:border-[#E11D2E]/30 hover:shadow-xl hover:shadow-black/50">
                       {/* Product Image Container */}
-                      <div className="relative overflow-hidden bg-slate-950 aspect-[16/10]">
+                      <Link href={`/products/${product.slug}`} className="block relative overflow-hidden bg-slate-950 aspect-[16/10]">
                         <img
                           src={product.image}
                           alt={product.name}
@@ -121,7 +121,7 @@ export function Products() {
                             {product.availability}
                           </span>
                         </div>
-                      </div>
+                      </Link>
 
                       {/* Product Details */}
                       <div className="flex flex-grow flex-col p-6">
@@ -131,25 +131,33 @@ export function Products() {
                         </span>
 
                         {/* Name */}
-                        <h3 className="mt-1.5 font-display text-2xl font-normal uppercase tracking-wider text-white">
-                          {product.name}
-                        </h3>
+                        <Link href={`/products/${product.slug}`} className="hover:text-[#E11D2E] transition-colors">
+                          <h3 className="mt-1.5 font-display text-2xl font-normal uppercase tracking-wider text-white">
+                            {product.name}
+                          </h3>
+                        </Link>
 
                         {/* Description */}
                         <p className="mt-2.5 flex-grow font-sans text-sm leading-relaxed text-slate-400">
                           {product.description}
                         </p>
 
-                        {/* Ask About This Button */}
-                        <div className="mt-6 border-t border-white/5 pt-5">
+                        {/* Action Buttons */}
+                        <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/5 pt-5">
+                          <Link
+                            href={`/products/${product.slug}`}
+                            className="inline-flex items-center justify-center rounded-md border border-white/10 bg-slate-950/40 py-2.5 font-display text-xs font-semibold uppercase tracking-widest text-slate-300 transition-all hover:border-[#E11D2E] hover:text-white hover:bg-slate-900"
+                          >
+                            Details
+                          </Link>
                           <a
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/10 bg-slate-950/40 py-2.5 font-display text-sm font-normal uppercase tracking-wider text-slate-300 transition-all hover:border-[#E11D2E] hover:text-white hover:bg-slate-900"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#E11D2E]/10 border border-[#E11D2E]/20 py-2.5 font-display text-xs font-semibold uppercase tracking-widest text-[#E11D2E] transition-all hover:bg-[#E11D2E] hover:text-white"
                           >
-                            <MessageCircle className="h-4 w-4" />
-                            Ask About This
+                            <MessageCircle className="h-3.5 w-3.5" />
+                            Ask
                           </a>
                         </div>
                       </div>

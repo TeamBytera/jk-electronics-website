@@ -15,7 +15,7 @@ import {
   TEL_LINK,
   MAIL_LINK,
   FACEBOOK_LINK,
-  INSTAGRAM_LINK,
+  TIKTOK_LINK,
   YOUTUBE_LINK,
 } from '../data/site'
 
@@ -58,15 +58,15 @@ export function Footer() {
               />
             </a>
             <a
-              href={INSTAGRAM_LINK}
+              href={TIKTOK_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="TikTok"
               className="transition-transform hover:scale-110"
             >
               <img
-                src="/images/icons8-instagram-48.png"
-                alt="Instagram"
+                src="/images/icons8-tiktok-48.png"
+                alt="TikTok"
                 className="h-8 w-8 object-contain"
               />
             </a>

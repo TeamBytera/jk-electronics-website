@@ -28,6 +28,8 @@ export function Reveal({
     }
   }, [isInView, mainControls])
 
+  const isFullHeight = className.includes('h-full')
+
   return (
     <div ref={ref} className={className} style={{ position: 'relative', width }}>
       <motion.div
@@ -38,6 +40,7 @@ export function Reveal({
         initial="hidden"
         animate={mainControls}
         transition={{ duration, delay }}
+        className={isFullHeight ? 'h-full' : ''}
       >
         {children}
       </motion.div>
