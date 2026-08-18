@@ -272,10 +272,10 @@ export function Home() {
       </section>
 
       {/* ── Payment Banner Slideshow ───────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900 shadow-2xl">
-            <div className="relative w-full aspect-[2.35/1] min-h-[200px] sm:min-h-[300px]">
+            <div className="relative w-full aspect-[2.35/1] min-h-[150px] sm:min-h-[220px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentSlide}

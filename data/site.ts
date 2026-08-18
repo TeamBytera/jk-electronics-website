@@ -131,7 +131,7 @@ export const PRODUCTS: Product[] = [
     slug: 'm8-pro-led-headlight-1',
     name: 'M8 Pro LED Headlight',
     description: 'Ultra-bright 60,000LM LED headlight with a super focused beam and built-in cooling fan.',
-    longDescription: 'Experience peak night-driving visibility with the M8 Pro LED Headlight system. Engineered to produce an ultra-bright 60,000LM output, it projects a super-focused, non-glare beam pattern on the road. Features a high-speed built-in cooling fan and smart thermal management to ensure maximum bulb life and stability.',
+    longDescription: 'Light up the night like never before. The M8 Pro packs Cree LED chips into a compact, heat-resistant aluminum body — giving you a blinding-white, razor-focused beam with zero dark spots. Brighter roads. Safer nights. Better drives.',
     category: 'HEADLIGHTS',
     availability: 'In Stock',
     image: '/images/M8 Pro Headlight/HL001_IMG1.png',
@@ -144,11 +144,12 @@ export const PRODUCTS: Product[] = [
       '/images/M8 Pro Headlight/HL001_IMG6.png'
     ],
     features: [
-      'Ultra-bright 60,000LM output',
-      'Super-focused beam pattern',
-      'Built-in high-speed cooling fan',
-      '6500K Crystal White color temperature',
-      'Plug-and-play installation'
+      '60,000LM ultra-bright output',
+      'Multiple Socket Options — H1, H3, H4, H7, H11, 9005, 9006 — plug-and-play, no modification needed',
+      'Dual beam, super-focused for maximum visibility',
+      'Built-in cooling fan — stays cool, lasts long (30,000 hrs)',
+      'IP65 weatherproof rating',
+      '5-minute install, no tools headache'
     ],
     models: [
       { name: 'H1', availability: 'In Stock' },
@@ -164,16 +165,22 @@ export const PRODUCTS: Product[] = [
     slug: 'philips-xenon-standard-1',
     name: 'Philips Xenon Standard',
     description: 'Genuine Philips Xenon HID bulb delivering crisp, factory-fit white light.',
-    longDescription: 'Restore your factory HID lighting to original specifications with the Philips Xenon Standard series. Made from UV-quartz glass, it offers high-precision beam patterns and optimal color rendering. Designed for direct replacement of factory D-series Xenon systems.',
+    longDescription: 'Upgrade your ride with the brilliance of Xenon-white light. The Philips Xenon Standard delivers crisp, powerful illumination with a clean, factory-fit look - built for drivers who want reliable performance without the hassle. Trusted brand. Brighter roads. Reliable performance.',
     category: 'BULBS',
     availability: 'In Stock',
-    image: IMAGES.projector,
-    additionalImages: [IMAGES.projector, IMAGES.bulbs],
+    image: '/images/Philips Xenon standard headlight/HL002_IMG1.png',
+    additionalImages: [
+      '/images/Philips Xenon standard headlight/HL002_IMG1.png',
+      '/images/Philips Xenon standard headlight/HL002_IMG2.png',
+      '/images/Philips Xenon standard headlight/HL002_IMG3.png'
+    ],
     features: [
-      'Original Equipment Manufacturer (OEM) standard',
-      'Optimal color rendering and brightness',
-      'Highly resistant to pressure and thermal shock',
-      'Direct plug-and-play replacement'
+      'High-Intensity Xenon-white output',
+      'Multiple Socket Options — D1S/R, D2S/R, D3S/R, D4S/R, D5S, D8S — plug-and-play, no modification needed',
+      'Precise Beam Pattern for sharp visibility without glaring other drivers',
+      'Compact, Heat-Resistant Design — built to last',
+      'Weatherproof & Durable — engineered for all-condition reliability',
+      'Quick, Easy Install — no tools headache'
     ],
     models: [
       { name: 'D1S/R', availability: 'In Stock' },
@@ -188,16 +195,22 @@ export const PRODUCTS: Product[] = [
     slug: 'kaier-halogen-lamp-1',
     name: 'Kaier Halogen Lamp',
     description: 'Reliable, affordable halogen bulb with steady warm-white output.',
-    longDescription: 'A high-reliability, budget-friendly halogen replacement bulb from Kaier. Delivers a steady warm-white output matching factory headlight specifications. Made with quartz glass and high-grade filaments for extended durability.',
+    longDescription: 'Simple, dependable lighting you can count on. The Kaier Halogen Lamp delivers steady, warm-white illumination with classic reliability — a trusted choice for drivers who want proven performance at an affordable price. Classic performance. Dependable brightness. Trusted every mile.',
     category: 'BULBS',
     availability: 'In Stock',
-    image: IMAGES.bulbs,
-    additionalImages: [IMAGES.bulbs],
+    image: '/images/Kaier/HL003_IMG1.jpg',
+    additionalImages: [
+      '/images/Kaier/HL003_IMG1.jpg',
+      '/images/Kaier/HL003_IMG2.jpg',
+      '/images/Kaier/HL003_IMG3.jpg'
+    ],
     features: [
-      'Steady warm-white halogen output',
-      'UV-blocking quartz glass',
-      'Vibration-resistant filament design',
-      'Cost-effective OEM quality'
+      'Consistent, Bright Output for clear visibility on the road',
+      'Multiple Socket Options — H1, H3, H4, H7, H11, 9006 — easy, direct replacement, no modification needed',
+      'Balanced Beam Pattern for smooth, even road coverage',
+      'Durable Glass & Filament Design — built for everyday use',
+      'Weather-Resistant Construction — reliable in all conditions',
+      'Quick, Easy Install — no tools headache'
     ],
     models: [
       { name: 'H1', availability: 'In Stock' },
@@ -212,16 +225,23 @@ export const PRODUCTS: Product[] = [
     slug: 'd-series-led-headlight-1',
     name: 'D Series LED Headlight',
     description: 'LED headlight upgrade engineered as a direct replacement for factory HID systems.',
-    longDescription: 'Upgrade your outdated Xenon HID bulbs directly to high-intensity LEDs. The D Series LED Headlights connect directly to your factory ballast, eliminating complex rewiring. Offers instant startup speed and a massive increase in light coverage.',
+    longDescription: 'Experience next-level brightness with the D Series LED Headlight. Engineered as a direct upgrade for factory HID systems, it delivers crisp, powerful white light with instant startup and zero flicker — combining LED efficiency with true plug-and-play convenience. Brighter light. Instant power. Effortless upgrade.',
     category: 'HEADLIGHTS',
     availability: 'In Stock',
-    image: IMAGES.projector,
-    additionalImages: [IMAGES.projector, IMAGES.bulbs],
+    image: '/images/D Series LED Headlight/Gemini_Generated_Image_6pgime6pgime6pgi.png',
+    additionalImages: [
+      '/images/D Series LED Headlight/Gemini_Generated_Image_6pgime6pgime6pgi.png',
+      '/images/D Series LED Headlight/Gemini_Generated_Image_852ofl852ofl852o.png',
+      '/images/D Series LED Headlight/Gemini_Generated_Image_d6oy0zd6oy0zd6oy.png',
+      '/images/D Series LED Headlight/Gemini_Generated_Image_dx1tizdx1tizdx1t.png'
+    ],
     features: [
-      'Direct replacement for factory HID bulbs',
-      'Connects directly to OEM ballast',
-      'Instant-on zero warm-up time',
-      '6000K daylight-white color temperature'
+      'Ultra-Bright LED Output — sharper, whiter light than stock HID',
+      'Multiple Socket Options — D1S/R, D2S/R, D3S/R, D4S/R, D5S, D8S — plug-and-play, no modification needed',
+      'Focused Beam Pattern for maximum clarity without scattering light',
+      'Compact, Heat-Resistant Build — built-in cooling for stable performance',
+      'Weatherproof & Durable — engineered for all-condition reliability',
+      'Quick, Easy Install — no ballast changes, no tools headache'
     ],
     models: [
       { name: 'D1S/R', availability: 'In Stock' },
@@ -236,16 +256,23 @@ export const PRODUCTS: Product[] = [
     slug: 'kaier-stop-and-turn-lamp-1',
     name: 'Kaier Stop and Turn Lamp',
     description: 'Bright, instant-response bulb for brake and turn signal lighting.',
-    longDescription: 'Enhance your signaling visibility with the Kaier Stop and Turn Lamp series. Engineered for instant-on illumination, these bulbs ensure other drivers see your braking and signal indicators immediately, increasing road safety.',
+    longDescription: 'Stay visible and stay safe. The Kaier Stop and Turn Lamp delivers bright, instant signaling so drivers behind you always know your next move — a reliable upgrade for brake and turn signal performance. Signal clearly. Drive safely. Every time.',
     category: 'LIGHTING',
     availability: 'In Stock',
-    image: IMAGES.taillight,
-    additionalImages: [IMAGES.taillight],
+    image: '/images/Kaier Stop and Turn Lamp/71dm-mgdilL.jpg',
+    additionalImages: [
+      '/images/Kaier Stop and Turn Lamp/71dm-mgdilL.jpg',
+      '/images/Kaier Stop and Turn Lamp/Gemini_Generated_Image_ndc4lendc4lendc4.png',
+      '/images/Kaier Stop and Turn Lamp/Hdd3f89de91224e22bcbce93e90e355dfB.avif',
+      '/images/Kaier Stop and Turn Lamp/images.jpg'
+    ],
     features: [
-      'Instant-on signal activation',
-      'Vibrant light output',
-      'Durable, long-lasting bulb filament',
-      'Direct replacement fitment'
+      'Bright, Instant Illumination for clear brake & turn signals',
+      'S25 Socket Fitment — easy, direct replacement, no modification needed',
+      'Wide Visibility Angle for better rear recognition',
+      'Durable, Heat-Resistant Build — made for continuous use',
+      'Weather-Resistant Construction — reliable in all conditions',
+      'Quick, Easy Install — no tools headache'
     ],
     models: [
       { name: 'S25', availability: 'In Stock' }
@@ -255,16 +282,21 @@ export const PRODUCTS: Product[] = [
     slug: 'extreme-led-lighting-1',
     name: 'Extreme LED Lighting',
     description: 'High-output LED headlight series built for maximum brightness across multiple fitments.',
-    longDescription: 'Built for drivers who demand the absolute maximum brightness, the Extreme LED series utilizes specialized LED chips to project a wide, intense beam pattern. Highly efficient thermal dissipation ensures stable output.',
+    longDescription: 'Push your visibility to the extreme. The Extreme LED Lighting series delivers powerful, ultra-white illumination across a wide range of fitments — built for drivers who demand serious brightness and dependable performance. Extreme brightness. Extreme reliability.',
     category: 'LIGHTING',
     availability: 'In Stock',
-    image: IMAGES.bulbs,
-    additionalImages: [IMAGES.bulbs],
+    image: '/images/Extreme LED Light/IMG_4292.jpg',
+    additionalImages: [
+      '/images/Extreme LED Light/IMG_4292.jpg',
+      '/images/Extreme LED Light/IMG_4291.heic'
+    ],
     features: [
-      'High-intensity output',
-      'Wide light coverage pattern',
-      'Efficient heat dissipation',
-      'Dual cooling fan technology'
+      'High-Output LED Brightness for maximum road visibility',
+      'Multiple Socket Options — H4 H/L, H7, H8, H9, H11, 9005 — plug-and-play, no modification needed',
+      'Focused Beam Pattern with zero dark spots',
+      'Advanced Cooling System — stays cool under heavy use',
+      'Weatherproof & Durable — engineered for all-condition reliability',
+      'Quick, Easy Install — no tools headache'
     ],
     models: [
       { name: 'H4 H/L', availability: 'In Stock' },
@@ -279,16 +311,23 @@ export const PRODUCTS: Product[] = [
     slug: 'ai-led-headlight-1',
     name: 'AI LED Headlight',
     description: 'Compact, efficient LED headlight for strong, consistent everyday brightness.',
-    longDescription: 'The AI LED Headlight is designed with a compact footprint to fit even the tightest headlight housings. Features advanced circuitry that stabilizes voltage, delivering a clean, flicker-free beam for reliable everyday driving.',
+    longDescription: 'Smart lighting for smarter driving. The AI LED Headlight combines advanced LED technology with a compact, efficient design to deliver strong, consistent brightness for everyday driving. Smarter light. Safer drives.',
     category: 'HEADLIGHTS',
     availability: 'In Stock',
-    image: IMAGES.bulbs,
-    additionalImages: [IMAGES.bulbs],
+    image: '/images/AI LED Headlight/ai-300w-tricolor-car-headlight-bulb.jpg',
+    additionalImages: [
+      '/images/AI LED Headlight/ai-300w-tricolor-car-headlight-bulb.jpg',
+      '/images/AI LED Headlight/575588564_18087774854299045_8385981499139593366_n.jpg',
+      '/images/AI LED Headlight/580066352_18087774845299045_7894183139343839828_n.jpg',
+      '/images/AI LED Headlight/581043931_18087774863299045_1693870791092174635_n.jpg'
+    ],
     features: [
-      'Super compact design for tight spaces',
-      'Intelligent constant-current driver',
-      'Flicker-free stable light beam',
-      'Energy-efficient operation'
+      'Powerful LED Output for enhanced night visibility',
+      'H4 Socket Compatibility — plug-and-play, no modification needed',
+      'Focused Beam for clear, glare-free visibility',
+      'Compact, Heat-Resistant Design — built to last',
+      'Weather-Resistant Construction — reliable in all conditions',
+      'Quick, Easy Install — no tools headache'
     ],
     models: [
       { name: 'H4', availability: 'In Stock' }
@@ -298,16 +337,22 @@ export const PRODUCTS: Product[] = [
     slug: 'mj80-led-headlight-1',
     name: 'MJ80 LED Headlight',
     description: 'LED replacement bulb for factory HID housings with faster startup and no ballast.',
-    longDescription: 'The MJ80 is a premium retrofit solution for factory HID systems, bypassing the traditional ballasts to prevent future failure points. Features high startup speeds, crisp output, and excellent power efficiency.',
+    longDescription: 'Upgrade your factory HID housing with the MJ80 LED Headlight. Designed as a seamless D2H replacement, it delivers crisp, focused LED light with faster startup and none of the maintenance hassles of traditional HID. Brighter light. Effortless upgrade.',
     category: 'HEADLIGHTS',
     availability: 'In Stock',
-    image: IMAGES.projector,
-    additionalImages: [IMAGES.projector],
+    image: '/images/MJ80 LED Headlight/Screenshot 2026-08-07 082435.png',
+    additionalImages: [
+      '/images/MJ80 LED Headlight/Screenshot 2026-08-07 082435.png',
+      '/images/MJ80 LED Headlight/Screenshot 2026-08-07 082452.png',
+      '/images/MJ80 LED Headlight/Screenshot 2026-08-07 082520.png'
+    ],
     features: [
-      'Bypasses traditional factory ballasts',
-      'Instant light up with no delay',
-      'Highly efficient energy conversion',
-      'Premium thermal design'
+      'Ultra-Bright LED Output — brighter, whiter than stock HID',
+      'D2H Socket Compatibility — plug-and-play, no modification needed',
+      'Precise Beam Focus for sharp visibility without glare',
+      'Compact, Heat-Resistant Build — built-in cooling for stable performance',
+      'Weatherproof & Durable — engineered for all-condition reliability',
+      'Quick, Easy Install — no ballast changes, no tools headache'
     ],
     models: [
       { name: 'D2H', availability: 'In Stock' }
@@ -317,16 +362,21 @@ export const PRODUCTS: Product[] = [
     slug: 'wurth-auto-lamp-1',
     name: 'Wurth Auto Lamp',
     description: 'Dependable auto lamp for signal and auxiliary lighting from a trusted brand.',
-    longDescription: 'Wurth Auto Lamps are manufactured to the highest German quality standards. Ideal for turn signals, tail lights, and interior auxiliary lighting, offering a highly reliable and consistent burn time.',
+    longDescription: 'Trusted German engineering for your vehicle\'s essential lighting. The Wurth Auto Lamp delivers dependable, consistent brightness for signal and auxiliary lighting — built to the quality standards Wurth is known for. Trusted quality. Dependable brightness.',
     category: 'LIGHTING',
     availability: 'In Stock',
-    image: IMAGES.bulbs,
-    additionalImages: [IMAGES.bulbs],
+    image: '/images/Wurth Auto Lampe/5b5cd7a864d5783186f3ff14ceec08d2.jpg',
+    additionalImages: [
+      '/images/Wurth Auto Lampe/5b5cd7a864d5783186f3ff14ceec08d2.jpg',
+      '/images/Wurth Auto Lampe/Sdba835f866f2422fae8391e97b2604efp.jpg'
+    ],
     features: [
-      'German engineering and quality',
-      'Consistent bright light output',
-      'Long operational lifespan',
-      'Perfect fitment compliance'
+      'Consistent, Reliable Output for clear signaling',
+      'P21H Socket Fitment — easy, direct replacement, no modification needed',
+      'Even Beam Coverage for dependable visibility',
+      'Durable Glass & Filament Design — built for everyday use',
+      'Weather-Resistant Construction — reliable in all conditions',
+      'Quick, Easy Install — no tools headache'
     ],
     models: [
       { name: 'P21H', availability: 'In Stock' }
@@ -336,16 +386,21 @@ export const PRODUCTS: Product[] = [
     slug: 'deterkim-premium-automotive-lighting-1',
     name: 'Deterkim Premium Automotive Lighting',
     description: 'Premium automotive bulb built for strong, dependable brightness and durability.',
-    longDescription: 'Engineered for rugged durability, Deterkim Premium Automotive Lighting bulbs resist vehicle vibrations and harsh weather. Offers an excellent upgrade for high-beam and fog lamp applications.',
+    longDescription: 'Premium lighting, built to perform. Deterkim\'s Automotive Lighting range delivers strong, dependable brightness with a focus on quality and long-term durability — a smart upgrade for any driver. Premium quality. Reliable performance.',
     category: 'LIGHTING',
     availability: 'In Stock',
-    image: IMAGES.bulbs,
-    additionalImages: [IMAGES.bulbs],
+    image: '/images/DTK LED Headlight/IMG_4255.heic',
+    additionalImages: [
+      '/images/DTK LED Headlight/IMG_4255.heic',
+      '/images/DTK LED Headlight/IMG_4256.heic'
+    ],
     features: [
-      'Vibration and shock-resistant design',
-      'Strong focused light beam',
-      'Suitable for auxiliary and high-beam uses',
-      'Durable build materials'
+      'Strong, Reliable Brightness for clear road visibility',
+      'Multiple Socket Options — H1, H3 — easy, direct replacement, no modification needed',
+      'Balanced Beam Pattern for smooth, even road coverage',
+      'Durable, Heat-Resistant Build — made to last',
+      'Weather-Resistant Construction — reliable in all conditions',
+      'Quick, Easy Install — no tools headache'
     ],
     models: [
       { name: 'H1', availability: 'In Stock' },
@@ -356,16 +411,22 @@ export const PRODUCTS: Product[] = [
     slug: 'direct-insertion-led-light-1',
     name: 'Direct Insertion LED Light',
     description: 'Plug-and-play LED bulb for a quick, direct brightness upgrade.',
-    longDescription: 'Upgrading to LED has never been simpler. The Direct Insertion series features a true 1:1 halogen size profile, meaning no external drivers or extended back covers are needed. Fits directly into standard sockets.',
+    longDescription: 'Simple, seamless brightness. The Direct Insertion LED Light is designed for true plug-and-play installation — swap out your old bulb and enjoy sharper, whiter LED performance in minutes. Direct fit. Instant upgrade.',
     category: 'LIGHTING',
     availability: 'In Stock',
-    image: IMAGES.bulbs,
-    additionalImages: [IMAGES.bulbs],
+    image: '/images/Direct Insertion LED Light/IMG_4288.heic',
+    additionalImages: [
+      '/images/Direct Insertion LED Light/IMG_4288.heic',
+      '/images/Direct Insertion LED Light/IMG_4289.heic',
+      '/images/Direct Insertion LED Light/IMG_4290.heic'
+    ],
     features: [
-      'True 1:1 halogen size match',
-      'No external driver or wires',
-      'Direct plug-and-play socket fitment',
-      'Bright modern LED look'
+      'Bright, Efficient LED Output for improved visibility',
+      'Multiple Socket Options — H1, F — plug-and-play, no modification needed',
+      'Focused Beam Pattern with minimal glare',
+      'Compact, Heat-Resistant Design — built to last',
+      'Weatherproof & Durable — engineered for all-condition reliability',
+      'Quick, Easy Install — no tools headache'
     ],
     models: [
       { name: 'H1', availability: 'In Stock' },
