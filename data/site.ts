@@ -288,7 +288,7 @@ export const PRODUCTS: Product[] = [
     image: '/images/Extreme LED Light/IMG_4292.jpg',
     additionalImages: [
       '/images/Extreme LED Light/IMG_4292.jpg',
-      '/images/Extreme LED Light/IMG_4291.heic'
+      '/images/Extreme LED Light/IMG_4291.webp'
     ],
     features: [
       'High-Output LED Brightness for maximum road visibility',
@@ -389,10 +389,10 @@ export const PRODUCTS: Product[] = [
     longDescription: 'Premium lighting, built to perform. Deterkim\'s Automotive Lighting range delivers strong, dependable brightness with a focus on quality and long-term durability — a smart upgrade for any driver. Premium quality. Reliable performance.',
     category: 'LIGHTING',
     availability: 'In Stock',
-    image: '/images/DTK LED Headlight/IMG_4255.heic',
+    image: '/images/DTK LED Headlight/IMG_4255.webp',
     additionalImages: [
-      '/images/DTK LED Headlight/IMG_4255.heic',
-      '/images/DTK LED Headlight/IMG_4256.heic'
+      '/images/DTK LED Headlight/IMG_4255.webp',
+      '/images/DTK LED Headlight/IMG_4256.webp'
     ],
     features: [
       'Strong, Reliable Brightness for clear road visibility',
@@ -414,11 +414,11 @@ export const PRODUCTS: Product[] = [
     longDescription: 'Simple, seamless brightness. The Direct Insertion LED Light is designed for true plug-and-play installation — swap out your old bulb and enjoy sharper, whiter LED performance in minutes. Direct fit. Instant upgrade.',
     category: 'LIGHTING',
     availability: 'In Stock',
-    image: '/images/Direct Insertion LED Light/IMG_4288.heic',
+    image: '/images/Direct Insertion LED Light/IMG_4288.webp',
     additionalImages: [
-      '/images/Direct Insertion LED Light/IMG_4288.heic',
-      '/images/Direct Insertion LED Light/IMG_4289.heic',
-      '/images/Direct Insertion LED Light/IMG_4290.heic'
+      '/images/Direct Insertion LED Light/IMG_4288.webp',
+      '/images/Direct Insertion LED Light/IMG_4289.webp',
+      '/images/Direct Insertion LED Light/IMG_4290.webp'
     ],
     features: [
       'Bright, Efficient LED Output for improved visibility',

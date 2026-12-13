@@ -94,8 +94,16 @@ iPhone `.heic` photos, so convert them first.
 
 ## Deployment
 
-Every page is static, so the site can be hosted on any static or Next.js-capable host
-(for example Vercel, or Cloudflare using a Next.js static export).
+The site is built as a **static export** (`output: "export"` in `next.config.ts`):
+`npm run build` writes plain HTML, CSS and JS to `out/`.
+
+It is set up for **Cloudflare Workers** (static assets) through `wrangler.jsonc`:
+
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Build variables:** `NODE_VERSION=22` plus the `NEXT_PUBLIC_…` values above
+
+The `out/` folder can also be uploaded to any other static host.
 
 ---
 
