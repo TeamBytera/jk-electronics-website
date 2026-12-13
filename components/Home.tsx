@@ -274,6 +274,19 @@ export function Home() {
       {/* ── Payment Banner Slideshow ───────────────────────────────── */}
       <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <Reveal>
+          <div className="mb-6 text-center">
+            <span className="font-display text-xs font-bold uppercase tracking-widest text-[#E11D2E]">
+              {"// "}Payment Options
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-normal uppercase tracking-wider text-white sm:text-4xl">
+              We Accept
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl font-sans text-sm text-slate-400">
+              Pay by card, or split your bill into easy instalments with Koko and Mintpay.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal>
           <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900 shadow-2xl">
             <div className="relative w-full aspect-[2.35/1] min-h-[150px] sm:min-h-[220px]">
               <AnimatePresence mode="wait">
@@ -287,7 +300,7 @@ export function Home() {
                 >
                   <img
                     src={PAYMENT_IMAGES[currentSlide]}
-                    alt="Payment Partner Banner"
+                    alt="Accepted payment method"
                     className="h-full w-full object-cover object-center"
                   />
                 </motion.div>
