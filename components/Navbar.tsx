@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, MessageCircle } from 'lucide-react'
 import { Logo } from './Logo'
+import { SiteNotice } from './SiteNotice'
 import { NAV_LINKS, WHATSAPP_LINK } from '../data/site'
 
 export function Navbar() {
@@ -28,6 +29,7 @@ export function Navbar() {
           : 'bg-gradient-to-b from-slate-950/80 to-transparent'
       }`}
     >
+      <SiteNotice />
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" aria-label="JK Electronics home" onClick={() => setOpen(false)}>
           <Logo className="scale-90 sm:scale-100" />
