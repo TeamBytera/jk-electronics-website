@@ -9,6 +9,9 @@ const ENVIRONMENTS = {
     // Public site key from Cloudflare Turnstile (safe to publish; the secret
     // key is a Worker secret on the API).
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: '0x4AAAAAAG3cNDbhqJKX5C38',
+    // Test phone instead of the shop's real WhatsApp, so test messages never reach the shop.
+    NEXT_PUBLIC_WHATSAPP_NUMBER: '94702799991',
+    NEXT_PUBLIC_WHATSAPP_URL: 'https://wa.me/94702799991?text=Hi%20JK%20Electronics,%20I%20saw%20your%20website%20and%20I%E2%80%99m%20interested%20in%20your%20services',
   },
 }
 

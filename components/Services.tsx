@@ -6,6 +6,7 @@ import { ArrowRight, MessageCircle } from 'lucide-react'
 import { PageHeader } from './PageHeader'
 import { Reveal } from './ui/Reveal'
 import { SERVICES, IMAGES, WHATSAPP_LINK } from '@/data/site'
+import { whatsappTo } from '@/lib/whatsapp'
 
 export function Services() {
   return (
@@ -24,9 +25,9 @@ export function Services() {
           <div className="space-y-24 sm:space-y-32">
             {SERVICES.map((service, i) => {
               const isEven = i % 2 === 0
-              const whatsappUrl = `https://wa.me/94770383637?text=${encodeURIComponent(
+              const whatsappUrl = whatsappTo(
                 `Hi JK Electronics, I would like to inquire about the "${service.title}" service for my vehicle.`
-              )}`
+              )
 
               return (
                 <div
