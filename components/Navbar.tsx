@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, MessageCircle, CalendarCheck } from 'lucide-react'
 import { Logo } from './Logo'
 import { SiteNotice } from './SiteNotice'
+import { ThemeToggle } from './ThemeToggle'
 import { NAV_LINKS, WHATSAPP_LINK } from '../data/site'
 
 export function Navbar() {
@@ -59,6 +60,9 @@ export function Navbar() {
             )
           })}
           <li className="ml-2">
+            <ThemeToggle />
+          </li>
+          <li className="ml-1">
             <Link
               href="/book"
               aria-current={pathname === '/book' ? 'page' : undefined}
@@ -132,6 +136,10 @@ export function Navbar() {
                   </li>
                 )
               })}
+              <li className="flex items-center justify-between rounded-md px-4 py-2">
+                <span className="font-sans text-base font-semibold tracking-wide text-slate-300">Light / dark mode</span>
+                <ThemeToggle />
+              </li>
               <li className="pt-2">
                 <a
                   href={WHATSAPP_LINK}

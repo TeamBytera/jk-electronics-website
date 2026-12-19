@@ -1,5 +1,6 @@
 "use client"
 
+import { currentTheme } from '@/lib/theme'
 import { useEffect, useRef } from 'react'
 
 // Cloudflare Turnstile spam check. Tokens can be used once: the parent bumps
@@ -58,7 +59,7 @@ export function Turnstile({
         if (cancelled || !box.current || widget.current) return
         widget.current = ts.render(box.current, {
           sitekey: siteKey,
-          theme: 'dark',
+          theme: currentTheme(), // matches the site's light or dark mode
           callback: (t: string) => cb.current.onToken(t),
           'expired-callback': () => cb.current.onToken(null),
           'error-callback': () => {
