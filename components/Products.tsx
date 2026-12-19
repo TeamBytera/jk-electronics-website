@@ -2,20 +2,25 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { MessageCircle, Search } from 'lucide-react'
+import { ImageOff, Loader2, MessageCircle, Search } from 'lucide-react'
 import { PageHeader } from './PageHeader'
 import { Reveal } from './ui/Reveal'
-import { PRODUCTS, IMAGES, WHATSAPP_LINK } from '@/data/site'
-
-const CATEGORIES = ['ALL', 'BULBS', 'HEADLIGHTS', 'HORNS', 'LIGHTING']
+import { IMAGES, WHATSAPP_LINK } from '@/data/site'
+import { productHref, useCatalog } from '@/lib/products-api'
 
 export function Products() {
   const [activeCategory, setActiveCategory] = useState('ALL')
   const [searchQuery, setSearchQuery] = useState('')
+  const catalog = useCatalog()
+  const products = catalog.state === 'ready' ? catalog.data.products : []
+  const categories = [
+    { id: 'ALL', name: 'All' },
+    ...(catalog.state === 'ready' ? catalog.data.categories : []),
+  ]
 
-  const filteredProducts = PRODUCTS.filter((product) => {
+  const filteredProducts = products.filter((product) => {
     const matchesCategory =
-      activeCategory === 'ALL' || product.category === activeCategory
+      activeCategory === 'ALL' || product.categoryId === activeCategory
     const matchesSearch =
       product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       product.description.toLowerCase().includes(searchQuery.toLowerCase())
@@ -52,17 +57,19 @@ export function Products() {
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             {/* Category Filter Tabs (Pill Buttons) */}
             <div className="flex flex-wrap gap-2.5">
-              {CATEGORIES.map((category) => (
+              {categories.map((category) => (
                 <button
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
+                  key={category.id}
+                  type="button"
+                  aria-pressed={activeCategory === category.id}
+                  onClick={() => setActiveCategory(category.id)}
                   className={`rounded-full px-5 py-2 font-display text-xs font-normal uppercase tracking-widest transition-all ${
-                    activeCategory === category
+                    activeCategory === category.id
                       ? 'bg-[#E11D2E] text-white shadow-lg shadow-[#E11D2E]/25'
                       : 'border border-white/10 bg-slate-950/40 text-slate-400 hover:border-white/20 hover:text-white'
                   }`}
                 >
-                  {category}
+                  {category.name}
                 </button>
               ))}
             </div>
@@ -77,6 +84,7 @@ export function Products() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search products..."
+                aria-label="Search products"
                 className="w-full rounded-md border border-white/10 bg-slate-900/50 py-2.5 pl-10 pr-4 font-sans text-sm text-slate-200 placeholder-slate-500 outline-none transition-colors focus:border-[#E11D2E]/50 focus:ring-1 focus:ring-[#E11D2E]/30"
               />
             </div>
@@ -87,7 +95,20 @@ export function Products() {
       {/* Products Grid Section */}
       <section className="py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {filteredProducts.length === 0 ? (
+          {catalog.state === 'loading' ? (
+            <p className="flex items-center justify-center gap-2 py-20 font-sans text-sm text-slate-400" role="status">
+              <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Loading products…
+            </p>
+          ) : catalog.state === 'error' ? (
+            <Reveal className="py-20 text-center">
+              <h3 className="font-display text-xl font-normal uppercase tracking-wider text-slate-300">
+                Products could not be loaded
+              </h3>
+              <p className="mt-2 font-sans text-sm text-slate-500">
+                Please refresh the page, or message us on WhatsApp for what we have in stock.
+              </p>
+            </Reveal>
+          ) : filteredProducts.length === 0 ? (
             <Reveal className="py-20 text-center">
               <h3 className="font-display text-xl font-normal uppercase tracking-wider text-slate-500">
                 No Products Found
@@ -104,15 +125,22 @@ export function Products() {
                 )}`
 
                 return (
-                  <Reveal key={product.name} delay={i * 0.05} className="h-full">
+                  <Reveal key={product.slug} delay={Math.min(i, 8) * 0.05} className="h-full">
                     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-slate-900 transition-all hover:border-[#E11D2E]/30 hover:shadow-xl hover:shadow-black/50">
                       {/* Product Image Container */}
-                      <Link href={`/products/${product.slug}`} className="block relative overflow-hidden bg-slate-950 aspect-[16/10]">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-103"
-                        />
+                      <Link href={productHref(product.slug)} className="block relative overflow-hidden bg-slate-950 aspect-[16/10]">
+                        {product.image ? (
+                          <img
+                            src={product.image}
+                            alt={product.imageAlt}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-103"
+                          />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center text-slate-700">
+                            <ImageOff className="h-10 w-10" aria-hidden="true" />
+                          </span>
+                        )}
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
                         
                         {/* Availability Badge */}
@@ -131,7 +159,7 @@ export function Products() {
                         </span>
 
                         {/* Name */}
-                        <Link href={`/products/${product.slug}`} className="hover:text-[#E11D2E] transition-colors">
+                        <Link href={productHref(product.slug)} className="hover:text-[#E11D2E] transition-colors">
                           <h3 className="mt-1.5 font-display text-2xl font-normal uppercase tracking-wider text-white">
                             {product.name}
                           </h3>
@@ -141,11 +169,14 @@ export function Products() {
                         <p className="mt-2.5 flex-grow font-sans text-sm leading-relaxed text-slate-400">
                           {product.description}
                         </p>
+                        {product.price && (
+                          <p className="mt-3 font-display text-lg tracking-wider text-white">{product.price}</p>
+                        )}
 
                         {/* Action Buttons */}
                         <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/5 pt-5">
                           <Link
-                            href={`/products/${product.slug}`}
+                            href={productHref(product.slug)}
                             className="inline-flex items-center justify-center rounded-md border border-white/10 bg-slate-950/40 py-2.5 font-display text-xs font-semibold uppercase tracking-widest text-slate-300 transition-all hover:border-[#E11D2E] hover:text-white hover:bg-slate-900"
                           >
                             Details

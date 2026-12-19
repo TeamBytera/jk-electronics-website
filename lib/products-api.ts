@@ -1,0 +1,142 @@
+"use client"
+
+import { useEffect, useState } from 'react'
+import { API_BASE } from './booking-api'
+
+// Products now live in the database and are managed in the owner portal.
+// The site is a static export, so pages load them in the browser.
+
+export type ApiAvailability = 'IN_STOCK' | 'LIMITED' | 'PRE_ORDER' | 'OUT_OF_STOCK'
+type ApiImage = { url: string; alt: string }
+
+export type ApiProductCard = {
+  slug: string
+  title: string
+  category: { id: string; name: string }
+  summary: string
+  availability: ApiAvailability
+  priceMinLkr: number | null
+  priceMaxLkr: number | null
+  image: ApiImage | null
+}
+
+export type ApiProduct = Omit<ApiProductCard, 'image'> & {
+  descriptionHtml: string
+  features: string[]
+  models: { name: string; availability: ApiAvailability }[]
+  images: ApiImage[]
+}
+
+/** The shape the product components render. */
+export type CatalogProduct = {
+  slug: string
+  name: string
+  description: string
+  /** Sanitised by the API (allow-listed tags, no attributes). */
+  descriptionHtml?: string
+  category: string
+  categoryId: string
+  availability: string
+  price: string | null
+  image: string | null
+  imageAlt: string
+  additionalImages?: { src: string; alt: string }[]
+  features?: string[]
+  models?: { name: string; availability: string }[]
+}
+
+export const AVAILABILITY_LABEL: Record<ApiAvailability, string> = {
+  IN_STOCK: 'In Stock',
+  LIMITED: 'Limited',
+  PRE_ORDER: 'Pre-Order',
+  OUT_OF_STOCK: 'Out of Stock',
+}
+
+const rupees = (n: number) => `Rs. ${n.toLocaleString('en-LK')}`
+
+export function priceLabel(min: number | null, max: number | null): string | null {
+  if (min === null) return null
+  return max === null || max === min ? rupees(min) : `${rupees(min)} – ${rupees(max)}`
+}
+
+export const imageSrc = (url: string) => `${API_BASE}${url}`
+
+/** Product page address. Static export cannot pre-build pages for products added later. */
+export const productHref = (slug: string) => `/products/view?slug=${encodeURIComponent(slug)}`
+
+function fromCard(p: ApiProductCard): CatalogProduct {
+  return {
+    slug: p.slug,
+    name: p.title,
+    description: p.summary,
+    category: p.category.name,
+    categoryId: p.category.id,
+    availability: AVAILABILITY_LABEL[p.availability],
+    price: priceLabel(p.priceMinLkr, p.priceMaxLkr),
+    image: p.image ? imageSrc(p.image.url) : null,
+    imageAlt: p.image?.alt ?? p.title,
+  }
+}
+
+function fromProduct(p: ApiProduct): CatalogProduct {
+  const first = p.images[0]
+  return {
+    ...fromCard({ ...p, image: first ?? null }),
+    descriptionHtml: p.descriptionHtml,
+    additionalImages: p.images.map((i) => ({ src: imageSrc(i.url), alt: i.alt })),
+    features: p.features,
+    models: p.models.map((m) => ({ name: m.name, availability: AVAILABILITY_LABEL[m.availability] })),
+  }
+}
+
+type Load<T> = { state: 'loading' } | { state: 'error'; notFound: boolean } | { state: 'ready'; data: T }
+
+async function getJson<T>(path: string): Promise<T> {
+  if (!API_BASE) throw new Error('NO_API')
+  const res = await fetch(`${API_BASE}${path}`)
+  if (res.status === 404) throw new Error('NOT_FOUND')
+  if (!res.ok) throw new Error('FAILED')
+  return (await res.json()) as T
+}
+
+export type Catalog = { categories: { id: string; name: string }[]; products: CatalogProduct[] }
+
+export function useCatalog(): Load<Catalog> {
+  const [load, setLoad] = useState<Load<Catalog>>({ state: 'loading' })
+  useEffect(() => {
+    let live = true
+    getJson<{ categories: { id: string; name: string }[]; products: ApiProductCard[] }>('/v1/public/products').then(
+      (r) => {
+        if (!live) return
+        const products = r.products.map(fromCard)
+        // Only offer filters for categories that have something in them.
+        const used = new Set(products.map((p) => p.categoryId))
+        setLoad({ state: 'ready', data: { categories: r.categories.filter((c) => used.has(c.id)), products } })
+      },
+      () => live && setLoad({ state: 'error', notFound: false }),
+    )
+    return () => {
+      live = false
+    }
+  }, [])
+  return load
+}
+
+export function useProduct(slug: string | null): Load<CatalogProduct> {
+  const [load, setLoad] = useState<Load<CatalogProduct>>({ state: 'loading' })
+  useEffect(() => {
+    let live = true
+    if (!slug) {
+      Promise.resolve().then(() => live && setLoad({ state: 'error', notFound: true }))
+    } else {
+      getJson<ApiProduct>(`/v1/public/products/${encodeURIComponent(slug)}`).then(
+        (p) => live && setLoad({ state: 'ready', data: fromProduct(p) }),
+        (e: unknown) => live && setLoad({ state: 'error', notFound: e instanceof Error && e.message === 'NOT_FOUND' }),
+      )
+    }
+    return () => {
+      live = false
+    }
+  }, [slug])
+  return load
+}

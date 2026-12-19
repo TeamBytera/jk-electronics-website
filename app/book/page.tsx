@@ -1,0 +1,28 @@
+import type { Metadata } from 'next'
+import { PageHeader } from '@/components/PageHeader'
+import { Booking } from '@/components/Booking'
+import { IMAGES } from '@/data/site'
+
+export const metadata: Metadata = {
+  title: 'Book a Visit | JK Electronics - Wijerama, Nugegoda',
+  description:
+    'Reserve a time at JK Electronics in Wijerama, Nugegoda for headlight, LED, projector, horn and auto electrical work. Pick a day and time online and we confirm on WhatsApp.',
+}
+
+export default function BookPage() {
+  return (
+    <div className="bg-slate-950">
+      <PageHeader
+        eyebrow="Book a visit"
+        title="Reserve your time"
+        subtitle="Pick a day and a time that suits you. We'll confirm on WhatsApp before your visit."
+        image={IMAGES.garage}
+      />
+      <section className="relative pb-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Booking />
+        </div>
+      </section>
+    </div>
+  )
+}

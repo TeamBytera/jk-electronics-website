@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Static HTML export (out/) for hosting on Cloudflare Workers static assets.
+  output: "export",
 };
 
 export default nextConfig;

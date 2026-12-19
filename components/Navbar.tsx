@@ -4,8 +4,10 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, MessageCircle } from 'lucide-react'
+import { Menu, X, MessageCircle, CalendarCheck } from 'lucide-react'
 import { Logo } from './Logo'
+import { SiteNotice } from './SiteNotice'
+import { ThemeToggle } from './ThemeToggle'
 import { NAV_LINKS, WHATSAPP_LINK } from '../data/site'
 
 export function Navbar() {
@@ -28,6 +30,7 @@ export function Navbar() {
           : 'bg-gradient-to-b from-slate-950/80 to-transparent'
       }`}
     >
+      <SiteNotice />
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" aria-label="JK Electronics home" onClick={() => setOpen(false)}>
           <Logo className="scale-90 sm:scale-100" />
@@ -41,8 +44,8 @@ export function Navbar() {
               <li key={link.to}>
                 <Link
                   href={link.to}
-                  className={`relative rounded-md px-3.5 py-1.5 font-display text-xs font-semibold uppercase tracking-widest transition-colors ${
-                    isActive ? 'text-white' : 'text-slate-400 hover:text-white'
+                  className={`relative rounded-md px-4 py-2 font-sans text-[15px] font-semibold tracking-wide transition-colors ${
+                    isActive ? 'text-white' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -56,7 +59,31 @@ export function Navbar() {
               </li>
             )
           })}
+          <li className="ml-2">
+            <ThemeToggle />
+          </li>
+          <li className="ml-1">
+            <Link
+              href="/book"
+              aria-current={pathname === '/book' ? 'page' : undefined}
+              className="inline-flex items-center gap-2 rounded-md bg-[#E11D2E] px-4 py-2 font-sans text-sm font-bold uppercase tracking-wider text-white shadow-[0_0_15px_rgba(225,29,46,0.4)] transition-all hover:scale-[1.03] hover:bg-[#b81422]"
+            >
+              <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+              Book a Visit
+            </Link>
+          </li>
         </ul>
+
+        {/* Mobile: Book button stays visible next to the menu toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
+        <Link
+          href="/book"
+          onClick={() => setOpen(false)}
+          className="inline-flex items-center gap-1.5 rounded-md bg-[#E11D2E] px-3 py-2 font-sans text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(225,29,46,0.4)]"
+        >
+          <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+          Book
+        </Link>
 
         {/* Mobile Toggle Button */}
         <button
@@ -66,6 +93,7 @@ export function Navbar() {
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
+        </div>
       </nav>
 
       {/* Mobile Drawer */}
@@ -97,7 +125,7 @@ export function Navbar() {
                     <Link
                       href={link.to}
                       onClick={() => setOpen(false)}
-                      className={`block rounded-md px-4 py-2.5 font-display text-sm font-semibold uppercase tracking-widest transition-colors ${
+                      className={`block rounded-md px-4 py-3 font-sans text-base font-semibold tracking-wide transition-colors ${
                         isActive
                           ? 'bg-[#E11D2E]/15 text-white border-l-4 border-[#E11D2E]'
                           : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -108,13 +136,17 @@ export function Navbar() {
                   </li>
                 )
               })}
+              <li className="flex items-center justify-between rounded-md px-4 py-2">
+                <span className="font-sans text-base font-semibold tracking-wide text-slate-300">Light / dark mode</span>
+                <ThemeToggle />
+              </li>
               <li className="pt-2">
                 <a
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-widest text-white shadow-[0_0_15px_rgba(37,211,102,0.3)] hover:scale-[1.01] transition-transform"
+                  className="flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 font-sans text-sm font-semibold tracking-wide text-white shadow-[0_0_15px_rgba(37,211,102,0.3)] hover:scale-[1.01] transition-transform"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Contact on WhatsApp

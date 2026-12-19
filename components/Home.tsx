@@ -13,11 +13,11 @@ import {
 } from 'lucide-react'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
-import { SERVICES, PRODUCTS, IMAGES, WHATSAPP_LINK } from '../data/site'
+import { SERVICES, IMAGES, WHATSAPP_LINK } from '../data/site'
+import { productHref, useCatalog } from '@/lib/products-api'
 import { WhatsAppCTAButton } from './WhatsAppChat'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
-const FEATURED_PRODUCTS = PRODUCTS.slice(0, 3)
 
 const TRUST = [
   {
@@ -41,6 +41,9 @@ const PAYMENT_IMAGES = [
 ]
 
 export function Home() {
+  const catalog = useCatalog()
+  // The first three in the owner's chosen order (sort order in the portal).
+  const featuredProducts = catalog.state === 'ready' ? catalog.data.products.slice(0, 3) : []
   const [currentSlide, setCurrentSlide] = useState(0)
 
   useEffect(() => {
@@ -136,11 +139,17 @@ export function Home() {
               className="mt-8 flex flex-col gap-3 sm:flex-row"
             >
               <Link
-                href="/services"
+                href="/book"
                 className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-[#b81422] shadow-[0_0_20px_rgba(225,29,46,0.5)]"
               >
-                View Services
+                Book a Visit
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-[#E11D2E] hover:text-[#E11D2E]"
+              >
+                View Services
               </Link>
               <WhatsAppCTAButton text="Chat on WhatsApp" className="!px-7 !py-4 font-sans !font-bold" />
             </motion.div>
@@ -231,15 +240,18 @@ export function Home() {
             subtitle="Quality headlights, bulbs and horn systems ready for your vehicle."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURED_PRODUCTS.map((product, i) => (
-              <Reveal key={product.name} delay={i * 0.1} className="h-full">
-                <div className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 transition-all hover:border-[#E11D2E]/50">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
+            {featuredProducts.map((product, i) => (
+              <Reveal key={product.slug} delay={i * 0.1} className="h-full">
+                <Link href={productHref(product.slug)} className="group block h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 transition-all hover:border-[#E11D2E]/50">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
+                    {product.image && (
+                      <img
+                        src={product.image}
+                        alt={product.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                    )}
                     <span className="absolute right-3 top-3 rounded-full bg-[#25D366]/20 px-3 py-1 text-xs font-semibold text-[#4ade80] ring-1 ring-inset ring-[#25D366]/40">
                       {product.availability}
                     </span>
@@ -255,7 +267,7 @@ export function Home() {
                       {product.description}
                     </p>
                   </div>
-                </div>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -274,6 +286,19 @@ export function Home() {
       {/* ── Payment Banner Slideshow ───────────────────────────────── */}
       <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <Reveal>
+          <div className="mb-6 text-center">
+            <span className="font-display text-xs font-bold uppercase tracking-widest text-[#E11D2E]">
+              {"// "}Payment Options
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-normal uppercase tracking-wider text-white sm:text-4xl">
+              We Accept
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl font-sans text-sm text-slate-400">
+              Pay by card, or split your bill into easy instalments with Koko and Mintpay.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal>
           <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900 shadow-2xl">
             <div className="relative w-full aspect-[2.35/1] min-h-[150px] sm:min-h-[220px]">
               <AnimatePresence mode="wait">
@@ -287,7 +312,7 @@ export function Home() {
                 >
                   <img
                     src={PAYMENT_IMAGES[currentSlide]}
-                    alt="Payment Partner Banner"
+                    alt="Accepted payment method"
                     className="h-full w-full object-cover object-center"
                   />
                 </motion.div>
@@ -392,6 +417,12 @@ export function Home() {
             Wijerama, Nugegoda.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/book"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-transform hover:scale-[1.03] hover:bg-[#b81422] shadow-[0_0_20px_rgba(225,29,46,0.4)]"
+            >
+              Book a Visit
+            </Link>
             <a
               href={WHATSAPP_LINK}
               target="_blank"

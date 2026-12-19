@@ -163,10 +163,15 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-5 bg-slate-950/40">
-        <p className="mx-auto max-w-7xl px-4 text-center text-xs text-slate-500 sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved. ·
-          We accept CocoPay &amp; MintPay
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 text-center text-xs text-slate-500 sm:flex-row sm:justify-between sm:px-6 sm:text-left lg:px-8">
+          <p>
+            © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved. · We accept Koko &amp; Mintpay
+          </p>
+          <p>
+            Designed &amp; developed by{' '}
+            <span className="font-semibold text-slate-300">TeamBytera</span>
+          </p>
+        </div>
       </div>
     </footer>
   )
