@@ -157,6 +157,12 @@ export function Services() {
             Get professional fitting done at our workshop in Nugegoda. Message us for compatibility details.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/book"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-7 py-3.5 font-display text-base font-normal uppercase tracking-wider text-white shadow-[0_0_20px_rgba(225,29,46,0.4)] transition-transform hover:scale-[1.03] hover:bg-[#b81422]"
+            >
+              Book a Visit
+            </Link>
             <a
               href={WHATSAPP_LINK}
               target="_blank"

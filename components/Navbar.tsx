@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, MessageCircle } from 'lucide-react'
+import { Menu, X, MessageCircle, CalendarCheck } from 'lucide-react'
 import { Logo } from './Logo'
 import { SiteNotice } from './SiteNotice'
 import { NAV_LINKS, WHATSAPP_LINK } from '../data/site'
@@ -58,7 +58,28 @@ export function Navbar() {
               </li>
             )
           })}
+          <li className="ml-2">
+            <Link
+              href="/book"
+              aria-current={pathname === '/book' ? 'page' : undefined}
+              className="inline-flex items-center gap-2 rounded-md bg-[#E11D2E] px-4 py-2 font-sans text-sm font-bold uppercase tracking-wider text-white shadow-[0_0_15px_rgba(225,29,46,0.4)] transition-all hover:scale-[1.03] hover:bg-[#b81422]"
+            >
+              <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+              Book a Visit
+            </Link>
+          </li>
         </ul>
+
+        {/* Mobile: Book button stays visible next to the menu toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
+        <Link
+          href="/book"
+          onClick={() => setOpen(false)}
+          className="inline-flex items-center gap-1.5 rounded-md bg-[#E11D2E] px-3 py-2 font-sans text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(225,29,46,0.4)]"
+        >
+          <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+          Book
+        </Link>
 
         {/* Mobile Toggle Button */}
         <button
@@ -68,6 +89,7 @@ export function Navbar() {
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
+        </div>
       </nav>
 
       {/* Mobile Drawer */}

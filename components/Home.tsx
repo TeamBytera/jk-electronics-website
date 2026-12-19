@@ -136,11 +136,17 @@ export function Home() {
               className="mt-8 flex flex-col gap-3 sm:flex-row"
             >
               <Link
-                href="/services"
+                href="/book"
                 className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-[#b81422] shadow-[0_0_20px_rgba(225,29,46,0.5)]"
               >
-                View Services
+                Book a Visit
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-[#E11D2E] hover:text-[#E11D2E]"
+              >
+                View Services
               </Link>
               <WhatsAppCTAButton text="Chat on WhatsApp" className="!px-7 !py-4 font-sans !font-bold" />
             </motion.div>
@@ -405,6 +411,12 @@ export function Home() {
             Wijerama, Nugegoda.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/book"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-transform hover:scale-[1.03] hover:bg-[#b81422] shadow-[0_0_20px_rgba(225,29,46,0.4)]"
+            >
+              Book a Visit
+            </Link>
             <a
               href={WHATSAPP_LINK}
               target="_blank"
