@@ -50,9 +50,11 @@ export function SiteNotice() {
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Dismiss notice"
-          className="shrink-0 rounded p-0.5 text-white/80 hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          title="Close"
+          className="-my-1 inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-white/60 bg-white/15 px-2 font-sans text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#E11D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#E11D2E] sm:px-3"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+          <span className="hidden sm:inline">Close</span>
         </button>
       </div>
     </div>
