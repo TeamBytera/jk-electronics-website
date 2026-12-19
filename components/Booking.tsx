@@ -49,7 +49,7 @@ function StepNumber({ n }: { n: number }) {
 
 function Fallback({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-2xl border border-[#E11D2E]/30 bg-slate-900 p-6 text-center shadow-[0_0_30px_rgba(225,29,46,0.15)]">
+    <div className="mx-auto max-w-3xl rounded-2xl border border-[#E11D2E]/30 bg-slate-900 p-6 text-center shadow-[0_0_30px_rgba(225,29,46,0.15)]">
       <h2 className="font-display text-2xl font-normal uppercase tracking-wider text-white">{title}</h2>
       <p className="mx-auto mt-2 max-w-md font-sans text-sm text-slate-300">{text}</p>
       <ContactButtons />
@@ -172,7 +172,7 @@ export function Booking() {
 
   if (done) {
     return (
-      <div ref={doneRef} tabIndex={-1} className="rounded-2xl border border-[#25D366]/30 bg-slate-900 p-6 text-center outline-none sm:p-8" role="status">
+      <div ref={doneRef} tabIndex={-1} className="mx-auto max-w-3xl rounded-2xl border border-[#25D366]/30 bg-slate-900 p-6 text-center outline-none sm:p-8" role="status">
         <CheckCircle2 className="mx-auto h-12 w-12 text-[#25D366]" aria-hidden="true" />
         <h2 className="mt-3 font-display text-3xl font-normal uppercase tracking-wider text-white">Request sent</h2>
         <p className="mt-2 font-sans text-slate-300">
@@ -202,7 +202,7 @@ export function Booking() {
     ) : null
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-5">
+    <form onSubmit={onSubmit} noValidate className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2 lg:gap-6">
       {/* Step 1: date */}
       <section className={step} aria-labelledby="step-date">
         <h2 id="step-date" className={stepTitle}>
