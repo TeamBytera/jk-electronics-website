@@ -203,6 +203,8 @@ export function Booking() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2 lg:gap-6">
+      {/* Left column on large screens: when. Right column: who, then send. Each column stacks on its own so neither leaves a gap. */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:gap-6">
       {/* Step 1: date */}
       <section className={step} aria-labelledby="step-date">
         <h2 id="step-date" className={stepTitle}>
@@ -269,6 +271,9 @@ export function Booking() {
         </div>
       </section>
 
+      </div>
+
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:gap-6">
       {/* Step 3: details */}
       <section className={step} aria-labelledby="step-details">
         <h2 id="step-details" className={stepTitle}>
@@ -392,6 +397,7 @@ export function Booking() {
           </Link>
         </p>
       </section>
+      </div>
     </form>
   )
 }
