@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, MessageCircle, ArrowLeft, CheckCircle2, AlertTriangle, HelpCircle, ImageOff } from 'lucide-react'
 import type { CatalogProduct } from '@/lib/products-api'
+import { whatsappTo } from '@/lib/whatsapp'
 
 interface ProductDetailProps {
   product: CatalogProduct
@@ -64,7 +65,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
     ? `Hi JK Electronics, I am interested in purchasing the "${product.name}" - Model: "${selectedModel.name}". Please let me know the price and if I can install it at your shop.`
     : `Hi JK Electronics, I am interested in purchasing the "${product.name}". Please let me know the price and if I can install it at your shop.`
 
-  const whatsappUrl = `https://wa.me/94770383637?text=${encodeURIComponent(inquiryText)}`
+  const whatsappUrl = whatsappTo(inquiryText)
 
   return (
     <div className="relative min-h-screen bg-slate-950 pt-28 pb-20 font-sans text-slate-200">

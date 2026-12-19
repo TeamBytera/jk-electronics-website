@@ -5,5 +5,15 @@
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
+  },
+
+  "env": {
+    // STAGING: npm run deploy:staging (builds against the staging API).
+    // On its workers.dev address until the shop has a domain.
+    "staging": {
+      "name": "jk-electronics-staging",
+      "workers_dev": true,
+      "preview_urls": false
+    }
   }
 }

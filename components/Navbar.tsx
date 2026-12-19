@@ -31,9 +31,9 @@ export function Navbar() {
       }`}
     >
       <SiteNotice />
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="JK Electronics home" onClick={() => setOpen(false)}>
-          <Logo className="scale-90 sm:scale-100" />
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 min-[380px]:px-4 sm:px-6 lg:px-8">
+        <Link href="/" aria-label="JK Electronics home" onClick={() => setOpen(false)} className="min-w-0">
+          <Logo />
         </Link>
 
         {/* Desktop Links */}
@@ -75,13 +75,13 @@ export function Navbar() {
         </ul>
 
         {/* Mobile: Book button stays visible next to the menu toggle */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
         <Link
           href="/book"
           onClick={() => setOpen(false)}
-          className="inline-flex items-center gap-1.5 rounded-md bg-[#E11D2E] px-3 py-2 font-sans text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(225,29,46,0.4)]"
+          className="inline-flex items-center gap-1.5 rounded-md bg-[#E11D2E] px-2.5 py-2 font-sans text-xs min-[380px]:px-3 font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(225,29,46,0.4)]"
         >
-          <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+          <CalendarCheck className="hidden h-4 w-4 min-[380px]:block" aria-hidden="true" />
           Book
         </Link>
 

@@ -7,6 +7,7 @@ import { PageHeader } from './PageHeader'
 import { Reveal } from './ui/Reveal'
 import { IMAGES, WHATSAPP_LINK } from '@/data/site'
 import { productHref, useCatalog } from '@/lib/products-api'
+import { whatsappTo } from '@/lib/whatsapp'
 
 export function Products() {
   const [activeCategory, setActiveCategory] = useState('ALL')
@@ -120,9 +121,9 @@ export function Products() {
           ) : (
             <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((product, i) => {
-                const whatsappUrl = `https://wa.me/94770383637?text=${encodeURIComponent(
+                const whatsappUrl = whatsappTo(
                   `Hi JK Electronics, I'm inquiring about the "${product.name}" listed in your inventory.`
-                )}`
+                )
 
                 return (
                   <Reveal key={product.slug} delay={Math.min(i, 8) * 0.05} className="h-full">
