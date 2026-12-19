@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process'
 
 const ENVIRONMENTS = {
   staging: {
-    NEXT_PUBLIC_API_BASE_URL: 'https://jk-electronics-api-staging.SUBDOMAIN.workers.dev',
+    NEXT_PUBLIC_API_BASE_URL: 'https://jk-electronics-api-staging.isuripabasara2020.workers.dev',
     // Public site key from Cloudflare Turnstile (safe to publish; the secret
     // key is a Worker secret on the API).
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'TURNSTILE_SITE_KEY',
@@ -18,7 +18,7 @@ if (!vars) {
   console.error(`Usage: node scripts/build-for.mjs <${Object.keys(ENVIRONMENTS).join('|')}>`)
   process.exit(1)
 }
-const placeholders = Object.entries(vars).filter(([, v]) => /SUBDOMAIN|TURNSTILE_SITE_KEY/.test(v))
+const placeholders = Object.entries(vars).filter(([, v]) => /^TURNSTILE_SITE_KEY$/.test(v))
 if (placeholders.length > 0) {
   console.error(`Fill in scripts/build-for.mjs first: ${placeholders.map(([k]) => k).join(', ')}`)
   process.exit(1)
