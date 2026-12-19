@@ -202,9 +202,9 @@ export function Booking() {
     ) : null
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2 lg:gap-6">
-      {/* Left column on large screens: when. Right column: who, then send. Each column stacks on its own so neither leaves a gap. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:gap-6">
+    <form onSubmit={onSubmit} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-6">
+      {/* Left column on large screens: when. Right column: who, then send. Each column stacks on its own, and the last card in each grows so both columns end on the same line. */}
+      <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
       {/* Step 1: date */}
       <section className={step} aria-labelledby="step-date">
         <h2 id="step-date" className={stepTitle}>
@@ -214,7 +214,7 @@ export function Booking() {
       </section>
 
       {/* Step 2: time */}
-      <section className={step} aria-labelledby="step-time">
+      <section className={`${step} lg:flex-1`} aria-labelledby="step-time">
         <h2 id="step-time" className={stepTitle}>
           <StepNumber n={2} /> Pick a time
         </h2>
@@ -273,7 +273,7 @@ export function Booking() {
 
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:gap-6">
+      <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
       {/* Step 3: details */}
       <section className={step} aria-labelledby="step-details">
         <h2 id="step-details" className={stepTitle}>
@@ -336,7 +336,7 @@ export function Booking() {
       </section>
 
       {/* Submit */}
-      <section className={step} aria-label="Send request">
+      <section className={`${step} lg:flex lg:flex-1 lg:flex-col lg:justify-center`} aria-label="Send request">
         {chosen ? (
           <p className="flex items-center gap-2 font-sans text-sm text-slate-200">
             <CalendarCheck className="h-4 w-4 text-[#E11D2E]" aria-hidden="true" />
