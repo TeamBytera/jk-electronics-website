@@ -10,7 +10,6 @@ import {
   BookingError,
   colomboToday,
   createBooking,
-  dateParts,
   getAvailability,
   longDate,
   timeLabel,
@@ -19,10 +18,11 @@ import {
   type Slot,
 } from '@/lib/booking-api'
 import { Turnstile } from './Turnstile'
+import { DateCalendar } from './DateCalendar'
 
-// How far ahead the date strip goes. The API enforces the real limit
+// How far ahead the calendar opens. The API enforces the real limit
 // (max_days_ahead setting, 30 by default) and marks later slots TOO_FAR.
-const DAYS_SHOWN = 31
+const DAYS_AHEAD = 30
 
 const SLOT_NOTE: Record<Slot['status'], string> = {
   AVAILABLE: '',
@@ -84,7 +84,7 @@ function ContactButtons() {
 
 export function Booking() {
   const today = useMemo(() => colomboToday(), [])
-  const days = useMemo(() => Array.from({ length: DAYS_SHOWN }, (_, i) => addDays(today, i)), [today])
+  const lastDay = useMemo(() => addDays(today, DAYS_AHEAD), [today])
 
   const [date, setDate] = useState(today)
   const [slots, setSlots] = useState<Slot[] | null>(null)
@@ -208,31 +208,7 @@ export function Booking() {
         <h2 id="step-date" className={stepTitle}>
           <StepNumber n={1} /> Pick a day
         </h2>
-        <div role="radiogroup" aria-labelledby="step-date" className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-2">
-          {days.map((d) => {
-            const p = dateParts(d)
-            const active = d === date
-            return (
-              <button
-                key={d}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                aria-label={longDate(d)}
-                onClick={() => pickDate(d)}
-                className={`flex w-16 shrink-0 flex-col items-center rounded-xl border px-2 py-2.5 font-sans transition-colors ${
-                  active
-                    ? 'border-[#E11D2E] bg-[#E11D2E] text-white shadow-[0_0_15px_rgba(225,29,46,0.35)]'
-                    : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/25 hover:text-white'
-                }`}
-              >
-                <span className="text-[11px] font-bold uppercase tracking-wider">{d === today ? 'Today' : p.weekday}</span>
-                <span className="font-display text-2xl leading-tight">{p.day}</span>
-                <span className="text-[11px] uppercase">{p.month}</span>
-              </button>
-            )
-          })}
-        </div>
+        <DateCalendar first={today} last={lastDay} value={date} onChange={pickDate} labelledBy="step-date" />
       </section>
 
       {/* Step 2: time */}
