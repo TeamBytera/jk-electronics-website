@@ -35,12 +35,15 @@ export function DateCalendar({
   value,
   onChange,
   labelledBy,
+  closed,
 }: {
   first: string
   last: string
   value: string
   onChange: (date: string) => void
   labelledBy: string
+  /** Days the shop has closed (holidays): shown but not selectable. */
+  closed?: ReadonlySet<string>
 }) {
   const [month, setMonth] = useState(monthOf(value))
   const grid = useRef<HTMLDivElement>(null)
@@ -48,13 +51,16 @@ export function DateCalendar({
   const canPrev = month > monthOf(first)
   const canNext = month < monthOf(last)
   const inRange = (d: string) => d >= first && d <= last
+  const isClosed = (d: string) => closed?.has(d) ?? false
 
   // Arrow keys move between days (and across months), like a native date picker.
   function onKeyDown(e: KeyboardEvent<HTMLButtonElement>, date: string) {
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]
     if (step === undefined) return
     e.preventDefault()
-    const next = addDays(date, step)
+    let next = addDays(date, step)
+    // Skip closed days, so the arrow keys land on a day that can be picked.
+    while (inRange(next) && isClosed(next)) next = addDays(next, step)
     if (!inRange(next)) return
     onChange(next)
     if (monthOf(next) !== month) setMonth(monthOf(next))
@@ -89,7 +95,8 @@ export function DateCalendar({
         {monthCells(month).map((d, i) => {
           if (!d) return <span key={`pad-${String(i)}`} />
           const selected = d === value
-          const enabled = inRange(d)
+          const shut = inRange(d) && isClosed(d)
+          const enabled = inRange(d) && !shut
           const isToday = d === first
           // Roving focus: only the selected day (or the first open day) is tabbable.
           const tabbable = selected || (!monthCells(month).includes(value) && d === (inRange(`${month}-01`) ? `${month}-01` : first))
@@ -100,7 +107,7 @@ export function DateCalendar({
               role="radio"
               data-date={d}
               aria-checked={selected}
-              aria-label={`${longDate(d)}${isToday ? ', today' : ''}${enabled ? '' : ', not available'}`}
+              aria-label={`${longDate(d)}${isToday ? ', today' : ''}${shut ? ', closed' : enabled ? '' : ', not available'}`}
               disabled={!enabled}
               tabIndex={tabbable ? 0 : -1}
               onClick={() => onChange(d)}
@@ -110,10 +117,15 @@ export function DateCalendar({
                   ? 'border-[#E11D2E] bg-[#E11D2E] text-white shadow-[0_0_15px_rgba(225,29,46,0.4)]'
                   : enabled
                     ? 'border-white/10 bg-slate-950 text-slate-100 hover:border-white/30 hover:text-white'
-                    : 'cursor-not-allowed border-transparent text-slate-700'
+                    : shut
+                      ? 'cursor-not-allowed border-dashed border-white/15 text-slate-500'
+                      : 'cursor-not-allowed border-transparent text-slate-700'
               }`}
             >
               {Number(d.slice(8))}
+              {shut && !isToday && (
+                <span className="mt-0.5 font-sans text-[9px] font-bold uppercase tracking-wider text-slate-500 ">Closed</span>
+              )}
               {isToday && (
                 <span className={`mt-0.5 font-sans text-[9px] font-bold uppercase tracking-wider ${selected ? 'text-white' : 'text-[#E11D2E]'}`}>
                   Today

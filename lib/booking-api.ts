@@ -4,7 +4,7 @@ export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? '').replace(/\/
 export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ''
 export const BOOKING_ENABLED = API_BASE !== '' && TURNSTILE_SITE_KEY !== ''
 
-export type SlotStatus = 'AVAILABLE' | 'PAST' | 'TOO_SOON' | 'TOO_FAR' | 'BOOKED'
+export type SlotStatus = 'AVAILABLE' | 'PAST' | 'TOO_SOON' | 'TOO_FAR' | 'BOOKED' | 'CLOSED'
 export type Slot = { start: string; end: string; available: boolean; status: SlotStatus }
 
 export type BookingRequest = {
@@ -60,6 +60,11 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function getAvailability(date: string) {
   return call<{ date: string; slots: Slot[] }>(`/v1/public/availability?date=${encodeURIComponent(date)}`)
+}
+
+/** Whole days the shop has closed (holidays), so the calendar can grey them out. */
+export function getClosedDates() {
+  return call<{ from: string; to: string; dates: string[] }>('/v1/public/closed-dates')
 }
 
 export function createBooking(body: BookingRequest) {

@@ -11,6 +11,7 @@ import {
   colomboToday,
   createBooking,
   getAvailability,
+  getClosedDates,
   longDate,
   timeLabel,
   TURNSTILE_SITE_KEY,
@@ -30,6 +31,7 @@ const SLOT_NOTE: Record<Slot['status'], string> = {
   PAST: 'Passed',
   TOO_SOON: 'Too soon',
   TOO_FAR: 'Not open yet',
+  CLOSED: 'Closed',
 }
 
 const input =
@@ -87,6 +89,7 @@ export function Booking() {
   const lastDay = useMemo(() => addDays(today, DAYS_AHEAD), [today])
 
   const [date, setDate] = useState(today)
+  const [closedDays, setClosedDays] = useState<ReadonlySet<string>>(() => new Set())
   const [slots, setSlots] = useState<Slot[] | null>(null)
   const [slotsError, setSlotsError] = useState<string | null>(null)
   const [startTime, setStartTime] = useState('')
@@ -105,6 +108,29 @@ export function Booking() {
   const [done, setDone] = useState<BookingCreated | null>(null)
   const errorRef = useRef<HTMLDivElement>(null)
   const doneRef = useRef<HTMLDivElement>(null)
+
+  // Holidays and other closed days, greyed out in the calendar. If today is
+  // closed, start on the next open day. A failure here is harmless: closed
+  // days then show their times as "Closed" instead.
+  useEffect(() => {
+    if (!BOOKING_ENABLED) return
+    let live = true
+    getClosedDates().then(
+      (r) => {
+        if (!live) return
+        const set = new Set(r.dates)
+        setClosedDays(set)
+        let open = today
+        while (set.has(open) && open < lastDay) open = addDays(open, 1)
+        // Only move the customer if they are still on the starting day.
+        setDate((d) => (d === today ? open : d))
+      },
+      () => undefined,
+    )
+    return () => {
+      live = false
+    }
+  }, [today, lastDay])
 
   useEffect(() => {
     if (!BOOKING_ENABLED) return
@@ -210,7 +236,7 @@ export function Booking() {
         <h2 id="step-date" className={stepTitle}>
           <StepNumber n={1} /> Pick a day
         </h2>
-        <DateCalendar first={today} last={lastDay} value={date} onChange={pickDate} labelledBy="step-date" />
+        <DateCalendar first={today} last={lastDay} value={date} onChange={pickDate} labelledBy="step-date" closed={closedDays} />
       </section>
 
       {/* Step 2: time */}
