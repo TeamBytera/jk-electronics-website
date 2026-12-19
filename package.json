@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy:staging": "node scripts/build-for.mjs staging && npx wrangler deploy --env staging"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
