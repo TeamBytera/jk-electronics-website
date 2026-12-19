@@ -13,11 +13,11 @@ import {
 } from 'lucide-react'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
-import { SERVICES, PRODUCTS, IMAGES, WHATSAPP_LINK } from '../data/site'
+import { SERVICES, IMAGES, WHATSAPP_LINK } from '../data/site'
+import { productHref, useCatalog } from '@/lib/products-api'
 import { WhatsAppCTAButton } from './WhatsAppChat'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
-const FEATURED_PRODUCTS = PRODUCTS.slice(0, 3)
 
 const TRUST = [
   {
@@ -41,6 +41,9 @@ const PAYMENT_IMAGES = [
 ]
 
 export function Home() {
+  const catalog = useCatalog()
+  // The first three in the owner's chosen order (sort order in the portal).
+  const featuredProducts = catalog.state === 'ready' ? catalog.data.products.slice(0, 3) : []
   const [currentSlide, setCurrentSlide] = useState(0)
 
   useEffect(() => {
@@ -237,15 +240,18 @@ export function Home() {
             subtitle="Quality headlights, bulbs and horn systems ready for your vehicle."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURED_PRODUCTS.map((product, i) => (
-              <Reveal key={product.name} delay={i * 0.1} className="h-full">
-                <div className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 transition-all hover:border-[#E11D2E]/50">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
+            {featuredProducts.map((product, i) => (
+              <Reveal key={product.slug} delay={i * 0.1} className="h-full">
+                <Link href={productHref(product.slug)} className="group block h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 transition-all hover:border-[#E11D2E]/50">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
+                    {product.image && (
+                      <img
+                        src={product.image}
+                        alt={product.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                    )}
                     <span className="absolute right-3 top-3 rounded-full bg-[#25D366]/20 px-3 py-1 text-xs font-semibold text-[#4ade80] ring-1 ring-inset ring-[#25D366]/40">
                       {product.availability}
                     </span>
@@ -261,7 +267,7 @@ export function Home() {
                       {product.description}
                     </p>
                   </div>
-                </div>
+                </Link>
               </Reveal>
             ))}
           </div>

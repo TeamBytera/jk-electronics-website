@@ -2,30 +2,25 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight, MessageCircle, ArrowLeft, CheckCircle2, AlertTriangle, HelpCircle } from 'lucide-react'
-import { Product } from '@/data/site'
+import { ChevronLeft, ChevronRight, MessageCircle, ArrowLeft, CheckCircle2, AlertTriangle, HelpCircle, ImageOff } from 'lucide-react'
+import type { CatalogProduct } from '@/lib/products-api'
 
 interface ProductDetailProps {
-  product: Product
+  product: CatalogProduct
 }
 
 export function ProductDetail({ product }: ProductDetailProps) {
-  // State for active gallery image
-  const images = product.additionalImages || [product.image]
-  const [activeImage, setActiveImage] = useState(images[0])
+  // Gallery: every photo, or the cover alone.
+  const images = product.additionalImages?.length
+    ? product.additionalImages
+    : product.image
+      ? [{ src: product.image, alt: product.imageAlt }]
+      : []
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeImage = images[activeIndex] ?? images[0]
 
-  // Navigation handlers
-  const handlePrevImage = () => {
-    const currentIndex = images.indexOf(activeImage)
-    const prevIndex = (currentIndex - 1 + images.length) % images.length
-    setActiveImage(images[prevIndex])
-  }
-
-  const handleNextImage = () => {
-    const currentIndex = images.indexOf(activeImage)
-    const nextIndex = (currentIndex + 1) % images.length
-    setActiveImage(images[nextIndex])
-  }
+  const handlePrevImage = () => setActiveIndex((i) => (i - 1 + images.length) % images.length)
+  const handleNextImage = () => setActiveIndex((i) => (i + 1) % images.length)
 
   // State for selected sub-model (defaults to first model if available)
   const models = product.models || []
@@ -99,11 +94,17 @@ export function ProductDetail({ product }: ProductDetailProps) {
           <div className="lg:col-span-7 space-y-4">
             {/* Main Image Container */}
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900 aspect-[4/3] shadow-2xl group">
-              <img
-                src={activeImage}
-                alt={product.name}
-                className="h-full w-full object-cover opacity-90 transition-all duration-300"
-              />
+              {activeImage ? (
+                <img
+                  src={activeImage.src}
+                  alt={activeImage.alt || product.name}
+                  className="h-full w-full object-cover opacity-90 transition-all duration-300"
+                />
+              ) : (
+                <span className="flex h-full w-full items-center justify-center text-slate-700">
+                  <ImageOff className="h-12 w-12" aria-hidden="true" />
+                </span>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
 
               {/* Navigation Arrows */}
@@ -132,15 +133,18 @@ export function ProductDetail({ product }: ProductDetailProps) {
               <div className="grid grid-cols-4 gap-3">
                 {images.map((img, idx) => (
                   <button
-                    key={idx}
-                    onClick={() => setActiveImage(img)}
+                    key={img.src}
+                    type="button"
+                    aria-label={`Show photo ${idx + 1}`}
+                    aria-pressed={activeIndex === idx}
+                    onClick={() => setActiveIndex(idx)}
                     className={`relative overflow-hidden rounded-xl border aspect-[4/3] bg-slate-900 transition-all ${
-                      activeImage === img
+                      activeIndex === idx
                         ? 'border-[#E11D2E] scale-[0.98] ring-1 ring-[#E11D2E]/50'
                         : 'border-white/5 hover:border-white/20'
                     }`}
                   >
-                    <img src={img} alt={`thumbnail-${idx}`} className="h-full w-full object-cover" />
+                    <img src={img.src} alt="" loading="lazy" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -163,10 +167,15 @@ export function ProductDetail({ product }: ProductDetailProps) {
               {/* Descriptions */}
               <div className="mt-6 space-y-4 text-slate-400 text-sm leading-relaxed sm:text-base">
                 <p>{product.description}</p>
-                {product.longDescription && (
-                  <p className="border-t border-white/5 pt-4 text-xs sm:text-sm text-slate-500">
-                    {product.longDescription}
-                  </p>
+                {product.price && (
+                  <p className="font-display text-2xl tracking-wider text-white">{product.price}</p>
+                )}
+                {product.descriptionHtml && (
+                  // Safe to insert: the API keeps only a few formatting tags, without attributes.
+                  <div
+                    className="space-y-3 border-t border-white/5 pt-4 text-xs text-slate-400 sm:text-sm [&_h3]:font-display [&_h3]:text-base [&_h3]:uppercase [&_h3]:tracking-wider [&_h3]:text-white [&_li]:ml-5 [&_ol]:list-decimal [&_strong]:text-slate-200 [&_ul]:list-disc"
+                    dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
+                  />
                 )}
               </div>
 
