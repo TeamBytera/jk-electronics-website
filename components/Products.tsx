@@ -142,7 +142,6 @@ export function Products() {
                             <ImageOff className="h-10 w-10" aria-hidden="true" />
                           </span>
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
                         
                         {/* Availability Badge */}
                         <div className="absolute right-4 top-4">

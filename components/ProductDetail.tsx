@@ -99,14 +99,13 @@ export function ProductDetail({ product }: ProductDetailProps) {
                 <img
                   src={activeImage.src}
                   alt={activeImage.alt || product.name}
-                  className="h-full w-full object-cover opacity-90 transition-all duration-300"
+                  className="h-full w-full object-cover transition-all duration-300"
                 />
               ) : (
                 <span className="flex h-full w-full items-center justify-center text-slate-700">
                   <ImageOff className="h-12 w-12" aria-hidden="true" />
                 </span>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
 
               {/* Navigation Arrows */}
               {images.length > 1 && (
