@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { CalendarCheck, CheckCircle2, Clock, Loader2, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
+import { CalendarCheck, CheckCircle2, Clock, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import { BUSINESS, TEL_LINK, WHATSAPP_LINK } from '@/data/site'
 import {
   addDays,
@@ -20,6 +20,7 @@ import {
 } from '@/lib/booking-api'
 import { Turnstile } from './Turnstile'
 import { DateCalendar } from './DateCalendar'
+import { JKSpinner } from './JKSpinner'
 
 // How far ahead the calendar opens. The API enforces the real limit
 // (max_days_ahead setting, 30 by default) and marks later slots TOO_FAR.
@@ -104,6 +105,7 @@ export function Booking() {
   const [turnstileFailed, setTurnstileFailed] = useState(false)
 
   const [submitting, setSubmitting] = useState(false)
+  const inFlight = useRef(false) // blocks a second click or Enter before React re-renders
   const [error, setError] = useState<BookingError | null>(null)
   const [done, setDone] = useState<BookingCreated | null>(null)
   const errorRef = useRef<HTMLDivElement>(null)
@@ -156,13 +158,21 @@ export function Booking() {
     setDate(d)
     setSlots(null)
     setStartTime('')
+    setReload((n) => n + 1) // also refetch when the same day is picked again
   }, [])
+
+  const retrySlots = () => {
+    setSlots(null)
+    setSlotsError(null)
+    setReload((n) => n + 1)
+  }
 
   const chosen = slots?.find((s) => s.start === startTime && s.available) ?? null
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
-    if (submitting || !chosen || !token) return
+    if (inFlight.current || !chosen || !token) return
+    inFlight.current = true
     setSubmitting(true)
     setError(null)
     try {
@@ -187,6 +197,7 @@ export function Booking() {
       }
       requestAnimationFrame(() => errorRef.current?.focus())
     } finally {
+      inFlight.current = false
       setSubmitting(false)
       setTurnstileReset((n) => n + 1) // tokens are single-use
     }
@@ -228,7 +239,7 @@ export function Booking() {
     ) : null
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-6">
+    <form onSubmit={onSubmit} noValidate aria-busy={submitting} className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-6">
       {/* Left column on large screens: when. Right column: who, then send. Each column stacks on its own, and the last card in each grows so both columns end on the same line. */}
       <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
       {/* Step 1: date */}
@@ -249,13 +260,13 @@ export function Booking() {
         </p>
         <div aria-live="polite" className="mt-4">
           {slots === null ? (
-            <p className="flex items-center gap-2 font-sans text-sm text-slate-400">
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Loading times…
+            <p className="flex flex-col items-center gap-3 py-6 font-sans text-sm text-slate-400">
+              <JKSpinner size="md" label={null} /> Loading times…
             </p>
           ) : slotsError ? (
             <div className="font-sans text-sm text-red-300">
               {slotsError}{' '}
-              <button type="button" onClick={() => setReload((n) => n + 1)} className="font-semibold text-white underline underline-offset-2">
+              <button type="button" onClick={retrySlots} className="font-semibold text-white underline underline-offset-2">
                 Try again
               </button>
             </div>
@@ -406,16 +417,21 @@ export function Booking() {
         <button
           type="submit"
           disabled={submitting || !chosen || !token}
-          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-6 py-4 font-display text-base font-normal uppercase tracking-widest text-white shadow-[0_0_20px_rgba(225,29,46,0.35)] transition-all enabled:hover:scale-[1.01] enabled:hover:bg-[#b81422] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+          className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-6 py-4 font-display text-base font-normal uppercase tracking-widest text-white shadow-[0_0_20px_rgba(225,29,46,0.35)] transition-all enabled:hover:scale-[1.01] enabled:hover:bg-[#b81422] disabled:cursor-not-allowed disabled:shadow-none ${
+            submitting ? 'disabled:opacity-90' : 'disabled:opacity-40'
+          }`}
         >
           {submitting ? (
             <>
-              <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Sending…
+              <JKSpinner size="sm" label={null} /> Processing…
             </>
           ) : (
             'Request this time'
           )}
         </button>
+        <span role="status" className="sr-only">
+          {submitting ? 'Processing your request' : ''}
+        </span>
         <p className="mt-3 text-center font-sans text-xs text-slate-500">
           Prefer to talk?{' '}
           <Link href="/contact" className="text-slate-300 underline underline-offset-2 hover:text-white">
