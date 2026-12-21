@@ -53,7 +53,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const d = body.error?.details
   const message =
     res.status === 429
-      ? 'Too many attempts. Please wait a minute and try again.'
+      ? 'Too many requests. Please wait a minute and try again.'
       : (body.error?.message ?? 'Something went wrong. Please try again.')
   throw new BookingError(res.status, message, d?.reason, d?.fields, d?.slots)
 }
