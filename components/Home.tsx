@@ -16,6 +16,7 @@ import { Reveal } from './ui/Reveal'
 import { SERVICES, IMAGES, WHATSAPP_LINK } from '../data/site'
 import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
 import { WhatsAppCTAButton } from './WhatsAppChat'
+import styles from './HomeHero.module.css'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
 
@@ -57,19 +58,15 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
     <div>
       {/* ── Hero Section ─────────────────────────────────────────── */}
       <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-950">
-        <div className="absolute inset-0">
+        <div className={styles.scene}>
           <img
             src={IMAGES.hero}
-            alt="JK Electronics banner with a car, headlight bulbs and the list of services"
+            alt="White car with bright LED headlights, a headlight and a tail light being repaired, and Philips headlight bulbs"
             fetchPriority="high"
-            className="h-full w-full object-cover opacity-60"
           />
-          <div className="absolute inset-0 bg-slate-950/70" />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40" />
         </div>
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 pt-32 pb-20 sm:px-6 lg:px-8">
+        <div className={`relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 ${styles.content}`}>
           <div className="max-w-2xl">
             <motion.span
               initial={{
@@ -148,7 +145,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-[#E11D2E] hover:text-[#E11D2E]"
+                className="inline-flex items-center justify-center gap-2 stay-dark rounded-md bg-[#1D4ED8] px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(29,78,216,0.45)] transition-all hover:scale-[1.03] hover:bg-[#1E40AF]"
               >
                 View Services
               </Link>
