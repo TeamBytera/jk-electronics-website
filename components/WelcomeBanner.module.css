@@ -1,0 +1,285 @@
+/* "Book a Visit" banner: a parked car at night whose headlight switches on
+   and lights the headline. Dark in both themes, like the photo banners.
+   Colours are the two kinds of car light: cool LED white and warm halogen. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(3 8 16 / 0.72);
+  backdrop-filter: blur(3px);
+  transition: opacity 200ms ease;
+}
+
+.popup {
+  --night: #0a1521;
+  --led: #d6ecff;
+  --halogen: #ffc44d;
+  --lamp-x: 57%;
+  --lamp-y: 56%;
+
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  top: 50%;
+  width: min(100vw - 2rem, 26rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden auto;
+  transform: translate(-50%, -50%);
+  border-radius: 1rem;
+  background: var(--night);
+  color: #fff;
+  outline: none;
+  box-shadow:
+    0 0 0 1px rgb(214 236 255 / 0.18),
+    0 30px 80px rgb(0 0 0 / 0.6);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style],
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  transform: translate(-50%, -48%);
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  height: 12.5rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 56%;
+  animation: switch-on 900ms 250ms linear both;
+}
+
+.flare {
+  position: absolute;
+  left: var(--lamp-x);
+  top: var(--lamp-y);
+  width: 22rem;
+  height: 11rem;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(214 236 255 / 0.55), rgb(120 185 255 / 0.18) 45%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: light-up 900ms 250ms linear both;
+}
+
+.beam {
+  display: none;
+}
+
+.content {
+  position: relative;
+  padding: 0.25rem 1.5rem 1.5rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 0 32px rgb(150 205 255 / 0.55);
+}
+
+.message {
+  margin-top: 0.75rem;
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--led);
+}
+
+.hours {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+  color: #a9bfd3;
+}
+
+.hours div {
+  display: contents;
+}
+
+.hours dd {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.book {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--halogen);
+  color: #1a1204;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 28px rgb(255 196 77 / 0.3);
+}
+
+.book:hover {
+  background: #ffd57d;
+}
+
+.dismiss {
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  color: var(--led);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  background: rgb(214 236 255 / 0.1);
+}
+
+.close {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: rgb(10 21 33 / 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgb(10 21 33 / 0.95);
+}
+
+.book:focus-visible,
+.dismiss:focus-visible,
+.close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Wide screens: the car sits on the left and its beam reaches the headline. */
+@media (min-width: 48rem) {
+  .popup {
+    --lamp-x: 54%;
+    --lamp-y: 55%;
+    width: min(100vw - 4rem, 58rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 30rem;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0 44% 0 0;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to right, #000 68%, transparent);
+    mask-image: linear-gradient(to right, #000 68%, transparent);
+  }
+
+  .photo img {
+    object-position: 62% 50%;
+  }
+
+  .beam {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(75% 130% at 31% 55%, rgb(190 224 255 / 0.4), rgb(120 185 255 / 0.13) 60%, transparent);
+    -webkit-mask-image: conic-gradient(from 90deg at 31% 55%, #000 6deg, transparent 24deg 336deg, #000 354deg);
+    mask-image: conic-gradient(from 90deg at 31% 55%, #000 6deg, transparent 24deg 336deg, #000 354deg);
+    pointer-events: none;
+    animation: light-up 900ms 250ms linear both;
+  }
+
+  .content {
+    grid-column: 2;
+    padding: 2.5rem 2.5rem 2.5rem 2rem;
+  }
+
+  .title {
+    font-size: 4rem;
+  }
+}
+
+/* Short screens, such as a phone on its side: keep the button in view. */
+@media (max-height: 36rem) {
+  .hours {
+    display: none;
+  }
+}
+
+@media (max-height: 36rem) and (max-width: 47.99rem) {
+  .photo {
+    height: 5.5rem;
+  }
+}
+
+@media (max-height: 36rem) and (min-width: 48rem) {
+  .popup {
+    min-height: min(22rem, 100dvh - 2rem);
+  }
+}
+
+/* A headlight catching: one flicker, then on. */
+@keyframes switch-on {
+  0%, 18% { filter: brightness(0.35); }
+  22%, 28% { filter: brightness(1.05); }
+  34%, 46% { filter: brightness(0.45); }
+  100% { filter: brightness(1.15); }
+}
+
+@keyframes light-up {
+  0%, 18% { opacity: 0; }
+  22%, 28% { opacity: 0.8; }
+  34%, 46% { opacity: 0.1; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .popup {
+    transition: none;
+  }
+
+  .photo img,
+  .flare,
+  .beam {
+    animation: none;
+  }
+}

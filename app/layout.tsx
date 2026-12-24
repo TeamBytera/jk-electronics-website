@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageLoader } from "@/components/PageLoader";
 import { FloatingWhatsAppButton } from "@/components/WhatsAppChat";
+import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { INDEXABLE, jsonLd, pageMetadata, shopJsonLd } from "@/lib/seo";
 import { themeScript } from "@/lib/theme";
 
@@ -33,6 +34,7 @@ export default function RootLayout({
         <main className="flex-grow">{children}</main>
         <Footer />
         <FloatingWhatsAppButton />
+        <WelcomeBanner />
       </body>
     </html>
   );
