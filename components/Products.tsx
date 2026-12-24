@@ -116,7 +116,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* Filter and Search Bar Section */}
       <section className="relative z-10 py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             {/* Category Filter Tabs (Pill Buttons) */}
             <div className="flex flex-wrap gap-2.5">
@@ -157,7 +157,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* Products Grid Section */}
       <section ref={listTop} className="scroll-mt-20 py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {catalog.state === 'loading' ? (
             <p className="flex items-center justify-center gap-2 py-20 font-sans text-sm text-slate-400" role="status">
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Loading products…
@@ -188,7 +188,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                 </p>
               )}
               {/* Products on other pages are hidden, not left out, so crawlers that don't run JavaScript still read them all. */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {filteredProducts.map((product, i) => {
                   const whatsappUrl = whatsappTo(
                     `Hi JK Electronics, I'm inquiring about the "${product.name}" listed in your inventory.`
@@ -199,7 +199,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                       <Reveal delay={Math.min(i % view.size, 8) * 0.05} className="h-full">
                         <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/5 bg-slate-900 transition-all hover:border-[#E11D2E]/30 hover:shadow-xl hover:shadow-black/50">
                           {/* Product Image Container */}
-                          <Link href={productHref(product.slug)} className="block relative overflow-hidden bg-slate-950 aspect-[16/10]">
+                          <Link href={productHref(product.slug)} className="block relative overflow-hidden bg-slate-950 aspect-[16/9]">
                             {product.image ? (
                               <img
                                 src={product.image}
@@ -222,32 +222,32 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                           </Link>
 
                           {/* Product Details */}
-                          <div className="flex flex-grow flex-col p-3 sm:p-4">
+                          <div className="flex flex-grow flex-col p-2.5 sm:p-3">
                             {/* Category */}
-                            <span className="font-display text-[11px] font-semibold tracking-wider text-[#E11D2E] uppercase">
+                            <span className="font-display text-[10px] font-semibold tracking-wider text-[#E11D2E] uppercase">
                               {product.category}
                             </span>
 
                             {/* Name */}
                             <Link href={productHref(product.slug)} className="hover:text-[#E11D2E] transition-colors">
-                              <h3 className="mt-1 line-clamp-2 break-words font-display text-base font-normal uppercase leading-snug tracking-wide text-white">
+                              <h3 className="mt-0.5 line-clamp-2 break-words font-display text-sm font-normal uppercase leading-snug tracking-wide text-white">
                                 {product.name}
                               </h3>
                             </Link>
 
                             {/* Description */}
-                            <p className="mt-1 line-clamp-2 break-words font-sans text-xs leading-relaxed text-slate-400">
+                            <p className="mt-0.5 line-clamp-1 break-all font-sans text-xs text-slate-400">
                               {product.description}
                             </p>
                             {product.price && (
-                              <p className="mt-1.5 font-display text-sm tracking-wide text-white">{product.price}</p>
+                              <p className="mt-1 font-display text-[13px] tracking-wide text-white">{product.price}</p>
                             )}
 
                             {/* Action Buttons */}
-                            <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
+                            <div className="mt-auto grid grid-cols-2 gap-2 pt-2.5">
                               <Link
                                 href={productHref(product.slug)}
-                                className="inline-flex items-center justify-center rounded-md border border-white/10 bg-slate-950/40 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-slate-300 transition-all hover:border-[#E11D2E] hover:text-white hover:bg-slate-900"
+                                className="inline-flex items-center justify-center rounded-md border border-white/10 bg-slate-950/40 py-2 font-display text-[11px] sm:py-1.5 font-semibold uppercase tracking-wider text-slate-300 transition-all hover:border-[#E11D2E] hover:text-white hover:bg-slate-900"
                               >
                                 Details
                               </Link>
@@ -255,7 +255,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                                 href={whatsappUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#E11D2E]/10 border border-[#E11D2E]/20 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-[#E11D2E] transition-all hover:bg-[#E11D2E] hover:text-white"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#E11D2E]/10 border border-[#E11D2E]/20 py-2 font-display text-[11px] sm:py-1.5 font-semibold uppercase tracking-wider text-[#E11D2E] transition-all hover:bg-[#E11D2E] hover:text-white"
                               >
                                 <MessageCircle className="h-3 w-3" aria-hidden="true" />
                                 Ask
