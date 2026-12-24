@@ -14,7 +14,7 @@ import {
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
 import { SERVICES, IMAGES, WHATSAPP_LINK } from '../data/site'
-import { productHref, useCatalog } from '@/lib/products-api'
+import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
 import { WhatsAppCTAButton } from './WhatsAppChat'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
@@ -35,13 +35,13 @@ const TRUST = [
 ]
 
 const PAYMENT_IMAGES = [
-  '/images/koko pay.webp',
-  '/images/mintpay.jpg',
-  '/images/card payment 2.png'
+  { src: '/images/koko pay.webp', alt: 'Koko instalments accepted' },
+  { src: '/images/mintpay.jpg', alt: 'Mintpay instalments accepted' },
+  { src: '/images/card payment 2.png', alt: 'Card payments accepted' }
 ]
 
-export function Home() {
-  const catalog = useCatalog()
+export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
+  const catalog = useCatalog(snapshot)
   // The first three in the owner's chosen order (sort order in the portal).
   const featuredProducts = catalog.state === 'ready' ? catalog.data.products.slice(0, 3) : []
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -60,7 +60,8 @@ export function Home() {
         <div className="absolute inset-0">
           <img
             src={IMAGES.hero}
-            alt="Sleek sports car custom headlight upgrade"
+            alt="JK Electronics banner with a car, headlight bulbs and the list of services"
+            fetchPriority="high"
             className="h-full w-full object-cover opacity-60"
           />
           <div className="absolute inset-0 bg-slate-950/70" />
@@ -198,7 +199,7 @@ export function Home() {
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={service.imageAlt}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent" />
@@ -311,8 +312,8 @@ export function Home() {
                   className="absolute inset-0 h-full w-full"
                 >
                   <img
-                    src={PAYMENT_IMAGES[currentSlide]}
-                    alt="Accepted payment method"
+                    src={PAYMENT_IMAGES[currentSlide].src}
+                    alt={PAYMENT_IMAGES[currentSlide].alt}
                     className="h-full w-full object-cover object-center"
                   />
                 </motion.div>
@@ -403,7 +404,7 @@ export function Home() {
         <div className="absolute inset-0">
           <img
             src={IMAGES.taillight}
-            alt="Glowing LED taillight background"
+            alt=""
             className="h-full w-full object-cover opacity-20"
           />
           <div className="absolute inset-0 bg-slate-950/85" />

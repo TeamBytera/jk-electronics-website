@@ -6,13 +6,13 @@ import { ImageOff, Loader2, MessageCircle, Search } from 'lucide-react'
 import { PageHeader } from './PageHeader'
 import { Reveal } from './ui/Reveal'
 import { IMAGES, WHATSAPP_LINK } from '@/data/site'
-import { productHref, useCatalog } from '@/lib/products-api'
+import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
 import { whatsappTo } from '@/lib/whatsapp'
 
-export function Products() {
+export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
   const [activeCategory, setActiveCategory] = useState('ALL')
   const [searchQuery, setSearchQuery] = useState('')
-  const catalog = useCatalog()
+  const catalog = useCatalog(snapshot)
   const products = catalog.state === 'ready' ? catalog.data.products : []
   const categories = [
     { id: 'ALL', name: 'All' },

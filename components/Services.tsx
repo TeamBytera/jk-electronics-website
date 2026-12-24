@@ -46,7 +46,7 @@ export function Services() {
                       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl aspect-[16/10]">
                         <img
                           src={service.image}
-                          alt={service.title}
+                          alt={service.imageAlt}
                           className="h-full w-full object-cover opacity-90 transition-transform duration-500 hover:scale-103"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />

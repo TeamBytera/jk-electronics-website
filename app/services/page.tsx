@@ -1,10 +1,12 @@
 import { Services } from '@/components/Services'
-import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Our Services | JK Electronics',
-  description: 'Explore our premium auto lighting services in Nugegoda. We offer professional headlight bulb replacements, LED conversions, custom DRL styling, dual-tone horn fitting, and automotive electrical upgrades.',
-}
+export const metadata = pageMetadata({
+  title: 'Headlight, LED, DRL & Horn Fitting in Nugegoda | JK Electronics',
+  description:
+    'Headlight bulb replacement, LED and projector upgrades, custom DRLs, horn fitting, and fog lamp, tail light and spoiler light repair in Wijerama, Nugegoda.',
+  path: '/services',
+})
 
 export default function ServicesPage() {
   return <Services />

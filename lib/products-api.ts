@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { API_BASE } from './booking-api'
+import { productPath } from './product-path'
 
 // Products now live in the database and are managed in the owner portal.
 // The site is a static export, so pages load them in the browser.
@@ -38,6 +39,8 @@ export type CatalogProduct = {
   categoryId: string
   availability: string
   price: string | null
+  priceMin: number | null
+  priceMax: number | null
   image: string | null
   imageAlt: string
   additionalImages?: { src: string; alt: string }[]
@@ -61,8 +64,7 @@ export function priceLabel(min: number | null, max: number | null): string | nul
 
 export const imageSrc = (url: string) => `${API_BASE}${url}`
 
-/** Product page address. Static export cannot pre-build pages for products added later. */
-export const productHref = (slug: string) => `/products/view?slug=${encodeURIComponent(slug)}`
+export const productHref = productPath
 
 function fromCard(p: ApiProductCard): CatalogProduct {
   return {
@@ -73,6 +75,8 @@ function fromCard(p: ApiProductCard): CatalogProduct {
     categoryId: p.category.id,
     availability: AVAILABILITY_LABEL[p.availability],
     price: priceLabel(p.priceMinLkr, p.priceMaxLkr),
+    priceMin: p.priceMinLkr,
+    priceMax: p.priceMaxLkr,
     image: p.image ? imageSrc(p.image.url) : null,
     imageAlt: p.image?.alt ?? p.title,
   }
@@ -99,20 +103,27 @@ async function getJson<T>(path: string): Promise<T> {
   return (await res.json()) as T
 }
 
+/** What GET /v1/public/products returns. */
+export type CatalogResponse = { categories: { id: string; name: string }[]; products: ApiProductCard[] }
+
 export type Catalog = { categories: { id: string; name: string }[]; products: CatalogProduct[] }
 
-export function useCatalog(): Load<Catalog> {
-  const [load, setLoad] = useState<Load<Catalog>>({ state: 'loading' })
+function toCatalog(r: CatalogResponse): Catalog {
+  const products = r.products.map(fromCard)
+  // Only offer filters for categories that have something in them.
+  const used = new Set(products.map((p) => p.categoryId))
+  return { categories: r.categories.filter((c) => used.has(c.id)), products }
+}
+
+/** The live product list. Starts from the build-time snapshot, when there is one. */
+export function useCatalog(snapshot: CatalogResponse | null): Load<Catalog> {
+  const [load, setLoad] = useState<Load<Catalog>>(() =>
+    snapshot ? { state: 'ready', data: toCatalog(snapshot) } : { state: 'loading' },
+  )
   useEffect(() => {
     let live = true
-    getJson<{ categories: { id: string; name: string }[]; products: ApiProductCard[] }>('/v1/public/products').then(
-      (r) => {
-        if (!live) return
-        const products = r.products.map(fromCard)
-        // Only offer filters for categories that have something in them.
-        const used = new Set(products.map((p) => p.categoryId))
-        setLoad({ state: 'ready', data: { categories: r.categories.filter((c) => used.has(c.id)), products } })
-      },
+    getJson<CatalogResponse>('/v1/public/products').then(
+      (r) => live && setLoad({ state: 'ready', data: toCatalog(r) }),
       () => live && setLoad({ state: 'error', notFound: false }),
     )
     return () => {

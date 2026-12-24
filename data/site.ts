@@ -12,6 +12,7 @@ export interface Service {
   title: string
   description: string
   image: string
+  imageAlt: string
   icon: LucideIcon
 }
 
@@ -36,6 +37,10 @@ export interface Product {
 export const BUSINESS = {
   name: 'JK Electronics',
   address: '473/D High Level Rd, Nugegoda 10250',
+  // The same address in parts, for search engines (lib/seo.ts).
+  street: '473/D High Level Rd, Wijerama',
+  city: 'Nugegoda',
+  postalCode: '10250',
   addressNote: 'In front of Wijerama DSI',
   phoneDisplay: '077 038 3637',
   phoneCall: '+94770383637',
@@ -50,11 +55,28 @@ export const NAV_LINKS = [
   { to: '/contact', label: 'Contact' }
 ]
 
-export const HOURS = [
-  { day: 'Monday – Friday', time: '9:00 AM – 6:00 PM' },
-  { day: 'Saturday', time: '9:30 AM – 6:00 PM' },
-  { day: 'Sunday', time: '10:30 AM – 5:00 PM' }
+// Confirmed by the shop on 2026-12-15. Must match the booking hours in the API.
+// Shown on the site (HOURS) and given to search engines (lib/seo.ts).
+export const OPENING_HOURS = [
+  {
+    label: 'Monday – Saturday',
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '09:30',
+    closes: '18:00'
+  },
+  { label: 'Sunday', days: ['Sunday'], opens: '12:30', closes: '18:00' }
 ]
+
+/** '09:30' -> '9:30 AM' */
+function clock(time: string): string {
+  const [h = 0, m = 0] = time.split(':').map(Number)
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`
+}
+
+export const HOURS = OPENING_HOURS.map((h) => ({
+  day: h.label,
+  time: `${clock(h.opens)} – ${clock(h.closes)}`
+}))
 
 export const WHATSAPP_LINK = process.env.NEXT_PUBLIC_WHATSAPP_URL 
 export const MAPS_DIRECTIONS_URL = process.env.NEXT_PUBLIC_MAPS_DIRECTIONS_URL 
@@ -67,7 +89,7 @@ export const TEL_LINK = `tel:${BUSINESS.phoneCall}`
 export const MAIL_LINK = `mailto:${BUSINESS.email}`
 
 export const IMAGES = {
-  hero: '/images/banner image.png',
+  hero: '/images/banner.webp',
   taillight: '/images/taillight.png',
   bulbs: '/images/bulbs.png',
   projector: '/images/projector.png',
@@ -92,36 +114,42 @@ export const SERVICES: Service[] = [
     title: 'HEADLIGHT BULB REPLACEMENT',
     description: 'Genuine Philips & premium bulb replacements for crisp, road-legal brightness. Same-day fitting for most vehicles.',
     image: IMAGES.service1,
+    imageAlt: 'M8 Pro LED headlight kit held in front of a white Toyota with its headlights on',
     icon: Lightbulb
   },
   {
     title: 'LED / PROJECTOR UPGRADES',
     description: 'High-power LED conversion kits and projector retrofits that transform night visibility and give your car a sharp modern look.',
     image: IMAGES.service2,
+    imageAlt: 'M8 Pro LED headlight kit held in front of a red hatchback outside the shop',
     icon: Zap
   },
   {
     title: 'DRL & CUSTOM HEADLIGHT DESIGN',
     description: 'Daytime running lights, angel eyes and fully custom headlight styling built to make your ride stand out.',
     image: IMAGES.service3,
+    imageAlt: 'LED bulb held beside the headlight of a yellow car with its bumper removed',
     icon: Sparkles
   },
   {
     title: 'HORN UPGRADES & INSTALLATION',
     description: 'Loud, reliable dual-tone and air horn systems professionally wired and mounted for a commanding presence.',
     image: IMAGES.service4,
+    imageAlt: 'M8 Pro LED headlight kit held in front of a white van',
     icon: Volume2
   },
   {
     title: 'FOG LAMP REPAIR & FITTING',
     description: 'Fog lamp repairs, replacements and new installs for safer driving through rain, mist and low-light roads.',
     image: IMAGES.service5,
+    imageAlt: 'LED bulb and driver held beside the open bonnet of a white van',
     icon: Car
   },
   {
     title: 'SPOILER & TAIL LIGHT REPAIR',
     description: 'Spoiler light and all-vehicle tail light diagnosis, repair and custom LED upgrades with a clean OEM finish.',
     image: IMAGES.service6,
+    imageAlt: 'New LED bulb and old halogen bulb held beside a white car headlight',
     icon: Wrench
   }
 ]

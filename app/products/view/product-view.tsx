@@ -1,20 +1,18 @@
 "use client"
 
-import { useEffect } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Loader2, MessageCircle } from 'lucide-react'
 import { ProductDetail } from '@/components/ProductDetail'
 import { WHATSAPP_LINK } from '@/data/site'
 import { useProduct } from '@/lib/products-api'
+import { useProductSeo } from '@/lib/use-product-seo'
 
 export function ProductView() {
   const slug = useSearchParams().get('slug')
   const load = useProduct(slug)
 
-  useEffect(() => {
-    if (load.state === 'ready') document.title = `${load.data.name} | JK Electronics`
-  }, [load])
+  useProductSeo(load.state === 'ready' ? load.data : null, load.state === 'error' && load.notFound)
 
   if (load.state === 'ready') return <ProductDetail key={load.data.slug} product={load.data} />
 

@@ -15,7 +15,7 @@ export function PageHeader({ eyebrow, title, subtitle, image }: PageHeaderProps)
       <div className="absolute inset-0 z-0">
         <img
           src={image}
-          alt={title}
+          alt=""
           className="h-full w-full object-cover opacity-25 object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/80 to-slate-950" />
