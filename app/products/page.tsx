@@ -1,11 +1,14 @@
 import { Products } from '@/components/Products'
-import { Metadata } from 'next'
+import { getCatalogSnapshot } from '@/lib/catalog-snapshot'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Our Products | JK Electronics',
-  description: 'Browse our collection of genuine, high-performance automotive lighting products in Nugegoda. We stock Philips LED bulbs, custom projector lenses, flexible DRL kits, and premium auto components.',
-}
+export const metadata = pageMetadata({
+  title: 'Car Headlights, LED Kits & Bulbs in Nugegoda | JK Electronics',
+  description:
+    'See the LED headlights, xenon and halogen bulbs and signal lamps in stock at JK Electronics in Nugegoda. Check stock by socket type and ask for fitting.',
+  path: '/products',
+})
 
-export default function ProductsPage() {
-  return <Products />
+export default async function ProductsPage() {
+  return <Products snapshot={await getCatalogSnapshot()} />
 }

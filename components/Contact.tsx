@@ -16,7 +16,7 @@ export function Contact() {
       <div className="absolute inset-0 z-0 h-[50vh] overflow-hidden">
         <img
           src="/images/hero.png"
-          alt="Automotive Custom Headlight"
+          alt=""
           className="h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent" />

@@ -5,6 +5,9 @@ import { spawnSync } from 'node:child_process'
 
 const ENVIRONMENTS = {
   staging: {
+    // Empty on purpose: without a public address, every page says "noindex".
+    // Only production sets it (the real domain), see lib/seo.ts.
+    NEXT_PUBLIC_SITE_URL: '',
     NEXT_PUBLIC_API_BASE_URL: 'https://jk-electronics-api-staging.isuripabasara2020.workers.dev',
     // Public site key from Cloudflare Turnstile (safe to publish; the secret
     // key is a Worker secret on the API).

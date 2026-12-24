@@ -55,6 +55,7 @@ the site falls back to built-in defaults when one is missing.
 
 | Variable | Purpose |
 |---|---|
+| `NEXT_PUBLIC_SITE_URL` | The live address, e.g. `https://jkelectronics.lk`. **Production only.** Without it every page is marked `noindex` and the sitemap is empty |
 | `NEXT_PUBLIC_WHATSAPP_URL` | WhatsApp chat link, e.g. `https://wa.me/94770383637` |
 | `NEXT_PUBLIC_MAPS_DIRECTIONS_URL` | Google Maps directions link |
 | `NEXT_PUBLIC_MAPS_EMBED_URL` | Google Maps embed (iframe `src`) URL |
@@ -81,7 +82,7 @@ public/images/        Logos, banners, service and product photos
 
 Almost all text lives in **`data/site.ts`**, so most updates don't need component changes.
 
-- **Business details or opening hours** — edit `BUSINESS` or `HOURS`.
+- **Business details or opening hours** — edit `BUSINESS` or `OPENING_HOURS`. Search engines get the same values.
 - **Add a product** — put its photos in `public/images/<Product Name>/`, then add an entry
   to `PRODUCTS` with a unique `slug`, `name`, `description`, `category`, `availability`,
   `image` and, optionally, `additionalImages`, `features` and `models`.
@@ -91,6 +92,13 @@ Almost all text lives in **`data/site.ts`**, so most updates don't need componen
 
 Use `.jpg`, `.png` or `.webp` for images. Browsers other than Safari can't display
 iPhone `.heic` photos, so convert them first.
+
+## Search engines and AI assistants
+
+- Titles, descriptions, link previews and shop data (JSON-LD) come from **`lib/seo.ts`**.
+- `/robots.txt` and `/sitemap.xml` are generated at build time (`app/robots.ts`, `app/sitemap.ts`).
+- The build puts the current product list into the HTML, for crawlers that don't run JavaScript.
+  Visitors still see the live list. Redeploy after adding products to refresh the HTML and sitemap.
 
 ## Deployment
 

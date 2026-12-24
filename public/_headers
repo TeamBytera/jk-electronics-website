@@ -1,0 +1,3 @@
+# Cloudflare's own addresses must never show up in search results, only the real domain.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

@@ -1,6 +1,14 @@
 import React from 'react'
 import Link from 'next/link'
 import { ArrowLeft, AlertTriangle } from 'lucide-react'
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata({
+  title: 'Page not found | JK Electronics',
+  description: 'This page does not exist. Go to the home page or contact the shop.',
+  path: '/404',
+  canonical: false,
+})
 
 export default function NotFound() {
   return (

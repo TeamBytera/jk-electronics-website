@@ -1,10 +1,12 @@
 import { About } from '@/components/About'
-import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About Us | JK Electronics',
-  description: 'Learn more about JK Electronics, your trusted local specialist in Nugegoda for premium automotive headlights, custom upgrades, audio fittings, and electronic repairs.',
-}
+export const metadata = pageMetadata({
+  title: 'About JK Electronics | Auto Lighting Shop in Nugegoda',
+  description:
+    'JK Electronics is an automotive lighting, sound and electrical shop on High Level Road, Nugegoda, in front of Wijerama DSI. See how we work and what we fit.',
+  path: '/about',
+})
 
 export default function AboutPage() {
   return <About />

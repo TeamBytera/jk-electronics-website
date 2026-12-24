@@ -14,8 +14,9 @@ import {
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
 import { SERVICES, IMAGES, WHATSAPP_LINK } from '../data/site'
-import { productHref, useCatalog } from '@/lib/products-api'
+import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
 import { WhatsAppCTAButton } from './WhatsAppChat'
+import styles from './HomeHero.module.css'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
 
@@ -35,13 +36,13 @@ const TRUST = [
 ]
 
 const PAYMENT_IMAGES = [
-  '/images/koko pay.webp',
-  '/images/mintpay.jpg',
-  '/images/card payment 2.png'
+  { src: '/images/koko pay.webp', alt: 'Koko instalments accepted' },
+  { src: '/images/mintpay.jpg', alt: 'Mintpay instalments accepted' },
+  { src: '/images/card payment 2.png', alt: 'Card payments accepted' }
 ]
 
-export function Home() {
-  const catalog = useCatalog()
+export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
+  const catalog = useCatalog(snapshot)
   // The first three in the owner's chosen order (sort order in the portal).
   const featuredProducts = catalog.state === 'ready' ? catalog.data.products.slice(0, 3) : []
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -57,18 +58,15 @@ export function Home() {
     <div>
       {/* ── Hero Section ─────────────────────────────────────────── */}
       <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-950">
-        <div className="absolute inset-0">
+        <div className={styles.scene}>
           <img
             src={IMAGES.hero}
-            alt="Sleek sports car custom headlight upgrade"
-            className="h-full w-full object-cover opacity-60"
+            alt="White car with bright LED headlights, a headlight and a tail light being repaired, and Philips headlight bulbs"
+            fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-slate-950/70" />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40" />
         </div>
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 pt-32 pb-20 sm:px-6 lg:px-8">
+        <div className={`relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 ${styles.content}`}>
           <div className="max-w-2xl">
             <motion.span
               initial={{
@@ -147,7 +145,7 @@ export function Home() {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-[#E11D2E] hover:text-[#E11D2E]"
+                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-slate-900 px-[26px] py-[14px] font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-white hover:text-slate-900"
               >
                 View Services
               </Link>
@@ -198,7 +196,7 @@ export function Home() {
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={service.imageAlt}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent" />
@@ -311,8 +309,8 @@ export function Home() {
                   className="absolute inset-0 h-full w-full"
                 >
                   <img
-                    src={PAYMENT_IMAGES[currentSlide]}
-                    alt="Accepted payment method"
+                    src={PAYMENT_IMAGES[currentSlide].src}
+                    alt={PAYMENT_IMAGES[currentSlide].alt}
                     className="h-full w-full object-cover object-center"
                   />
                 </motion.div>
@@ -403,7 +401,7 @@ export function Home() {
         <div className="absolute inset-0">
           <img
             src={IMAGES.taillight}
-            alt="Glowing LED taillight background"
+            alt=""
             className="h-full w-full object-cover opacity-20"
           />
           <div className="absolute inset-0 bg-slate-950/85" />

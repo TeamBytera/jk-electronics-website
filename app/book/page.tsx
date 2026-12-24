@@ -1,13 +1,14 @@
-import type { Metadata } from 'next'
 import { PageHeader } from '@/components/PageHeader'
 import { Booking } from '@/components/Booking'
 import { IMAGES } from '@/data/site'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Book a Visit | JK Electronics - Wijerama, Nugegoda',
+export const metadata = pageMetadata({
+  title: 'Book a Visit | JK Electronics, Wijerama, Nugegoda',
   description:
     'Reserve a time at JK Electronics in Wijerama, Nugegoda for headlight, LED, projector, horn and auto electrical work. Pick a day and time online and we confirm on WhatsApp.',
-}
+  path: '/book',
+})
 
 export default function BookPage() {
   return (

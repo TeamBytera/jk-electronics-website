@@ -16,15 +16,23 @@ import {
   timeLabel,
   TURNSTILE_SITE_KEY,
   type BookingCreated,
+  type BookingRequest,
   type Slot,
 } from '@/lib/booking-api'
 import { Turnstile } from './Turnstile'
 import { DateCalendar } from './DateCalendar'
 import { JKSpinner } from './JKSpinner'
+import { NO_VEHICLE, toVehicle, VehicleFields } from './VehicleFields'
+import { PhotoPicker, type PickedPhoto } from './PhotoPicker'
+import { PhotoUploads, usePhotoUploads } from './PhotoUploads'
 
 // How far ahead the calendar opens. The API enforces the real limit
 // (max_days_ahead setting, 30 by default) and marks later slots TOO_FAR.
 const DAYS_AHEAD = 30
+
+// The API has the same limits and checks them again.
+const ISSUE_MIN = 5
+const ISSUE_MAX = 500
 
 const SLOT_NOTE: Record<Slot['status'], string> = {
   AVAILABLE: '',
@@ -85,6 +93,20 @@ function ContactButtons() {
   )
 }
 
+/** Catches what was left out before sending, so the customer sees every gap at once. */
+function missing(b: Omit<BookingRequest, 'turnstileToken'>): Record<string, string> | null {
+  const f: Record<string, string> = {}
+  if (!b.vehicle.make) f['vehicle.make'] = "Please choose your vehicle's brand."
+  if (!b.vehicle.model) f['vehicle.model'] = "Please choose your vehicle's model."
+  if (b.vehicle.year === undefined) f['vehicle.year'] = 'Please choose the year, or "Not sure".'
+  if (b.issue.trim().length < ISSUE_MIN) f.issue = 'Please describe the problem in a few words.'
+  if (!b.name.trim()) f.name = 'Please enter your name.'
+  if (!b.phone.trim()) f.phone = 'Please enter your WhatsApp number.'
+  if (!b.whatsappConfirmed) f.whatsappConfirmed = 'Please confirm this number has WhatsApp.'
+  if (!b.email.trim()) f.email = 'Please enter your email address.'
+  return Object.keys(f).length > 0 ? f : null
+}
+
 export function Booking() {
   const today = useMemo(() => colomboToday(), [])
   const lastDay = useMemo(() => addDays(today, DAYS_AHEAD), [today])
@@ -95,6 +117,12 @@ export function Booking() {
   const [slotsError, setSlotsError] = useState<string | null>(null)
   const [startTime, setStartTime] = useState('')
   const [reload, setReload] = useState(0)
+
+  const [vehicle, setVehicle] = useState(NO_VEHICLE)
+  const [issue, setIssue] = useState('')
+  const [photos, setPhotos] = useState<PickedPhoto[]>([])
+  const [preparing, setPreparing] = useState(false)
+  const uploads = usePhotoUploads()
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -107,6 +135,7 @@ export function Booking() {
   const [submitting, setSubmitting] = useState(false)
   const inFlight = useRef(false) // blocks a second click or Enter before React re-renders
   const [error, setError] = useState<BookingError | null>(null)
+  const [showGaps, setShowGaps] = useState(false)
   const [done, setDone] = useState<BookingCreated | null>(null)
   const errorRef = useRef<HTMLDivElement>(null)
   const doneRef = useRef<HTMLDivElement>(null)
@@ -154,6 +183,13 @@ export function Booking() {
     }
   }, [date, reload])
 
+  // The form is much taller than the confirmation, so bring that into view.
+  useEffect(() => {
+    if (!done) return
+    doneRef.current?.focus({ preventScroll: true })
+    doneRef.current?.scrollIntoView({ block: 'start' })
+  }, [done])
+
   const pickDate = useCallback((d: string) => {
     setDate(d)
     setSlots(null)
@@ -168,25 +204,28 @@ export function Booking() {
   }
 
   const chosen = slots?.find((s) => s.start === startTime && s.available) ?? null
+  const details = { date, startTime, name, email, phone, vehicle: toVehicle(vehicle), issue, whatsappConfirmed: hasWhatsApp }
+  // Recalculated as the customer types, so each message goes once its gap is filled.
+  const gaps = showGaps ? missing(details) : null
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
-    if (inFlight.current || !chosen || !token) return
+    if (inFlight.current || !chosen || !token || preparing) return
+    if (missing(details)) {
+      setShowGaps(true)
+      setError(null)
+      requestAnimationFrame(() => errorRef.current?.focus())
+      return
+    }
     inFlight.current = true
+    setShowGaps(false)
     setSubmitting(true)
     setError(null)
     try {
-      const created = await createBooking({
-        date,
-        startTime: chosen.start,
-        name,
-        email,
-        phone,
-        whatsappConfirmed: hasWhatsApp,
-        turnstileToken: token,
-      })
+      const created = await createBooking({ ...details, turnstileToken: token })
       setDone(created)
-      requestAnimationFrame(() => doneRef.current?.focus())
+      // The booking is safe from here on, whatever happens to the photos.
+      if (photos.length > 0) uploads.start(photos, created)
     } catch (err) {
       const be = err instanceof BookingError ? err : new BookingError(0, 'Something went wrong. Please try again.')
       setError(be)
@@ -209,7 +248,8 @@ export function Booking() {
 
   if (done) {
     return (
-      <div ref={doneRef} tabIndex={-1} className="mx-auto max-w-3xl rounded-2xl border border-[#25D366]/30 bg-slate-900 p-6 text-center outline-none sm:p-8" role="status">
+      <div ref={doneRef} tabIndex={-1} className="mx-auto scroll-mt-24 max-w-3xl rounded-2xl border border-[#25D366]/30 bg-slate-900 p-6 text-center outline-none sm:p-8">
+        <div role="status">
         <CheckCircle2 className="mx-auto h-12 w-12 text-[#25D366]" aria-hidden="true" />
         <h2 className="mt-3 font-display text-3xl font-normal uppercase tracking-wider text-white">Request sent</h2>
         <p className="mt-2 font-sans text-slate-300">
@@ -221,12 +261,14 @@ export function Booking() {
           This time is <strong className="text-white">not confirmed yet</strong>. We&apos;ll message you on WhatsApp to confirm, usually
           within shop hours. Keep your reference handy if you contact us.
         </p>
+        </div>
+        <PhotoUploads items={uploads.items} reference={done.reference} onRetry={() => uploads.retry(done)} />
         <ContactButtons />
       </div>
     )
   }
 
-  const fields = error?.fields ?? {}
+  const fields = gaps ?? error?.fields ?? {}
   const aria = (key: string) => ({
     'aria-invalid': fields[key] ? true : undefined,
     'aria-describedby': fields[key] ? `${key}-error` : undefined,
@@ -240,7 +282,7 @@ export function Booking() {
 
   return (
     <form onSubmit={onSubmit} noValidate aria-busy={submitting} className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-6">
-      {/* Left column on large screens: when. Right column: who, then send. Each column stacks on its own, and the last card in each grows so both columns end on the same line. */}
+      {/* Left column on large screens: when, and which vehicle. Right column: the problem, who, then send. Each column stacks on its own, and the last card in each grows so both columns end on the same line. */}
       <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
       {/* Step 1: date */}
       <section className={step} aria-labelledby="step-date">
@@ -251,7 +293,7 @@ export function Booking() {
       </section>
 
       {/* Step 2: time */}
-      <section className={`${step} lg:flex-1`} aria-labelledby="step-time">
+      <section className={step} aria-labelledby="step-time">
         <h2 id="step-time" className={stepTitle}>
           <StepNumber n={2} /> Pick a time
         </h2>
@@ -308,13 +350,57 @@ export function Booking() {
         </div>
       </section>
 
+      {/* Step 3: vehicle */}
+      <section className={`${step} lg:flex-1`} aria-labelledby="step-vehicle">
+        <h2 id="step-vehicle" className={stepTitle}>
+          <StepNumber n={3} /> Your vehicle
+        </h2>
+        <VehicleFields
+          value={vehicle}
+          onChange={setVehicle}
+          latestYear={Number(today.slice(0, 4)) + 1}
+          labelClass={label}
+          inputClass={input}
+          aria={aria}
+          errText={errText}
+        />
+      </section>
       </div>
 
       <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
-      {/* Step 3: details */}
+      {/* Step 4: the problem */}
+      <section className={step} aria-labelledby="step-issue">
+        <h2 id="step-issue" className={stepTitle}>
+          <StepNumber n={4} /> What&apos;s the problem?
+        </h2>
+        <div className="mt-4 grid gap-4">
+          <div>
+            <label className={label}>
+              Describe it
+              <textarea
+                required
+                rows={4}
+                maxLength={ISSUE_MAX}
+                placeholder="For example: the left headlight does not turn on"
+                value={issue}
+                onChange={(e) => setIssue(e.target.value)}
+                className={`${input} resize-y`}
+                {...aria('issue')}
+              />
+            </label>
+            <span className="mt-1 block text-right font-sans text-xs text-slate-400">
+              {issue.length} / {ISSUE_MAX}
+            </span>
+            {errText('issue')}
+          </div>
+          <PhotoPicker photos={photos} onChange={setPhotos} onBusy={setPreparing} disabled={submitting} />
+        </div>
+      </section>
+
+      {/* Step 5: details */}
       <section className={step} aria-labelledby="step-details">
         <h2 id="step-details" className={stepTitle}>
-          <StepNumber n={3} /> Your details
+          <StepNumber n={5} /> Your details
         </h2>
         <div className="mt-4 grid gap-4">
           <label className={label}>
@@ -390,7 +476,11 @@ export function Booking() {
           )}
         </div>
 
-        {error && (
+        {gaps ? (
+          <div ref={errorRef} tabIndex={-1} role="alert" className="mt-4 rounded-xl border border-[#E11D2E]/40 bg-[#E11D2E]/10 p-3 font-sans text-sm text-red-100 outline-none">
+            Please check the highlighted fields above.
+          </div>
+        ) : error ? (
           <div ref={errorRef} tabIndex={-1} role="alert" className="mt-4 rounded-xl border border-[#E11D2E]/40 bg-[#E11D2E]/10 p-3 font-sans text-sm text-red-100 outline-none">
             {error.reason === 'SLOT_TAKEN'
               ? 'Sorry, that time was just taken. Your details are kept: please pick another time above.'
@@ -412,11 +502,11 @@ export function Booking() {
               </span>
             ) : null}
           </div>
-        )}
+        ) : null}
 
         <button
           type="submit"
-          disabled={submitting || !chosen || !token}
+          disabled={submitting || preparing || !chosen || !token}
           className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E11D2E] px-6 py-4 font-display text-base font-normal uppercase tracking-widest text-white shadow-[0_0_20px_rgba(225,29,46,0.35)] transition-all enabled:hover:scale-[1.01] enabled:hover:bg-[#b81422] disabled:cursor-not-allowed disabled:shadow-none ${
             submitting ? 'disabled:opacity-90' : 'disabled:opacity-40'
           }`}
