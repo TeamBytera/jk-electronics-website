@@ -44,7 +44,7 @@ export const BUSINESS = {
   addressNote: 'In front of Wijerama DSI',
   phoneDisplay: '077 038 3637',
   phoneCall: '+94770383637',
-  email: 'info@jkelectronics.lk'
+  email: 'jkled20@gmail.com'
 }
 
 export const NAV_LINKS = [
@@ -89,7 +89,7 @@ export const TEL_LINK = `tel:${BUSINESS.phoneCall}`
 export const MAIL_LINK = `mailto:${BUSINESS.email}`
 
 export const IMAGES = {
-  hero: '/images/banner.webp',
+  hero: '/images/hero-scene.webp',
   taillight: '/images/taillight.png',
   bulbs: '/images/bulbs.png',
   projector: '/images/projector.png',
