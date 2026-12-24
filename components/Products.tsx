@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { ImageOff, Loader2, MessageCircle, Search } from 'lucide-react'
 import { PageHeader } from './PageHeader'
-import { Pagination } from './Pagination'
+import { Pagination, readPageSize } from './Pagination'
 import { Reveal } from './ui/Reveal'
 import { IMAGES, WHATSAPP_LINK } from '@/data/site'
 import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
@@ -13,15 +13,16 @@ import { rememberProductList } from '@/lib/list-address'
 import { whatsappTo } from '@/lib/whatsapp'
 
 /** 3 columns x 4 rows on a wide screen. */
-const PAGE_SIZE = 12
+const DEFAULT_PAGE_SIZE = 12
 
-type View = { category: string; search: string; page: number }
+type View = { category: string; search: string; size: number; page: number }
 
 function readView(): View {
   const params = new URLSearchParams(window.location.search)
   return {
     category: params.get('category') ?? 'ALL',
     search: params.get('q') ?? '',
+    size: readPageSize(params.get('size'), DEFAULT_PAGE_SIZE),
     page: Math.max(1, Math.floor(Number(params.get('page'))) || 1),
   }
 }
@@ -39,7 +40,7 @@ function AddressWatcher({ onChange }: { onChange: () => void }) {
 }
 
 export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
-  const [view, setView] = useState<View>({ category: 'ALL', search: '', page: 1 })
+  const [view, setView] = useState<View>({ category: 'ALL', search: '', size: DEFAULT_PAGE_SIZE, page: 1 })
   const listTop = useRef<HTMLElement>(null)
   const followAddress = useCallback(() => {
     rememberProductList()
@@ -52,6 +53,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
     const params = new URLSearchParams()
     if (next.category !== 'ALL') params.set('category', next.category)
     if (next.search) params.set('q', next.search)
+    if (next.size !== DEFAULT_PAGE_SIZE) params.set('size', String(next.size))
     if (next.page > 1) params.set('page', String(next.page))
     const query = params.toString()
     setView(next)
@@ -74,12 +76,12 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
     return matchesCategory && matchesSearch
   })
 
-  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE))
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / view.size))
   const page = Math.min(view.page, totalPages)
-  const firstShown = (page - 1) * PAGE_SIZE
+  const firstShown = (page - 1) * view.size
 
-  function turnTo(next: number) {
-    show({ page: next })
+  function turnTo(next: number, size = view.size) {
+    show({ page: next, size })
     listTop.current?.scrollIntoView({ block: 'start' })
   }
 
@@ -182,7 +184,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
             <>
               {totalPages > 1 && (
                 <p className="mb-4 font-sans text-sm text-slate-400" aria-live="polite">
-                  Showing {firstShown + 1}–{Math.min(firstShown + PAGE_SIZE, filteredProducts.length)} of {filteredProducts.length} products
+                  Showing {firstShown + 1}–{Math.min(firstShown + view.size, filteredProducts.length)} of {filteredProducts.length} products
                 </p>
               )}
               {/* Products on other pages are hidden, not left out, so crawlers that don't run JavaScript still read them all. */}
@@ -193,8 +195,8 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                   )
 
                   return (
-                    <div key={product.slug} hidden={i < firstShown || i >= firstShown + PAGE_SIZE}>
-                      <Reveal delay={Math.min(i % PAGE_SIZE, 8) * 0.05} className="h-full">
+                    <div key={product.slug} hidden={i < firstShown || i >= firstShown + view.size}>
+                      <Reveal delay={Math.min(i % view.size, 8) * 0.05} className="h-full">
                         <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-slate-900 transition-all hover:border-[#E11D2E]/30 hover:shadow-xl hover:shadow-black/50">
                           {/* Product Image Container */}
                           <Link href={productHref(product.slug)} className="block relative overflow-hidden bg-slate-950 aspect-[16/10]">
@@ -266,7 +268,14 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                   )
                 })}
               </div>
-              <Pagination label="Product pages" page={page} totalPages={totalPages} onPage={turnTo} />
+              <Pagination
+                label="Product pages"
+                page={page}
+                pageSize={view.size}
+                total={filteredProducts.length}
+                onPage={(next) => turnTo(next)}
+                onPageSize={(size) => turnTo(1, size)}
+              />
             </>
           )}
         </div>
