@@ -1,7 +1,8 @@
 "use client"
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Dialog } from '@base-ui/react/dialog'
 import { CalendarCheck, X } from 'lucide-react'
 import { HOURS } from '@/data/site'
@@ -28,11 +29,22 @@ function markSeen() {
   }
 }
 
-const onBookingPage = () => /^\/book(\/|$)/.test(window.location.pathname)
+const isBookingPage = (path: string) => /^\/book(\/|$)/.test(path)
+
+// Room for the pop-up: computers and tablets, not phones (either way up).
+const ROOMY = '(min-width: 48rem) and (min-height: 36rem)'
+const isRoomy = () => window.matchMedia(ROOMY).matches
+function onRoomyChange(callback: () => void) {
+  const query = window.matchMedia(ROOMY)
+  query.addEventListener('change', callback)
+  return () => query.removeEventListener('change', callback)
+}
 
 /** Opens once per browser, on whichever page the visitor lands on first. */
 export function WelcomeBanner() {
   const [open, setOpen] = useState(false)
+  const roomy = useSyncExternalStore(onRoomyChange, isRoomy, () => false)
+  const pathname = usePathname()
   const popupRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -40,7 +52,7 @@ export function WelcomeBanner() {
 
     let cancelled = false
     const photo = new Image()
-    photo.src = WELCOME_BANNER.image
+    photo.src = isRoomy() ? WELCOME_BANNER.image : WELCOME_BANNER.barImage
     // A photo that fails to load must not keep the banner from opening.
     const photoReady = photo.decode().catch(() => undefined)
     const loaderGone = new Promise((resolve) => setTimeout(resolve, OPEN_DELAY_MS))
@@ -49,12 +61,29 @@ export function WelcomeBanner() {
       if (cancelled) return
       markSeen()
       // Someone already on the booking page does not need the invitation.
-      if (!onBookingPage()) setOpen(true)
+      if (!isBookingPage(window.location.pathname)) setOpen(true)
     })
     return () => {
       cancelled = true
     }
   }, [])
+
+  if (!roomy) {
+    if (!open || isBookingPage(pathname)) return null
+    return (
+      <aside className={styles.bar} aria-label={WELCOME_BANNER.title}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={WELCOME_BANNER.barImage} alt="" className={styles.barPhoto} />
+        <p className={styles.barText}>{WELCOME_BANNER.barMessage}</p>
+        <Link href="/book" onClick={() => setOpen(false)} className={styles.barBook}>
+          {WELCOME_BANNER.bookLabel}
+        </Link>
+        <button type="button" aria-label="Close" onClick={() => setOpen(false)} className={styles.barClose}>
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </aside>
+    )
+  }
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
