@@ -1,16 +1,19 @@
 import React from 'react'
+import { Breadcrumbs } from './Breadcrumbs'
 import { Reveal } from '@/components/ui/Reveal'
 
 interface PageHeaderProps {
+  /** Name of the page in the breadcrumb, as in the menu. */
+  crumb: string
   eyebrow: string
   title: string
   subtitle: string
   image: string
 }
 
-export function PageHeader({ eyebrow, title, subtitle, image }: PageHeaderProps) {
+export function PageHeader({ crumb, eyebrow, title, subtitle, image }: PageHeaderProps) {
   return (
-    <div className="relative overflow-hidden bg-slate-950 pt-44 pb-24">
+    <div className="relative overflow-hidden bg-slate-950 pt-32 pb-24">
       {/* Background image with parallax-like styling and custom dark overlays */}
       <div className="absolute inset-0 z-0">
         <img
@@ -24,7 +27,8 @@ export function PageHeader({ eyebrow, title, subtitle, image }: PageHeaderProps)
 
       {/* Content wrapper */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
+        <Breadcrumbs items={[{ label: crumb }]} />
+        <div className="mt-6 max-w-3xl">
           <Reveal>
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#E11D2E]">
               — {eyebrow}

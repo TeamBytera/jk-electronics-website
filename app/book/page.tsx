@@ -14,6 +14,7 @@ export default function BookPage() {
   return (
     <div className="bg-slate-950">
       <PageHeader
+        crumb="Book a visit"
         eyebrow="Book a visit"
         title="Reserve your time"
         subtitle="Pick a day and a time that suits you. We'll confirm on WhatsApp before your visit."

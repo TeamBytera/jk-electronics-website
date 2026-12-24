@@ -9,6 +9,7 @@ import { Pagination } from './Pagination'
 import { Reveal } from './ui/Reveal'
 import { IMAGES, WHATSAPP_LINK } from '@/data/site'
 import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
+import { rememberProductList } from '@/lib/list-address'
 import { whatsappTo } from '@/lib/whatsapp'
 
 /** 3 columns x 4 rows on a wide screen. */
@@ -40,7 +41,10 @@ function AddressWatcher({ onChange }: { onChange: () => void }) {
 export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
   const [view, setView] = useState<View>({ category: 'ALL', search: '', page: 1 })
   const listTop = useRef<HTMLElement>(null)
-  const followAddress = useCallback(() => setView(readView()), [])
+  const followAddress = useCallback(() => {
+    rememberProductList()
+    setView(readView())
+  }, [])
 
   // The filters and page live in the address, so Back from a product returns to the same list.
   function show(changes: Partial<View>) {
@@ -101,6 +105,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* Products Header */}
       <PageHeader
+        crumb="Products"
         eyebrow="INVENTORY"
         title="PRODUCTS IN STORE"
         subtitle="A display of the headlights, bulbs, lighting and horn systems we stock. Message us to check current pricing and fitment."

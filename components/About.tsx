@@ -60,6 +60,7 @@ export function About() {
   return (
     <div className="relative min-h-screen bg-slate-950">
       <PageHeader
+        crumb="About"
         eyebrow="About Us"
         title="Your Local Lighting & Sound Specialists"
         subtitle="At JK Electronics we've spent years perfecting automotive lighting, custom mods and electrical work for drivers across Nugegoda."

@@ -3,6 +3,8 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, MessageCircle, ArrowLeft, CheckCircle2, AlertTriangle, HelpCircle, ImageOff } from 'lucide-react'
+import { Breadcrumbs } from './Breadcrumbs'
+import { useProductListAddress } from '@/lib/list-address'
 import type { CatalogProduct } from '@/lib/products-api'
 import { whatsappTo } from '@/lib/whatsapp'
 
@@ -17,6 +19,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
     : product.image
       ? [{ src: product.image, alt: product.imageAlt }]
       : []
+  const productList = useProductListAddress()
   const [activeIndex, setActiveIndex] = useState(0)
   const activeImage = images[activeIndex] ?? images[0]
 
@@ -70,23 +73,16 @@ export function ProductDetail({ product }: ProductDetailProps) {
   return (
     <div className="relative min-h-screen bg-slate-950 pt-28 pb-20 font-sans text-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumbs & Back Button */}
-        <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between border-b border-white/5">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-500">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link href="/products" className="hover:text-white transition-colors">Products</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-[#E11D2E]">{product.category}</span>
-          </div>
-
+        {/* Back button and breadcrumb */}
+        <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center border-b border-white/5">
           <Link
-            href="/products"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-400 hover:text-[#E11D2E] transition-colors self-start"
+            href={productList}
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-md border border-white/10 bg-slate-900 px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-widest text-slate-200 hover:border-[#E11D2E] hover:text-white"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Products
           </Link>
+          <Breadcrumbs items={[{ label: 'Products', path: '/products', href: productList }, { label: product.name }]} />
         </div>
 
         {/* Two-Column Details Grid */}

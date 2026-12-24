@@ -13,6 +13,7 @@ export function Services() {
     <div className="relative min-h-screen bg-slate-950 pb-20">
       {/* Services Header */}
       <PageHeader
+        crumb="Services"
         eyebrow="OUR SERVICES"
         title="LIGHTING, SOUND & ELECTRICAL EXPERTS"
         subtitle="Everything from headlight restoration to custom LED builds and horn upgrades — done right the first time."
