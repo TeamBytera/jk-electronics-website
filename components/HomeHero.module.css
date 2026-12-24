@@ -1,6 +1,7 @@
 /* The photo behind the home page headline. It sits beside the text (above it on
-   phones and tablets) rather than under it, so it can show at full brightness
-   while the text stays readable. In dark mode its edges fade into the page. In
+   phones and tablets) rather than under it, so it can stay clear while
+   the text stays readable. A slight veil in the page colour softens it, a little
+   stronger on the side nearest the headline. In dark mode its edges fade into the page. In
    light mode a dark photo fading into white looks smudged, so it keeps clean
    edges there. */
 .scene {
@@ -10,6 +11,18 @@
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--veil-direction, to top),
+    color-mix(in srgb, var(--color-slate-950) var(--veil-edge, 40%), transparent),
+    color-mix(in srgb, var(--color-slate-950) var(--veil, 20%), transparent) 40%
+  );
+  pointer-events: none;
 }
 
 .scene img {
@@ -23,7 +36,10 @@
   padding-top: 15rem;
 }
 
+/* White over a dark photo looks grey sooner, so light mode uses less. */
 :global(:root[data-theme="light"]) .scene {
+  --veil-edge: 24%;
+  --veil: 14%;
   height: 10rem;
   -webkit-mask-image: none;
   mask-image: none;
@@ -45,6 +61,7 @@
 
 @media (min-width: 80rem) {
   .scene {
+    --veil-direction: to right;
     inset: 0 0 0 52%;
     height: auto;
     -webkit-mask-image:
