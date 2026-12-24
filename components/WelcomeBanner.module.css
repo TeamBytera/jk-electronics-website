@@ -1,6 +1,7 @@
 /* "Book a Visit" banner: a parked car at night whose headlight switches on
-   and lights the headline. Dark in both themes, like the photo banners.
-   Colours are the two kinds of car light: cool LED white and warm halogen. */
+   and lights the headline. Colours are the two kinds of car light: cool LED
+   white and warm halogen. The panel follows the site's light or dark mode;
+   the photo is a night scene in both. */
 
 .backdrop {
   position: fixed;
@@ -12,8 +13,17 @@
 }
 
 .popup {
-  --night: #0a1521;
-  --led: #d6ecff;
+  --panel: #0a1521;
+  --title: #fff;
+  --title-glow: rgb(150 205 255 / 0.55);
+  --text: #d6ecff;
+  --text-quiet: #a9bfd3;
+  --edge: rgb(214 236 255 / 0.18);
+  --hover: rgb(214 236 255 / 0.1);
+  --focus: #fff;
+  --beam-near: rgb(190 224 255 / 0.4);
+  --beam-far: rgb(120 185 255 / 0.13);
+  --photo-fade: transparent;
   --halogen: #ffc44d;
   --lamp-x: 57%;
   --lamp-y: 56%;
@@ -27,15 +37,34 @@
   overflow: hidden auto;
   transform: translate(-50%, -50%);
   border-radius: 1rem;
-  background: var(--night);
-  color: #fff;
+  background: var(--panel);
+  color: var(--title);
   outline: none;
   box-shadow:
-    0 0 0 1px rgb(214 236 255 / 0.18),
+    0 0 0 1px var(--edge),
     0 30px 80px rgb(0 0 0 / 0.6);
   transition:
     opacity 200ms ease,
     transform 200ms ease;
+}
+
+:global(:root[data-theme="light"]) .backdrop {
+  background: rgb(15 30 48 / 0.5);
+}
+
+:global(:root[data-theme="light"]) .popup {
+  --panel: #fff;
+  --title: #0b1b2b;
+  --title-glow: transparent;
+  --text: #33475b;
+  --text-quiet: #55697d;
+  --edge: rgb(11 27 43 / 0.1);
+  --hover: rgb(11 27 43 / 0.07);
+  --focus: #0b1b2b;
+  --beam-near: rgb(150 205 255 / 0.6);
+  --beam-far: rgb(150 205 255 / 0.32);
+  /* A night photo fading into white looks muddy, so it ends on a clean edge. */
+  --photo-fade: #000;
 }
 
 .backdrop[data-starting-style],
@@ -54,8 +83,8 @@
   position: relative;
   overflow: hidden;
   height: 12.5rem;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, var(--photo-fade));
+  mask-image: linear-gradient(to bottom, #000 62%, var(--photo-fade));
 }
 
 .photo img {
@@ -94,8 +123,8 @@
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.01em;
-  color: #fff;
-  text-shadow: 0 0 32px rgb(150 205 255 / 0.55);
+  color: var(--title);
+  text-shadow: 0 0 32px var(--title-glow);
 }
 
 .message {
@@ -103,7 +132,7 @@
   max-width: 34ch;
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--led);
+  color: var(--text);
 }
 
 .hours {
@@ -112,7 +141,7 @@
   grid-template-columns: auto 1fr;
   gap: 0.25rem 1rem;
   font-size: 0.875rem;
-  color: #a9bfd3;
+  color: var(--text-quiet);
 }
 
 .hours div {
@@ -120,7 +149,7 @@
 }
 
 .hours dd {
-  color: #fff;
+  color: var(--title);
   font-variant-numeric: tabular-nums;
 }
 
@@ -157,14 +186,14 @@
   min-height: 3.25rem;
   padding: 0 1rem;
   border-radius: 0.5rem;
-  color: var(--led);
+  color: var(--text);
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
 }
 
 .dismiss:hover {
-  background: rgb(214 236 255 / 0.1);
+  background: var(--hover);
 }
 
 .close {
@@ -188,8 +217,12 @@
 .book:focus-visible,
 .dismiss:focus-visible,
 .close:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+:global(:root[data-theme="light"]) .content {
+  padding-top: 1.25rem;
 }
 
 /* Wide screens: the car sits on the left and its beam reaches the headline. */
@@ -208,8 +241,8 @@
     position: absolute;
     inset: 0 44% 0 0;
     height: auto;
-    -webkit-mask-image: linear-gradient(to right, #000 68%, transparent);
-    mask-image: linear-gradient(to right, #000 68%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 68%, var(--photo-fade));
+    mask-image: linear-gradient(to right, #000 68%, var(--photo-fade));
   }
 
   .photo img {
@@ -220,7 +253,7 @@
     display: block;
     position: absolute;
     inset: 0;
-    background: radial-gradient(75% 130% at 31% 55%, rgb(190 224 255 / 0.4), rgb(120 185 255 / 0.13) 60%, transparent);
+    background: radial-gradient(75% 130% at 31% 55%, var(--beam-near), var(--beam-far) 60%, transparent);
     -webkit-mask-image: conic-gradient(from 90deg at 31% 55%, #000 6deg, transparent 24deg 336deg, #000 354deg);
     mask-image: conic-gradient(from 90deg at 31% 55%, #000 6deg, transparent 24deg 336deg, #000 354deg);
     pointer-events: none;
@@ -234,6 +267,25 @@
 
   .title {
     font-size: 4rem;
+  }
+
+  :global(:root[data-theme="light"]) .content {
+    padding-top: 2.5rem;
+  }
+
+  /* The clean edge must stop before the text column starts. */
+  :global(:root[data-theme="light"]) .photo {
+    right: 50%;
+  }
+
+  /* The close button sits on the white panel here, not on the photo. */
+  :global(:root[data-theme="light"]) .close {
+    background: transparent;
+    color: var(--title);
+  }
+
+  :global(:root[data-theme="light"]) .close:hover {
+    background: var(--hover);
   }
 }
 

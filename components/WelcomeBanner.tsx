@@ -60,7 +60,7 @@ export function WelcomeBanner() {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.backdrop} />
-        <Dialog.Popup ref={popupRef} initialFocus={popupRef} className={`stay-dark ${styles.popup}`}>
+        <Dialog.Popup ref={popupRef} initialFocus={popupRef} className={styles.popup}>
           <div className={styles.photo} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={WELCOME_BANNER.image} alt="" />
