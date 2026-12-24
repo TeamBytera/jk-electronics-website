@@ -13,11 +13,17 @@ export type BookingRequest = {
   name: string
   email: string
   phone: string
+  /** year: null means "Not sure"; undefined (not answered) is refused. */
+  vehicle: { make: string; model: string; year: number | null | undefined }
+  issue: string
   whatsappConfirmed: boolean
   turnstileToken: string
 }
 
-export type BookingCreated = { reference: string; status: 'PENDING'; date: string; start: string; end: string }
+export type BookingCreated = { reference: string; status: 'PENDING'; date: string; start: string; end: string
+  /** Lets this browser add photos for 30 minutes. */
+  upload?: { token: string; expiresAt: string }
+}
 
 export class BookingError extends Error {
   constructor(
@@ -72,6 +78,19 @@ export function createBooking(body: BookingRequest) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+  })
+}
+
+// Long enough for 1 MB on a slow phone connection.
+const UPLOAD_TIMEOUT_MS = 90_000
+
+/** Sends one shrunk photo (JPEG) of a booking just made. Sending a position twice is safe. */
+export function uploadPhoto(token: string, position: number, photo: Blob) {
+  return call<{ position: number }>(`/v1/public/booking-photos/${position}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'image/jpeg', Authorization: `Bearer ${token}` },
+    body: photo,
+    signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),
   })
 }
 
