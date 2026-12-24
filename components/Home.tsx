@@ -145,7 +145,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 stay-dark rounded-md bg-[#1D4ED8] px-7 py-4 font-sans text-sm font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(29,78,216,0.45)] transition-all hover:scale-[1.03] hover:bg-[#1E40AF]"
+                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-slate-900 px-[26px] py-[14px] font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-white hover:text-slate-900"
               >
                 View Services
               </Link>
