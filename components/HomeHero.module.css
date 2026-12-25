@@ -98,3 +98,13 @@
     padding-top: 8rem;
   }
 }
+
+/* Monitors: zoom the photo just enough to end after the car, so the bulbs beside
+   it are not cut in half at the screen edge. Wider windows have room for them. */
+@media (min-width: 96rem) and (max-aspect-ratio: 43/20) {
+  .scene img {
+    width: 190%;
+    max-width: none;
+    object-position: 0% 90%;
+  }
+}

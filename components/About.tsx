@@ -69,7 +69,7 @@ export function About() {
 
       {/* Intro Section */}
       <section className="relative overflow-hidden bg-slate-950 pb-20 sm:pb-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid max-w-page items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900">
               <img
@@ -119,7 +119,7 @@ export function About() {
           <div className="absolute -left-10 top-0 h-full w-40 -skew-x-12 bg-white" />
           <div className="absolute left-32 top-0 h-full w-24 -skew-x-12 bg-white/50" />
         </div>
-        <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="relative mx-auto grid max-w-page grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
           {STATS.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.08} className="text-center">
               <p className="font-display text-5xl font-normal text-white sm:text-6xl">
@@ -135,7 +135,7 @@ export function About() {
 
       {/* Values Section */}
       <section className="bg-slate-950 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Why Choose Us"
             title="Trust, Quality & Craftsmanship"

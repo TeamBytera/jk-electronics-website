@@ -28,7 +28,7 @@ export function PageHeader({ crumb, eyebrow, title, subtitle, image }: PageHeade
       </div>
 
       {/* Content wrapper */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-page px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: crumb }]} />
         <div className="mt-6 max-w-3xl">
           <Reveal>

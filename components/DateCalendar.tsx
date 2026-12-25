@@ -86,7 +86,7 @@ export function DateCalendar({
 
       <div className="grid grid-cols-7 gap-1 sm:gap-1.5" aria-hidden="true">
         {WEEKDAYS.map((w) => (
-          <span key={w} className="pb-1 text-center font-sans text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <span key={w} className="pb-1 text-center font-sans text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">
             {w}
           </span>
         ))}
@@ -124,10 +124,10 @@ export function DateCalendar({
             >
               {Number(d.slice(8))}
               {shut && !isToday && (
-                <span className="mt-0.5 font-sans text-[9px] font-bold uppercase tracking-wider text-slate-500 ">Closed</span>
+                <span className="mt-0.5 font-sans text-[0.5625rem] font-bold uppercase tracking-wider text-slate-500 ">Closed</span>
               )}
               {isToday && (
-                <span className={`mt-0.5 font-sans text-[9px] font-bold uppercase tracking-wider ${selected ? 'text-white' : 'text-[#E11D2E]'}`}>
+                <span className={`mt-0.5 font-sans text-[0.5625rem] font-bold uppercase tracking-wider ${selected ? 'text-white' : 'text-[#E11D2E]'}`}>
                   Today
                 </span>
               )}

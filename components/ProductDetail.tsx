@@ -72,7 +72,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
 
   return (
     <div className="relative min-h-screen bg-slate-950 pt-28 pb-20 font-sans text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
         {/* Back button and breadcrumb */}
         <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center border-b border-white/5">
           <Link
@@ -222,7 +222,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                   {selectedModel && (
                     <div className="mt-4 flex items-center justify-between rounded-xl border border-white/5 bg-slate-900/60 p-4">
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">
                           Selected Model
                         </span>
                         <p className="text-sm font-semibold text-white mt-0.5">
@@ -230,7 +230,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                         </p>
                       </div>
                       <div className="flex flex-col items-end">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                        <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500 mb-1">
                           Availability
                         </span>
                         {getAvailabilityBadge(selectedModel.availability)}
@@ -252,7 +252,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                 <MessageCircle className="h-5 w-5 fill-white text-[#25D366]" />
                 Enquire via WhatsApp
               </a>
-              <p className="text-[11px] text-slate-500 text-center mt-3">
+              <p className="text-[0.6875rem] text-slate-500 text-center mt-3">
                 Need expert fitting? Mention your car model in the chat for custom installation packages.
               </p>
             </div>

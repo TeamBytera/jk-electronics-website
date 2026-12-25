@@ -80,7 +80,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
           />
         </div>
 
-        <div className={`relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 ${styles.content}`}>
+        <div className={`relative mx-auto w-full max-w-page px-4 pb-20 sm:px-6 lg:px-8 ${styles.content}`}>
           <div className="max-w-2xl">
             <motion.span
               initial={{
@@ -159,7 +159,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-slate-900 px-[26px] py-[14px] font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-white hover:text-slate-900"
+                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-slate-900 px-[calc(1.75rem-2px)] py-[calc(1rem-2px)] font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-white hover:text-slate-900"
               >
                 View Services
               </Link>
@@ -196,7 +196,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* ── Key Services ─────────────────────────────────── */}
       <section className="bg-slate-950 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="What We Do"
             title="Built for Headlights, Horns & Custom Mods"
@@ -244,7 +244,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* ── Featured Products ────────────────────────────── */}
       <section className="border-y border-white/10 bg-slate-900 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="In Store Now"
             title="Featured Products"
@@ -349,7 +349,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* ── Specialized Services & Capabilities Tags Section (SEO & Scope) ── */}
       <section className="border-t border-white/5 bg-slate-950 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center">
               <span className="font-display text-xs font-bold uppercase tracking-widest text-[#E11D2E]">
