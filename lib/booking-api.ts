@@ -50,18 +50,22 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
     throw new BookingError(0, "We couldn't reach the booking system. Check your connection and try again.")
   }
   if (res.ok) return (await res.json()) as T
+  throw toError(res.status, await res.text().catch(() => ''))
+}
+
+function toError(status: number, text: string): BookingError {
   let body: ErrorJson = {}
   try {
-    body = (await res.json()) as ErrorJson
+    body = JSON.parse(text) as ErrorJson
   } catch {
     // not JSON
   }
   const d = body.error?.details
   const message =
-    res.status === 429
+    status === 429
       ? 'Too many requests. Please wait a minute and try again.'
       : (body.error?.message ?? 'Something went wrong. Please try again.')
-  throw new BookingError(res.status, message, d?.reason, d?.fields, d?.slots)
+  return new BookingError(status, message, d?.reason, d?.fields, d?.slots)
 }
 
 export function getAvailability(date: string) {
@@ -91,6 +95,39 @@ export function uploadPhoto(token: string, position: number, photo: Blob) {
     headers: { 'Content-Type': 'image/jpeg', Authorization: `Bearer ${token}` },
     body: photo,
     signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),
+  })
+}
+
+// A slow connection may need many minutes for 50 MB, so only a standstill ends it.
+const VIDEO_STALL_MS = 60_000
+
+/**
+ * Sends the video of a booking just made. Sending it twice is safe. Uses
+ * XMLHttpRequest because fetch can't report how much has been sent.
+ */
+export function uploadVideo(token: string, video: Blob, onProgress: (sent: number) => void): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    let stall: ReturnType<typeof setTimeout>
+    const watch = () => {
+      clearTimeout(stall)
+      stall = setTimeout(() => xhr.abort(), VIDEO_STALL_MS)
+    }
+    xhr.upload.onprogress = (e) => {
+      watch()
+      if (e.lengthComputable) onProgress(e.loaded / e.total)
+    }
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve()
+      else reject(toError(xhr.status, xhr.responseText))
+    }
+    xhr.onerror = xhr.onabort = () => reject(new BookingError(0, 'The video did not upload.'))
+    xhr.onloadend = () => clearTimeout(stall)
+    xhr.open('PUT', `${API_BASE}/v1/public/booking-video`)
+    xhr.setRequestHeader('Content-Type', video.type || 'video/mp4')
+    xhr.setRequestHeader('Authorization', `Bearer ${token}`)
+    watch()
+    xhr.send(video)
   })
 }
 
