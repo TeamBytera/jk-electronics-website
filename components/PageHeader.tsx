@@ -1,6 +1,7 @@
 import React from 'react'
 import { Breadcrumbs } from './Breadcrumbs'
 import { Reveal } from '@/components/ui/Reveal'
+import { PAGE_TOP } from '@/data/notice'
 
 interface PageHeaderProps {
   /** Name of the page in the breadcrumb, as in the menu. */
@@ -11,9 +12,10 @@ interface PageHeaderProps {
   image: string
 }
 
+/** Sets the space above and below the page intro, so the section after it needs no top padding. */
 export function PageHeader({ crumb, eyebrow, title, subtitle, image }: PageHeaderProps) {
   return (
-    <div className="relative overflow-hidden bg-slate-950 pt-32 pb-24">
+    <div className={`relative overflow-hidden bg-slate-950 ${PAGE_TOP} pb-10 sm:pb-12`}>
       {/* Background image with parallax-like styling and custom dark overlays */}
       <div className="absolute inset-0 z-0">
         <img

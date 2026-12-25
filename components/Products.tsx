@@ -115,7 +115,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
       />
 
       {/* Filter and Search Bar Section */}
-      <section className="relative z-10 py-10">
+      <section className="relative z-10 pb-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             {/* Category Filter Tabs (Pill Buttons) */}

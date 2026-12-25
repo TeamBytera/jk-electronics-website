@@ -21,7 +21,7 @@ export function Services() {
       />
 
       {/* Services List Section */}
-      <section className="relative py-20 sm:py-24">
+      <section className="relative pb-20 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="space-y-24 sm:space-y-32">
             {SERVICES.map((service, i) => {

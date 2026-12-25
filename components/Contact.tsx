@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Reveal } from '@/components/ui/Reveal'
+import { PAGE_TOP } from '@/data/notice'
 import { BUSINESS, HOURS, WHATSAPP_LINK, TEL_LINK, MAIL_LINK, MAPS_DIRECTIONS_URL, MAPS_EMBED_URL } from '@/data/site'
 
 export function Contact() {
@@ -24,7 +25,7 @@ export function Contact() {
       </div>
 
       {/* ── Page Content ───────────────────────────────────────────────── */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-32 pb-24 sm:px-6 lg:px-8">
+      <div className={`relative z-10 mx-auto max-w-7xl px-4 ${PAGE_TOP} pb-24 sm:px-6 lg:px-8`}>
         {/* Header Section */}
         <Breadcrumbs items={[{ label: 'Contact' }]} />
         <div className="mt-6 max-w-2xl pb-12">

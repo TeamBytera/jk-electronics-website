@@ -68,7 +68,7 @@ export function About() {
       />
 
       {/* Intro Section */}
-      <section className="relative overflow-hidden bg-slate-950 py-20 sm:py-24">
+      <section className="relative overflow-hidden bg-slate-950 pb-20 sm:pb-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900">
