@@ -125,10 +125,12 @@
     @apply bg-background text-foreground;
   }
 
-  /* Selection Color (Red Highlight) */
+  /* Selected text: white on brand red, in both themes. Fixed colours on
+     purpose: --primary is an oklch() value, so hsl(var(--primary)) is invalid
+     and leaves no highlight, and --color-white turns dark in light mode. */
   ::selection {
-    background-color: hsl(var(--primary) / 0.85);
-    color: hsl(var(--primary-foreground));
+    background-color: #e11d2e;
+    color: #fff;
   }
 
   /* Subtle Automotive-themed Scrollbar */
