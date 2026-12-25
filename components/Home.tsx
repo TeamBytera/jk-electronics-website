@@ -23,6 +23,15 @@ const FEATURED_SERVICES = SERVICES.slice(0, 3)
 const HERO_ALT =
   'White car with bright LED headlights, a headlight and a tail light being repaired, and Philips headlight bulbs'
 
+// Each hero photo comes in these widths (hero-scene-960.webp and so on), so
+// phones get a small file and large or high-density screens a sharp one.
+const HERO_WIDTHS = [960, 1280, 1920, 2560, 3600]
+const heroSrcSet = (src: string) =>
+  HERO_WIDTHS.map((w) => `${src.replace('-1920.webp', `-${w}.webp`)} ${w}w`).join(', ')
+// How wide the whole photo is drawn, cropped parts included. Keep in step with
+// HomeHero.module.css.
+const HERO_SIZES = '(min-width: 96rem) 92vw, (min-width: 80rem) max(48vw, 165vh), 100vw'
+
 const TRUST = [
   {
     icon: Award,
@@ -65,6 +74,8 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
           {/* One photo per theme; CSS shows the matching one. Lazy, so the
               browser never downloads the hidden one. */}
           <img
+            sizes={HERO_SIZES}
+            srcSet={heroSrcSet(IMAGES.hero)}
             src={IMAGES.hero}
             alt={HERO_ALT}
             className={styles.darkPhoto}
@@ -72,6 +83,8 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
             fetchPriority="high"
           />
           <img
+            sizes={HERO_SIZES}
+            srcSet={heroSrcSet(IMAGES.heroLight)}
             src={IMAGES.heroLight}
             alt={HERO_ALT}
             className={styles.lightPhoto}

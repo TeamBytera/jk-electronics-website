@@ -89,8 +89,8 @@ export const TEL_LINK = `tel:${BUSINESS.phoneCall}`
 export const MAIL_LINK = `mailto:${BUSINESS.email}`
 
 export const IMAGES = {
-  hero: '/images/hero-scene.webp',
-  heroLight: '/images/hero-scene-light.webp',
+  hero: '/images/hero-scene-1920.webp',
+  heroLight: '/images/hero-scene-light-1920.webp',
   taillight: '/images/taillight.png',
   bulbs: '/images/bulbs.png',
   projector: '/images/projector.png',
