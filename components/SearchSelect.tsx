@@ -3,7 +3,14 @@
 import { ChevronDown } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 
-export type Option = { value: string; label: string }
+export type Option = {
+  value: string
+  label: string
+  /** Small text at the end of the row. */
+  hint?: string
+  /** Other words that find this option, in lower case without spaces or dashes. */
+  words?: readonly string[]
+}
 
 /** Ignores case, accents, spaces and dashes, so "chr" finds "C-HR". */
 const plain = (s: string) =>
@@ -12,12 +19,18 @@ const plain = (s: string) =>
     .replace(/[^\p{L}\p{N}]/gu, '')
     .toLowerCase()
 
-/** Matches that start with the typed text come first. */
+/** Matches that start with the typed text come first, then those that contain it, then those found by their other words. */
 function search(options: readonly Option[], typed: string): readonly Option[] {
   const q = plain(typed)
   if (!q) return options
-  const starts = options.filter((o) => plain(o.label).startsWith(q))
-  return [...starts, ...options.filter((o) => !starts.includes(o) && plain(o.label).includes(q))]
+  const rank = (o: Option) => {
+    const at = plain(o.label).indexOf(q)
+    if (at >= 0) return at === 0 ? 0 : 1
+    // From 3 letters, and "bikes" counts as "bike".
+    return q.length > 2 && o.words?.some((w) => w.startsWith(q) || `${w}s` === q) ? 2 : 3
+  }
+  const ranked = options.map((o) => ({ o, r: rank(o) }))
+  return [0, 1, 2].flatMap((r) => ranked.filter((x) => x.r === r).map((x) => x.o))
 }
 
 // Space kept free above the box when the page scrolls, for the fixed header and the label.
@@ -201,8 +214,9 @@ export function SearchSelect({
                 } ${o.value === value ? 'font-semibold' : ''}`}
               >
                 <span className="min-w-0 break-words">{o.label}</span>
+                {o.hint && <span className="ml-auto max-w-[55%] shrink-0 pl-3 text-right text-xs font-normal text-slate-400">{o.hint}</span>}
                 {o.value === value && (
-                  <span aria-hidden="true" className="ml-auto pl-2 text-[#E11D2E]">
+                  <span aria-hidden="true" className={`${o.hint ? '' : 'ml-auto'} pl-2 text-[#E11D2E]`}>
                     ✓
                   </span>
                 )}

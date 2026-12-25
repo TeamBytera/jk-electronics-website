@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, type ReactNode } from 'react'
-import { FIRST_VEHICLE_YEAR, MAKES, VEHICLES } from '@/data/vehicles'
+import { FIRST_VEHICLE_YEAR, KINDS, MAKES, VEHICLES, type Kind } from '@/data/vehicles'
 import type { BookingRequest } from '@/lib/booking-api'
 import { SearchSelect, type Option } from './SearchSelect'
 
@@ -13,7 +13,36 @@ const MODEL_MAX = 60
 
 const toOptions = (names: readonly string[]): Option[] => names.map((n) => ({ value: n, label: n }))
 const OTHER_OPTION: Option = { value: OTHER, label: 'Other (type it)' }
-const MAKE_OPTIONS = toOptions(MAKES)
+
+const kindsOf = (make: string) => Object.keys(VEHICLES[make] ?? {}) as Kind[]
+
+/** Typing "bike" finds the brands that make bikes. The kinds are shown unless it only makes cars. */
+const MAKE_OPTIONS: Option[] = MAKES.map((make) => {
+  const kinds = kindsOf(make)
+  return {
+    value: make,
+    label: make,
+    hint: kinds.some((k) => k !== 'car') ? kinds.map((k) => KINDS[k].many).join(', ') : undefined,
+    words: kinds.flatMap((k) => [...KINDS[k].words]),
+  }
+})
+
+/** A brand that makes several kinds shows the kind beside each model, and typing "bike" finds its bikes. */
+function modelOptions(make: string): Option[] {
+  const kinds = kindsOf(make)
+  return kinds.flatMap((k) =>
+    (VEHICLES[make][k] ?? []).map((m) => ({
+      value: m,
+      label: m,
+      // Names like "RE (three-wheeler)" already say it.
+      hint: kinds.length > 1 && !m.includes('(') ? KINDS[k].one : undefined,
+      words: KINDS[k].words,
+    })),
+  )
+}
+
+/** Some brands are listed without models, so the box to type one shows straight away. */
+const noModels = (make: string) => make !== '' && make !== OTHER && modelOptions(make).length === 0
 
 export type VehicleChoice = { make: string; makeText: string; model: string; modelText: string; year: string }
 export const NO_VEHICLE: VehicleChoice = { make: '', makeText: '', model: '', modelText: '', year: '' }
@@ -48,7 +77,7 @@ export function VehicleFields({
   const years = useMemo(() => toOptions(Array.from({ length: latestYear - FIRST_VEHICLE_YEAR + 1 }, (_, i) => String(latestYear - i))), [latestYear])
   const otherMake = value.make === OTHER
   const otherModel = !otherMake && value.model === OTHER
-  const models = useMemo(() => toOptions(VEHICLES[value.make] ?? []), [value.make])
+  const models = useMemo(() => modelOptions(value.make), [value.make])
 
   const modelBox = (
     <input
@@ -79,7 +108,7 @@ export function VehicleFields({
           pinned={OTHER_OPTION}
           placeholder="Choose or type a brand"
           // A new brand has different models, so the old model is cleared.
-          onPick={(make, typed) => (make !== value.make || typed) && onChange({ ...value, make, makeText: typed.slice(0, MAKE_MAX), model: '', modelText: '' })}
+          onPick={(make, typed) => (make !== value.make || typed) && onChange({ ...value, make, makeText: typed.slice(0, MAKE_MAX), model: noModels(make) ? OTHER : '', modelText: '' })}
           inputClass={inputClass}
           aria={otherMake ? undefined : aria('vehicle.make')}
         />
