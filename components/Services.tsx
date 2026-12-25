@@ -48,9 +48,8 @@ export function Services() {
                         <img
                           src={service.image}
                           alt={service.imageAlt}
-                          className="h-full w-full object-cover opacity-90 transition-transform duration-500 hover:scale-103"
+                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-103"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
                       </div>
                     </Reveal>
                   </div>

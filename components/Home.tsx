@@ -213,7 +213,6 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
                       alt={service.imageAlt}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent" />
                     <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[#E11D2E] text-white shadow-[0_0_15px_rgba(225,29,46,0.6)]">
                       <service.icon className="h-6 w-6" />
                     </div>
