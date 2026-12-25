@@ -75,9 +75,8 @@ export function About() {
               <img
                 src={IMAGES.carAbout}
                 alt="Inside the JK Electronics workshop"
-                className="w-full object-cover opacity-80"
+                className="w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -90,7 +89,8 @@ export function About() {
             </h2>
             <div className="mt-6 space-y-5 font-sans text-base leading-relaxed text-slate-300">
               <p>
-                {BUSINESS.name} started with a simple goal — help drivers see
+                {BUSINESS.name}{' '}
+                started with a simple goal — help drivers see
                 the road clearly and give their vehicles a bold, standout look.
                 Today we&apos;re a full automotive lighting, sound and electrical
                 shop trusted by the local community.
