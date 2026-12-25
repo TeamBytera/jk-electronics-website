@@ -1,9 +1,8 @@
 /* The photo behind the home page headline. It sits beside the text (above it on
    phones and tablets) rather than under it, so it can stay clear while
    the text stays readable. A slight veil in the page colour softens it, a little
-   stronger on the side nearest the headline. In dark mode its edges fade into the page. In
-   light mode a dark photo fading into white looks smudged, so it keeps clean
-   edges there. */
+   stronger on the side nearest the headline. Its edges fade into the page. Each
+   theme has its own photo, dark or light, so the fade matches the page colour. */
 .scene {
   position: absolute;
   inset: 4rem 0 auto;
@@ -36,22 +35,30 @@
   padding-top: 15rem;
 }
 
-/* White over a dark photo looks grey sooner, so light mode uses less. */
+.scene .lightPhoto {
+  display: none;
+}
+
+/* The light photo is already pale, so it needs almost no veil, and a shorter
+   fade at the bottom keeps the front of the car clear. */
 :global(:root[data-theme="light"]) .scene {
-  --veil-edge: 24%;
-  --veil: 14%;
-  height: 10rem;
-  -webkit-mask-image: none;
-  mask-image: none;
+  --veil-edge: 12%;
+  --veil: 0%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent);
+}
+
+:global(:root[data-theme="light"]) .scene .darkPhoto {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .scene .lightPhoto {
+  display: block;
 }
 
 @media (min-width: 48rem) {
   .scene {
     height: 24rem;
-  }
-
-  :global(:root[data-theme="light"]) .scene {
-    height: 22rem;
   }
 
   .content {
@@ -75,9 +82,12 @@
   }
 
   :global(:root[data-theme="light"]) .scene {
-    inset: 5.5rem 0 3rem 55%;
-    height: auto;
-    border-radius: 1.25rem 0 0 1.25rem;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 14%),
+      linear-gradient(to bottom, transparent 3.5rem, #000 8rem, #000 93%, transparent);
+    mask-image:
+      linear-gradient(to right, transparent, #000 14%),
+      linear-gradient(to bottom, transparent 3.5rem, #000 8rem, #000 93%, transparent);
   }
 
   .scene img {

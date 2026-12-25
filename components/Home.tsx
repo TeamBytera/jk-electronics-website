@@ -20,6 +20,9 @@ import styles from './HomeHero.module.css'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
 
+const HERO_ALT =
+  'White car with bright LED headlights, a headlight and a tail light being repaired, and Philips headlight bulbs'
+
 const TRUST = [
   {
     icon: Award,
@@ -59,9 +62,20 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
       {/* ── Hero Section ─────────────────────────────────────────── */}
       <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-950">
         <div className={styles.scene}>
+          {/* One photo per theme; CSS shows the matching one. Lazy, so the
+              browser never downloads the hidden one. */}
           <img
             src={IMAGES.hero}
-            alt="White car with bright LED headlights, a headlight and a tail light being repaired, and Philips headlight bulbs"
+            alt={HERO_ALT}
+            className={styles.darkPhoto}
+            loading="lazy"
+            fetchPriority="high"
+          />
+          <img
+            src={IMAGES.heroLight}
+            alt={HERO_ALT}
+            className={styles.lightPhoto}
+            loading="lazy"
             fetchPriority="high"
           />
         </div>

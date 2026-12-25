@@ -90,6 +90,7 @@ export const MAIL_LINK = `mailto:${BUSINESS.email}`
 
 export const IMAGES = {
   hero: '/images/hero-scene.webp',
+  heroLight: '/images/hero-scene-light.webp',
   taillight: '/images/taillight.png',
   bulbs: '/images/bulbs.png',
   projector: '/images/projector.png',
