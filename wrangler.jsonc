@@ -12,8 +12,19 @@
     // On its workers.dev address until the shop has a domain.
     "staging": {
       "name": "jk-electronics-staging",
+      "account_id": "6257a5a2e3555e3e3a8b76da892908c4",
       "workers_dev": true,
       "preview_urls": false
+    },
+
+    // PRODUCTION: npm run deploy:production (builds against the live API), in
+    // the shop's own Cloudflare account.
+    "production": {
+      "name": "jk-electronics-production",
+      "account_id": "282ec55e0eb1bcfe6ba6de572c957665",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "jkelectronics.lk", "custom_domain": true }]
     }
   }
 }
