@@ -15,7 +15,7 @@ const SCHEMA_AVAILABILITY: Record<string, string> = {
 // Google shows a product result only when there is a price, a review or a
 // rating, and reports an error otherwise. So products without a price get none.
 function productJsonLd(product: CatalogProduct, url: string) {
-  const { priceMin, priceMax } = product
+  const { priceMin, priceMax, salePrice } = product
   if (priceMin === null) return null
   const shared = {
     priceCurrency: 'LKR',
@@ -31,7 +31,7 @@ function productJsonLd(product: CatalogProduct, url: string) {
     image: product.additionalImages?.map((i) => i.src) ?? [],
     offers:
       priceMax === null || priceMax === priceMin
-        ? { '@type': 'Offer', price: priceMin, ...shared }
+        ? { '@type': 'Offer', price: salePrice ?? priceMin, ...shared }
         : { '@type': 'AggregateOffer', lowPrice: priceMin, highPrice: priceMax, ...shared },
   }
 }

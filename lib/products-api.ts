@@ -18,6 +18,8 @@ export type ApiProductCard = {
   availability: ApiAvailability
   priceMinLkr: number | null
   priceMaxLkr: number | null
+  /** What the customer pays while the item is on sale; null when it is not. */
+  salePriceLkr: number | null
   image: ApiImage | null
 }
 
@@ -41,6 +43,7 @@ export type CatalogProduct = {
   price: string | null
   priceMin: number | null
   priceMax: number | null
+  salePrice: number | null
   image: string | null
   imageAlt: string
   additionalImages?: { src: string; alt: string }[]
@@ -77,6 +80,8 @@ function fromCard(p: ApiProductCard): CatalogProduct {
     price: priceLabel(p.priceMinLkr, p.priceMaxLkr),
     priceMin: p.priceMinLkr,
     priceMax: p.priceMaxLkr,
+    // An API version from before discounts does not send it.
+    salePrice: p.salePriceLkr ?? null,
     image: p.image ? imageSrc(p.image.url) : null,
     imageAlt: p.image?.alt ?? p.title,
   }

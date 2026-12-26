@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, MessageCircle, ArrowLeft, CheckCircle2, AlertTriangle, HelpCircle, ImageOff } from 'lucide-react'
 import { Breadcrumbs } from './Breadcrumbs'
+import { ProductPrice } from './ProductPrice'
 import { useProductListAddress } from '@/lib/list-address'
 import type { CatalogProduct } from '@/lib/products-api'
 import { whatsappTo } from '@/lib/whatsapp'
@@ -163,9 +164,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
               {/* Descriptions */}
               <div className="mt-6 space-y-4 text-slate-400 text-sm leading-relaxed sm:text-base">
                 <p>{product.description}</p>
-                {product.price && (
-                  <p className="font-display text-2xl tracking-wider text-white">{product.price}</p>
-                )}
+                <ProductPrice product={product} className="font-display text-2xl tracking-wider" />
                 {product.descriptionHtml && (
                   // Safe to insert: the API keeps only a few formatting tags, without attributes.
                   <div
