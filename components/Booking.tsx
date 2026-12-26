@@ -302,7 +302,7 @@ export function Booking() {
           <StepNumber n={2} /> Pick a time
         </h2>
         <p className="mt-2 font-sans text-sm text-slate-400">
-          {longDate(date)} · each visit is 1½ hours · book at least 4 hours ahead
+          {longDate(date)} · each visit is 1½ hours · book at least 2 hours ahead
         </p>
         <div aria-live="polite" className="mt-4">
           {slots === null ? (
