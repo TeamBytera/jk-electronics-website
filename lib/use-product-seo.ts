@@ -15,13 +15,21 @@ const SCHEMA_AVAILABILITY: Record<string, string> = {
 // Google shows a product result only when there is a price, a review or a
 // rating, and reports an error otherwise. So products without a price get none.
 function productJsonLd(product: CatalogProduct, url: string) {
-  const { priceMin, priceMax, salePrice } = product
-  if (priceMin === null) return null
   const shared = {
+    '@type': 'Offer',
     priceCurrency: 'LKR',
     availability: `https://schema.org/${SCHEMA_AVAILABILITY[product.availability] ?? 'InStock'}`,
     url,
   }
+  const pay = product.saleLkr ?? product.priceLkr
+  // One offer for the product, or one for each model that has a price.
+  const offers =
+    pay !== null
+      ? { ...shared, price: pay }
+      : (product.models ?? [])
+          .filter((m) => m.payLkr !== null)
+          .map((m) => ({ ...shared, name: m.name, price: m.payLkr, availability: `https://schema.org/${SCHEMA_AVAILABILITY[m.availability] ?? 'InStock'}` }))
+  if (Array.isArray(offers) && offers.length === 0) return null
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -29,10 +37,7 @@ function productJsonLd(product: CatalogProduct, url: string) {
     description: product.description,
     category: product.category,
     image: product.additionalImages?.map((i) => i.src) ?? [],
-    offers:
-      priceMax === null || priceMax === priceMin
-        ? { '@type': 'Offer', price: salePrice ?? priceMin, ...shared }
-        : { '@type': 'AggregateOffer', lowPrice: priceMin, highPrice: priceMax, ...shared },
+    offers,
   }
 }
 

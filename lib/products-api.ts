@@ -16,8 +16,10 @@ export type ApiProductCard = {
   category: { id: string; name: string }
   summary: string
   availability: ApiAvailability
+  /** The one price; null when the product is priced by model or has no price. */
   priceMinLkr: number | null
-  priceMaxLkr: number | null
+  /** True when the models have their own prices. An API from before that does not send it. */
+  priceByModel?: boolean
   /** What the customer pays while the item is on sale; null when it is not. */
   salePriceLkr: number | null
   image: ApiImage | null
@@ -26,7 +28,7 @@ export type ApiProductCard = {
 export type ApiProduct = Omit<ApiProductCard, 'image'> & {
   descriptionHtml: string
   features: string[]
-  models: { name: string; availability: ApiAvailability }[]
+  models: { name: string; availability: ApiAvailability; priceLkr?: number | null; salePriceLkr?: number | null }[]
   images: ApiImage[]
 }
 
@@ -41,14 +43,15 @@ export type CatalogProduct = {
   categoryId: string
   availability: string
   price: string | null
-  priceMin: number | null
-  priceMax: number | null
-  salePrice: number | null
+  priceLkr: number | null
+  /** Null when it is not on sale. */
+  salePrice: string | null
+  saleLkr: number | null
   image: string | null
   imageAlt: string
   additionalImages?: { src: string; alt: string }[]
   features?: string[]
-  models?: { name: string; availability: string }[]
+  models?: { name: string; availability: string; price: string | null; salePrice: string | null; payLkr: number | null }[]
 }
 
 export const AVAILABILITY_LABEL: Record<ApiAvailability, string> = {
@@ -60,10 +63,7 @@ export const AVAILABILITY_LABEL: Record<ApiAvailability, string> = {
 
 const rupees = (n: number) => `Rs. ${n.toLocaleString('en-LK')}`
 
-export function priceLabel(min: number | null, max: number | null): string | null {
-  if (min === null) return null
-  return max === null || max === min ? rupees(min) : `${rupees(min)} – ${rupees(max)}`
-}
+const priceLabel = (lkr: number | null | undefined) => (lkr == null ? null : rupees(lkr))
 
 export const imageSrc = (url: string) => `${API_BASE}${url}`
 
@@ -77,11 +77,11 @@ function fromCard(p: ApiProductCard): CatalogProduct {
     category: p.category.name,
     categoryId: p.category.id,
     availability: AVAILABILITY_LABEL[p.availability],
-    price: priceLabel(p.priceMinLkr, p.priceMaxLkr),
-    priceMin: p.priceMinLkr,
-    priceMax: p.priceMaxLkr,
+    price: p.priceByModel ? 'Price depends on model' : priceLabel(p.priceMinLkr),
+    priceLkr: p.priceMinLkr,
     // An API version from before discounts does not send it.
-    salePrice: p.salePriceLkr ?? null,
+    salePrice: priceLabel(p.salePriceLkr),
+    saleLkr: p.salePriceLkr ?? null,
     image: p.image ? imageSrc(p.image.url) : null,
     imageAlt: p.image?.alt ?? p.title,
   }
@@ -94,7 +94,13 @@ function fromProduct(p: ApiProduct): CatalogProduct {
     descriptionHtml: p.descriptionHtml,
     additionalImages: p.images.map((i) => ({ src: imageSrc(i.url), alt: i.alt })),
     features: p.features,
-    models: p.models.map((m) => ({ name: m.name, availability: AVAILABILITY_LABEL[m.availability] })),
+    models: p.models.map((m) => ({
+      name: m.name,
+      availability: AVAILABILITY_LABEL[m.availability],
+      price: priceLabel(m.priceLkr),
+      salePrice: priceLabel(m.salePriceLkr),
+      payLkr: m.salePriceLkr ?? m.priceLkr ?? null,
+    })),
   }
 }
 

@@ -198,7 +198,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                     Select Bulb / Fitment Model
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Click on a model to inspect its current store availability:
+                    Click on a model to see its price and availability:
                   </p>
 
                   <div className="mt-3 flex flex-wrap gap-2.5">
@@ -227,6 +227,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                         <p className="text-sm font-semibold text-white mt-0.5">
                           {selectedModel.name}
                         </p>
+                        <ProductPrice product={selectedModel} className="mt-1 font-display text-lg tracking-wide" />
                       </div>
                       <div className="flex flex-col items-end">
                         <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500 mb-1">
