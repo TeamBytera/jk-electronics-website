@@ -19,6 +19,7 @@ import {
   type BookingRequest,
   type Slot,
 } from '@/lib/booking-api'
+import { phoneProblem } from '@/lib/phone'
 import { Turnstile } from './Turnstile'
 import { DateCalendar } from './DateCalendar'
 import { JKSpinner } from './JKSpinner'
@@ -102,7 +103,8 @@ function missing(b: Omit<BookingRequest, 'turnstileToken'>): Record<string, stri
   if (b.vehicle.year === undefined) f['vehicle.year'] = 'Please choose the year, or "Not sure".'
   if (b.issue.trim().length < ISSUE_MIN) f.issue = 'Please describe the problem in a few words.'
   if (!b.name.trim()) f.name = 'Please enter your name.'
-  if (!b.phone.trim()) f.phone = 'Please enter your WhatsApp number.'
+  const wrongPhone = b.phone.trim() ? phoneProblem(b.phone, true) : 'Please enter your WhatsApp number.'
+  if (wrongPhone) f.phone = wrongPhone
   if (!b.whatsappConfirmed) f.whatsappConfirmed = 'Please confirm this number has WhatsApp.'
   if (!b.email.trim()) f.email = 'Please enter your email address.'
   return Object.keys(f).length > 0 ? f : null
@@ -131,6 +133,8 @@ export function Booking() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
+  /** The number was typed and left, so one that is too short is now wrong. */
+  const [phoneLeft, setPhoneLeft] = useState(false)
   const [hasWhatsApp, setHasWhatsApp] = useState(false)
   const [token, setToken] = useState<string | null>(null)
   const [turnstileReset, setTurnstileReset] = useState(0)
@@ -272,7 +276,9 @@ export function Booking() {
     )
   }
 
-  const fields = gaps ?? error?.fields ?? {}
+  const fields: Record<string, string | undefined> = { ...(gaps ?? error?.fields) }
+  // Checked while typing, before anything is sent.
+  if (!gaps && phone.trim()) fields.phone = phoneProblem(phone, phoneLeft) ?? undefined
   const aria = (key: string) => ({
     'aria-invalid': fields[key] ? true : undefined,
     'aria-describedby': fields[key] ? `${key}-error` : undefined,
@@ -426,6 +432,7 @@ export function Booking() {
               placeholder="07X XXX XXXX"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
+              onBlur={() => setPhoneLeft(phone.trim() !== '')}
               className={input}
               {...aria('phone')}
             />
