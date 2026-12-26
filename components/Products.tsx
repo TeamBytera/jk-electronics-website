@@ -1,17 +1,65 @@
 "use client"
 
-import { useState } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { ImageOff, Loader2, MessageCircle, Search } from 'lucide-react'
 import { PageHeader } from './PageHeader'
+import { Pagination, readPageSize } from './Pagination'
 import { Reveal } from './ui/Reveal'
 import { IMAGES, WHATSAPP_LINK } from '@/data/site'
 import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
+import { rememberProductList } from '@/lib/list-address'
 import { whatsappTo } from '@/lib/whatsapp'
 
+/** 4 columns x 3 rows on a laptop, 6 x 2 on a large monitor. */
+const DEFAULT_PAGE_SIZE = 12
+
+type View = { category: string; search: string; size: number; page: number }
+
+function readView(): View {
+  const params = new URLSearchParams(window.location.search)
+  return {
+    category: params.get('category') ?? 'ALL',
+    search: params.get('q') ?? '',
+    size: readPageSize(params.get('size'), DEFAULT_PAGE_SIZE),
+    page: Math.max(1, Math.floor(Number(params.get('page'))) || 1),
+  }
+}
+
+/**
+ * Reports every change of the address (Back, Forward, the menu link). It is its
+ * own component because useSearchParams leaves everything up to the nearest
+ * Suspense out of the built HTML, and the product list has to stay in there
+ * for search engines.
+ */
+function AddressWatcher({ onChange }: { onChange: () => void }) {
+  const params = useSearchParams()
+  useEffect(onChange, [params, onChange])
+  return null
+}
+
 export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
-  const [activeCategory, setActiveCategory] = useState('ALL')
-  const [searchQuery, setSearchQuery] = useState('')
+  const [view, setView] = useState<View>({ category: 'ALL', search: '', size: DEFAULT_PAGE_SIZE, page: 1 })
+  const listTop = useRef<HTMLElement>(null)
+  const followAddress = useCallback(() => {
+    rememberProductList()
+    setView(readView())
+  }, [])
+
+  // The filters and page live in the address, so Back from a product returns to the same list.
+  function show(changes: Partial<View>) {
+    const next = { ...view, page: 1, ...changes }
+    const params = new URLSearchParams()
+    if (next.category !== 'ALL') params.set('category', next.category)
+    if (next.search) params.set('q', next.search)
+    if (next.size !== DEFAULT_PAGE_SIZE) params.set('size', String(next.size))
+    if (next.page > 1) params.set('page', String(next.page))
+    const query = params.toString()
+    setView(next)
+    window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname)
+  }
+
   const catalog = useCatalog(snapshot)
   const products = catalog.state === 'ready' ? catalog.data.products : []
   const categories = [
@@ -21,12 +69,21 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
-      activeCategory === 'ALL' || product.categoryId === activeCategory
+      view.category === 'ALL' || product.categoryId === view.category
     const matchesSearch =
-      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.description.toLowerCase().includes(searchQuery.toLowerCase())
+      product.name.toLowerCase().includes(view.search.toLowerCase()) ||
+      product.description.toLowerCase().includes(view.search.toLowerCase())
     return matchesCategory && matchesSearch
   })
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / view.size))
+  const page = Math.min(view.page, totalPages)
+  const firstShown = (page - 1) * view.size
+
+  function turnTo(next: number, size = view.size) {
+    show({ page: next, size })
+    listTop.current?.scrollIntoView({ block: 'start' })
+  }
 
   // Function to determine availability badge styling
   const getAvailabilityStyle = (status: string) => {
@@ -44,8 +101,13 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
 
   return (
     <div className="relative min-h-screen bg-slate-950 pb-20">
+      <Suspense fallback={null}>
+        <AddressWatcher onChange={followAddress} />
+      </Suspense>
+
       {/* Products Header */}
       <PageHeader
+        crumb="Products"
         eyebrow="INVENTORY"
         title="PRODUCTS IN STORE"
         subtitle="A display of the headlights, bulbs, lighting and horn systems we stock. Message us to check current pricing and fitment."
@@ -53,8 +115,8 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
       />
 
       {/* Filter and Search Bar Section */}
-      <section className="relative z-10 py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative z-10 pb-10">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             {/* Category Filter Tabs (Pill Buttons) */}
             <div className="flex flex-wrap gap-2.5">
@@ -62,10 +124,10 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                 <button
                   key={category.id}
                   type="button"
-                  aria-pressed={activeCategory === category.id}
-                  onClick={() => setActiveCategory(category.id)}
+                  aria-pressed={view.category === category.id}
+                  onClick={() => show({ category: category.id })}
                   className={`rounded-full px-5 py-2 font-display text-xs font-normal uppercase tracking-widest transition-all ${
-                    activeCategory === category.id
+                    view.category === category.id
                       ? 'bg-[#E11D2E] text-white shadow-lg shadow-[#E11D2E]/25'
                       : 'border border-white/10 bg-slate-950/40 text-slate-400 hover:border-white/20 hover:text-white'
                   }`}
@@ -82,8 +144,8 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
               </span>
               <input
                 type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                value={view.search}
+                onChange={(e) => show({ search: e.target.value })}
                 placeholder="Search products..."
                 aria-label="Search products"
                 className="w-full rounded-md border border-white/10 bg-slate-900/50 py-2.5 pl-10 pr-4 font-sans text-sm text-slate-200 placeholder-slate-500 outline-none transition-colors focus:border-[#E11D2E]/50 focus:ring-1 focus:ring-[#E11D2E]/30"
@@ -94,8 +156,8 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
       </section>
 
       {/* Products Grid Section */}
-      <section className="py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section ref={listTop} className="scroll-mt-20 py-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           {catalog.state === 'loading' ? (
             <p className="flex items-center justify-center gap-2 py-20 font-sans text-sm text-slate-400" role="status">
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Loading products…
@@ -119,91 +181,109 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
               </p>
             </Reveal>
           ) : (
-            <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredProducts.map((product, i) => {
-                const whatsappUrl = whatsappTo(
-                  `Hi JK Electronics, I'm inquiring about the "${product.name}" listed in your inventory.`
-                )
+            <>
+              {totalPages > 1 && (
+                <p className="mb-4 font-sans text-sm text-slate-400" aria-live="polite">
+                  Showing {firstShown + 1}–{Math.min(firstShown + view.size, filteredProducts.length)} of {filteredProducts.length} products
+                </p>
+              )}
+              {/* Products on other pages are hidden, not left out, so crawlers that don't run JavaScript still read them all. */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 min-[120rem]:grid-cols-6">
+                {filteredProducts.map((product, i) => {
+                  const whatsappUrl = whatsappTo(
+                    `Hi JK Electronics, I'm inquiring about the "${product.name}" listed in your inventory.`
+                  )
 
-                return (
-                  <Reveal key={product.slug} delay={Math.min(i, 8) * 0.05} className="h-full">
-                    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-slate-900 transition-all hover:border-[#E11D2E]/30 hover:shadow-xl hover:shadow-black/50">
-                      {/* Product Image Container */}
-                      <Link href={productHref(product.slug)} className="block relative overflow-hidden bg-slate-950 aspect-[16/10]">
-                        {product.image ? (
-                          <img
-                            src={product.image}
-                            alt={product.imageAlt}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-103"
-                          />
-                        ) : (
-                          <span className="flex h-full w-full items-center justify-center text-slate-700">
-                            <ImageOff className="h-10 w-10" aria-hidden="true" />
-                          </span>
-                        )}
+                  return (
+                    <div key={product.slug} hidden={i < firstShown || i >= firstShown + view.size}>
+                      <Reveal delay={Math.min(i % view.size, 8) * 0.05} className="h-full">
+                        <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/5 bg-slate-900 transition-all hover:border-[#E11D2E]/30 hover:shadow-xl hover:shadow-black/50">
+                          {/* Product Image Container */}
+                          <Link href={productHref(product.slug)} className="block relative overflow-hidden bg-slate-950 aspect-[16/10]">
+                            {product.image ? (
+                              <img
+                                src={product.image}
+                                alt={product.imageAlt}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-103"
+                              />
+                            ) : (
+                              <span className="flex h-full w-full items-center justify-center text-slate-700">
+                                <ImageOff className="h-10 w-10" aria-hidden="true" />
+                              </span>
+                            )}
                         
-                        {/* Availability Badge */}
-                        <div className="absolute right-4 top-4">
-                          <span className={`rounded-full px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-wider ${getAvailabilityStyle(product.availability)}`}>
-                            {product.availability}
-                          </span>
-                        </div>
-                      </Link>
-
-                      {/* Product Details */}
-                      <div className="flex flex-grow flex-col p-6">
-                        {/* Category */}
-                        <span className="font-display text-xs font-semibold tracking-wider text-[#E11D2E] uppercase">
-                          {product.category}
-                        </span>
-
-                        {/* Name */}
-                        <Link href={productHref(product.slug)} className="hover:text-[#E11D2E] transition-colors">
-                          <h3 className="mt-1.5 font-display text-2xl font-normal uppercase tracking-wider text-white">
-                            {product.name}
-                          </h3>
-                        </Link>
-
-                        {/* Description */}
-                        <p className="mt-2.5 flex-grow font-sans text-sm leading-relaxed text-slate-400">
-                          {product.description}
-                        </p>
-                        {product.price && (
-                          <p className="mt-3 font-display text-lg tracking-wider text-white">{product.price}</p>
-                        )}
-
-                        {/* Action Buttons */}
-                        <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/5 pt-5">
-                          <Link
-                            href={productHref(product.slug)}
-                            className="inline-flex items-center justify-center rounded-md border border-white/10 bg-slate-950/40 py-2.5 font-display text-xs font-semibold uppercase tracking-widest text-slate-300 transition-all hover:border-[#E11D2E] hover:text-white hover:bg-slate-900"
-                          >
-                            Details
+                            {/* Availability Badge */}
+                            <div className="absolute right-2 top-2 flex">
+                              <span className={`stay-dark rounded-full px-2 py-0.5 font-sans text-[0.625rem] font-semibold uppercase tracking-wider ${getAvailabilityStyle(product.availability)}`}>
+                                {product.availability}
+                              </span>
+                            </div>
                           </Link>
-                          <a
-                            href={whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#E11D2E]/10 border border-[#E11D2E]/20 py-2.5 font-display text-xs font-semibold uppercase tracking-widest text-[#E11D2E] transition-all hover:bg-[#E11D2E] hover:text-white"
-                          >
-                            <MessageCircle className="h-3.5 w-3.5" />
-                            Ask
-                          </a>
+
+                          {/* Product Details */}
+                          <div className="flex flex-grow flex-col p-3 sm:p-3.5">
+                            {/* Category */}
+                            <span className="font-display text-[0.6875rem] font-semibold tracking-wider text-[#E11D2E] uppercase">
+                              {product.category}
+                            </span>
+
+                            {/* Name */}
+                            <Link href={productHref(product.slug)} className="hover:text-[#E11D2E] transition-colors">
+                              <h3 className="mt-1 line-clamp-2 break-words font-display text-[0.9375rem] font-normal uppercase leading-snug tracking-wide text-white">
+                                {product.name}
+                              </h3>
+                            </Link>
+
+                            {/* Description */}
+                            <p className="mt-1 line-clamp-2 break-words font-sans text-xs leading-relaxed text-slate-400">
+                              {product.description}
+                            </p>
+                            {product.price && (
+                              <p className="mt-1.5 font-display text-sm tracking-wide text-white">{product.price}</p>
+                            )}
+
+                            {/* Action Buttons */}
+                            <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
+                              <Link
+                                href={productHref(product.slug)}
+                                className="inline-flex items-center justify-center rounded-md border border-white/10 bg-slate-950/40 py-2 font-display text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-300 transition-all hover:border-[#E11D2E] hover:text-white hover:bg-slate-900"
+                              >
+                                Details
+                              </Link>
+                              <a
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#E11D2E]/10 border border-[#E11D2E]/20 py-2 font-display text-[0.6875rem] font-semibold uppercase tracking-wider text-[#E11D2E] transition-all hover:bg-[#E11D2E] hover:text-white"
+                              >
+                                <MessageCircle className="h-3 w-3" aria-hidden="true" />
+                                Ask
+                              </a>
+                            </div>
+                          </div>
                         </div>
-                      </div>
+                      </Reveal>
                     </div>
-                  </Reveal>
-                )
-              })}
-            </div>
+                  )
+                })}
+              </div>
+              <Pagination
+                label="Product pages"
+                page={page}
+                pageSize={view.size}
+                total={filteredProducts.length}
+                onPage={(next) => turnTo(next)}
+                onPageSize={(size) => turnTo(1, size)}
+              />
+            </>
           )}
         </div>
       </section>
 
       {/* Look for Something Specific section */}
       <section className="relative py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mx-auto max-w-4xl rounded-2xl border border-white/5 bg-slate-900/60 p-8 text-center sm:p-10">
               <h2 className="font-display text-2xl font-normal uppercase tracking-wider text-white sm:text-3xl">

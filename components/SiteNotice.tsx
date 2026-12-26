@@ -18,7 +18,7 @@ export function SiteNotice() {
       aria-label="Site notice"
       className="bg-[#E11D2E] text-white"
     >
-      <div className="mx-auto flex max-w-7xl items-start gap-2 px-4 py-2 sm:items-center sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-page items-start gap-2 px-4 py-2 sm:items-center sm:px-6 lg:px-8">
         <Wrench className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0" aria-hidden="true" />
         <p className="flex-1 font-sans text-xs leading-snug sm:text-center sm:text-sm">
           <span className="font-semibold">{SITE_NOTICE.message}</span>{' '}

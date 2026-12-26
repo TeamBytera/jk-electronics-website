@@ -12,7 +12,7 @@ export function Logo({ className = '' }: { className?: string }) {
         <span className="font-display text-[clamp(1rem,5.4vw,1.25rem)] font-normal uppercase tracking-wider text-white leading-none sm:text-2xl">
           Electronics
         </span>
-        <span className="mt-1 whitespace-nowrap font-sans max-[359px]:hidden text-[8px] font-bold uppercase tracking-[0.12em] text-[#E11D2E] leading-none sm:text-[10px] sm:tracking-[0.16em]">
+        <span className="mt-1 whitespace-nowrap font-sans max-[359px]:hidden text-[0.5rem] font-bold uppercase tracking-[0.12em] text-[#E11D2E] leading-none sm:text-[0.625rem] sm:tracking-[0.16em]">
           Auto Lighting & Sound
         </span>
       </div>

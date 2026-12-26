@@ -23,8 +23,9 @@ import { Turnstile } from './Turnstile'
 import { DateCalendar } from './DateCalendar'
 import { JKSpinner } from './JKSpinner'
 import { NO_VEHICLE, toVehicle, VehicleFields } from './VehicleFields'
+import { VideoPicker, type PickedVideo } from './VideoPicker'
+import { BookingUploads, useBookingUploads } from './BookingUploads'
 import { PhotoPicker, type PickedPhoto } from './PhotoPicker'
-import { PhotoUploads, usePhotoUploads } from './PhotoUploads'
 
 // How far ahead the calendar opens. The API enforces the real limit
 // (max_days_ahead setting, 30 by default) and marks later slots TOO_FAR.
@@ -121,8 +122,11 @@ export function Booking() {
   const [vehicle, setVehicle] = useState(NO_VEHICLE)
   const [issue, setIssue] = useState('')
   const [photos, setPhotos] = useState<PickedPhoto[]>([])
-  const [preparing, setPreparing] = useState(false)
-  const uploads = usePhotoUploads()
+  const [video, setVideo] = useState<PickedVideo | null>(null)
+  const [preparingPhotos, setPreparingPhotos] = useState(false)
+  const [checkingVideo, setCheckingVideo] = useState(false)
+  const preparing = preparingPhotos || checkingVideo
+  const uploads = useBookingUploads()
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -224,8 +228,8 @@ export function Booking() {
     try {
       const created = await createBooking({ ...details, turnstileToken: token })
       setDone(created)
-      // The booking is safe from here on, whatever happens to the photos.
-      if (photos.length > 0) uploads.start(photos, created)
+      // The booking is safe from here on, whatever happens to the photos and video.
+      if (photos.length > 0 || video) uploads.start(photos, video, created)
     } catch (err) {
       const be = err instanceof BookingError ? err : new BookingError(0, 'Something went wrong. Please try again.')
       setError(be)
@@ -262,7 +266,7 @@ export function Booking() {
           within shop hours. Keep your reference handy if you contact us.
         </p>
         </div>
-        <PhotoUploads items={uploads.items} reference={done.reference} onRetry={() => uploads.retry(done)} />
+        <BookingUploads items={uploads.items} reference={done.reference} onRetry={() => uploads.retry(done)} />
         <ContactButtons />
       </div>
     )
@@ -393,7 +397,11 @@ export function Booking() {
             </span>
             {errText('issue')}
           </div>
-          <PhotoPicker photos={photos} onChange={setPhotos} onBusy={setPreparing} disabled={submitting} />
+          <PhotoPicker photos={photos} onChange={setPhotos} onBusy={setPreparingPhotos} disabled={submitting} />
+          <VideoPicker video={video} onChange={setVideo} onBusy={setCheckingVideo} disabled={submitting} />
+          <p className="font-sans text-xs leading-relaxed text-slate-400">
+            Photos and videos are seen only by the shop and deleted after 120 days. Please avoid showing faces or documents.
+          </p>
         </div>
       </section>
 

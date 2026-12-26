@@ -89,7 +89,8 @@ export const TEL_LINK = `tel:${BUSINESS.phoneCall}`
 export const MAIL_LINK = `mailto:${BUSINESS.email}`
 
 export const IMAGES = {
-  hero: '/images/hero-scene.webp',
+  hero: '/images/hero-scene-1920.webp',
+  heroLight: '/images/hero-scene-light-1920.webp',
   taillight: '/images/taillight.png',
   bulbs: '/images/bulbs.png',
   projector: '/images/projector.png',
@@ -99,12 +100,12 @@ export const IMAGES = {
   horns: '/images/horns.png',
   foglamps: '/images/foglamps.png',
   tiktokIcon: '/images/icons8-tiktok-48.png',
-  service1: '/images/services/services1.jpeg',
-  service2: '/images/services/services2.jpeg',
-  service3: '/images/services/services3.jpeg',
-  service4: '/images/services/services4.jpeg',
-  service5: '/images/services/services5.jpeg',
-  service6: '/images/services/services6.jpeg',
+  service1: '/images/services/headlight-bulb-replacement.webp',
+  service2: '/images/services/led-projector-upgrade.webp',
+  service3: '/images/services/drl-custom-headlight.webp',
+  service4: '/images/services/horn-installation.webp',
+  service5: '/images/services/fog-lamp-fitting.webp',
+  service6: '/images/services/spoiler-tail-light-repair.webp',
   before: '/images/before and after/before.jpeg',
   after: '/images/before and after/after.jpeg'
 }
@@ -114,42 +115,42 @@ export const SERVICES: Service[] = [
     title: 'HEADLIGHT BULB REPLACEMENT',
     description: 'Genuine Philips & premium bulb replacements for crisp, road-legal brightness. Same-day fitting for most vehicles.',
     image: IMAGES.service1,
-    imageAlt: 'M8 Pro LED headlight kit held in front of a white Toyota with its headlights on',
+    imageAlt: 'Technician holding a new headlight bulb beside the open bonnet of a white car',
     icon: Lightbulb
   },
   {
     title: 'LED / PROJECTOR UPGRADES',
     description: 'High-power LED conversion kits and projector retrofits that transform night visibility and give your car a sharp modern look.',
     image: IMAGES.service2,
-    imageAlt: 'M8 Pro LED headlight kit held in front of a red hatchback outside the shop',
+    imageAlt: 'Technician checking a lit LED projector headlight on a dark grey car',
     icon: Zap
   },
   {
     title: 'DRL & CUSTOM HEADLIGHT DESIGN',
     description: 'Daytime running lights, angel eyes and fully custom headlight styling built to make your ride stand out.',
     image: IMAGES.service3,
-    imageAlt: 'LED bulb held beside the headlight of a yellow car with its bumper removed',
+    imageAlt: 'Technician fitting a daytime running light strip to a headlight with a glowing halo ring',
     icon: Sparkles
   },
   {
     title: 'HORN UPGRADES & INSTALLATION',
     description: 'Loud, reliable dual-tone and air horn systems professionally wired and mounted for a commanding presence.',
     image: IMAGES.service4,
-    imageAlt: 'M8 Pro LED headlight kit held in front of a white van',
+    imageAlt: 'Technician tightening two red horns in front of a car radiator',
     icon: Volume2
   },
   {
     title: 'FOG LAMP REPAIR & FITTING',
     description: 'Fog lamp repairs, replacements and new installs for safer driving through rain, mist and low-light roads.',
     image: IMAGES.service5,
-    imageAlt: 'LED bulb and driver held beside the open bonnet of a white van',
+    imageAlt: 'Technician fitting a lit fog lamp in the front bumper of a silver SUV',
     icon: Car
   },
   {
     title: 'SPOILER & TAIL LIGHT REPAIR',
     description: 'Spoiler light and all-vehicle tail light diagnosis, repair and custom LED upgrades with a clean OEM finish.',
     image: IMAGES.service6,
-    imageAlt: 'New LED bulb and old halogen bulb held beside a white car headlight',
+    imageAlt: 'Technician fitting a red LED tail light to a white hatchback',
     icon: Wrench
   }
 ]

@@ -6,3 +6,7 @@ export const SITE_NOTICE = {
   // Shown after the message. The WhatsApp link and phone number come from data/site.ts.
   fallback: 'Until then, book',
 }
+
+// Space above the content of every inner page. The header is fixed, so this has
+// to clear it, and the notice too while that is on.
+export const PAGE_TOP = SITE_NOTICE.enabled ? 'pt-44 sm:pt-36' : 'pt-24'

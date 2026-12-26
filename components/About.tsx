@@ -60,6 +60,7 @@ export function About() {
   return (
     <div className="relative min-h-screen bg-slate-950">
       <PageHeader
+        crumb="About"
         eyebrow="About Us"
         title="Your Local Lighting & Sound Specialists"
         subtitle="At JK Electronics we've spent years perfecting automotive lighting, custom mods and electrical work for drivers across Nugegoda."
@@ -67,16 +68,15 @@ export function About() {
       />
 
       {/* Intro Section */}
-      <section className="relative overflow-hidden bg-slate-950 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <section className="relative overflow-hidden bg-slate-950 pb-20 sm:pb-24">
+        <div className="mx-auto grid max-w-page items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900">
               <img
                 src={IMAGES.carAbout}
                 alt="Inside the JK Electronics workshop"
-                className="w-full object-cover opacity-80"
+                className="w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -89,7 +89,8 @@ export function About() {
             </h2>
             <div className="mt-6 space-y-5 font-sans text-base leading-relaxed text-slate-300">
               <p>
-                {BUSINESS.name} started with a simple goal — help drivers see
+                {BUSINESS.name}{' '}
+                started with a simple goal — help drivers see
                 the road clearly and give their vehicles a bold, standout look.
                 Today we&apos;re a full automotive lighting, sound and electrical
                 shop trusted by the local community.
@@ -118,7 +119,7 @@ export function About() {
           <div className="absolute -left-10 top-0 h-full w-40 -skew-x-12 bg-white" />
           <div className="absolute left-32 top-0 h-full w-24 -skew-x-12 bg-white/50" />
         </div>
-        <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="relative mx-auto grid max-w-page grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
           {STATS.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.08} className="text-center">
               <p className="font-display text-5xl font-normal text-white sm:text-6xl">
@@ -134,7 +135,7 @@ export function About() {
 
       {/* Values Section */}
       <section className="bg-slate-950 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Why Choose Us"
             title="Trust, Quality & Craftsmanship"

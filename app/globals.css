@@ -46,6 +46,10 @@
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Oswald', sans-serif;
 
+  /* Width of the page content (max-w-page): 1280px on laptops, about 84% of the
+     window on large monitors, and capped so ultrawide screens stay readable. */
+  --container-page: max(80rem, min(84vw, 100rem));
+
   /* Border Radius */
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -112,6 +116,13 @@
   html {
     scroll-behavior: smooth;
     @apply font-sans;
+    /* Large monitors: text, spacing and controls grow with the window, because
+       Tailwind sizes are in rem. Starts above 1536px, so phones and laptops are
+       unchanged: about 18px at 1920 and 22px at 2560. The height limit stops
+       ultrawide or short windows from growing too much. */
+    @media (min-width: 96rem) {
+      font-size: clamp(100%, 100% + (min(100vw, 200vh) - 96rem) * 0.0055, 175%);
+    }
   }
 
   body {
@@ -125,10 +136,12 @@
     @apply bg-background text-foreground;
   }
 
-  /* Selection Color (Red Highlight) */
+  /* Selected text: white on brand red, in both themes. Fixed colours on
+     purpose: --primary is an oklch() value, so hsl(var(--primary)) is invalid
+     and leaves no highlight, and --color-white turns dark in light mode. */
   ::selection {
-    background-color: hsl(var(--primary) / 0.85);
-    color: hsl(var(--primary-foreground));
+    background-color: #e11d2e;
+    color: #fff;
   }
 
   /* Subtle Automotive-themed Scrollbar */

@@ -31,7 +31,7 @@ export function Navbar() {
       }`}
     >
       <SiteNotice />
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 min-[380px]:px-4 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex max-w-page items-center justify-between gap-3 px-3 py-3 min-[380px]:px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="JK Electronics home" onClick={() => setOpen(false)} className="min-w-0">
           <Logo />
         </Link>
@@ -44,7 +44,7 @@ export function Navbar() {
               <li key={link.to}>
                 <Link
                   href={link.to}
-                  className={`relative rounded-md px-4 py-2 font-sans text-[15px] font-semibold tracking-wide transition-colors ${
+                  className={`relative rounded-md px-4 py-2 font-sans text-[0.9375rem] font-semibold tracking-wide transition-colors ${
                     isActive ? 'text-white' : 'text-slate-300 hover:text-white'
                   }`}
                 >

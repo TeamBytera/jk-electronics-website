@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { ImagePlus, X } from 'lucide-react'
-import { MAX_PHOTOS, PhotoError, shrinkPhoto } from '@/lib/photos'
+import { MAX_ORIGINAL_BYTES, MAX_PHOTOS, PhotoError, shrinkPhoto } from '@/lib/photos'
 import { JKSpinner } from './JKSpinner'
 
 export type PickedPhoto = { id: string; name: string; blob: Blob; preview: string }
@@ -109,7 +109,7 @@ export function PhotoPicker({
         {error}
       </p>
       <p id="photos-help" className="mt-2 font-sans text-xs leading-relaxed text-slate-400">
-        Seen only by the shop and deleted after 120 days. Please avoid showing faces or documents.
+        JPG or PNG, up to {MAX_ORIGINAL_BYTES / 1024 / 1024} MB each.
       </p>
     </div>
   )

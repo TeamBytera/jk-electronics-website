@@ -20,6 +20,18 @@ import styles from './HomeHero.module.css'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
 
+const HERO_ALT =
+  'White car with bright LED headlights, a headlight and a tail light being repaired, and Philips headlight bulbs'
+
+// Each hero photo comes in these widths (hero-scene-960.webp and so on), so
+// phones get a small file and large or high-density screens a sharp one.
+const HERO_WIDTHS = [960, 1280, 1920, 2560, 3600]
+const heroSrcSet = (src: string) =>
+  HERO_WIDTHS.map((w) => `${src.replace('-1920.webp', `-${w}.webp`)} ${w}w`).join(', ')
+// How wide the whole photo is drawn, cropped parts included. Keep in step with
+// HomeHero.module.css.
+const HERO_SIZES = '(min-width: 96rem) 92vw, (min-width: 80rem) max(48vw, 165vh), 100vw'
+
 const TRUST = [
   {
     icon: Award,
@@ -59,14 +71,29 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
       {/* ── Hero Section ─────────────────────────────────────────── */}
       <section className="relative flex min-h-screen items-center overflow-hidden bg-slate-950">
         <div className={styles.scene}>
+          {/* One photo per theme; CSS shows the matching one. Lazy, so the
+              browser never downloads the hidden one. */}
           <img
+            sizes={HERO_SIZES}
+            srcSet={heroSrcSet(IMAGES.hero)}
             src={IMAGES.hero}
-            alt="White car with bright LED headlights, a headlight and a tail light being repaired, and Philips headlight bulbs"
+            alt={HERO_ALT}
+            className={styles.darkPhoto}
+            loading="lazy"
+            fetchPriority="high"
+          />
+          <img
+            sizes={HERO_SIZES}
+            srcSet={heroSrcSet(IMAGES.heroLight)}
+            src={IMAGES.heroLight}
+            alt={HERO_ALT}
+            className={styles.lightPhoto}
+            loading="lazy"
             fetchPriority="high"
           />
         </div>
 
-        <div className={`relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 ${styles.content}`}>
+        <div className={`relative mx-auto w-full max-w-page px-4 pb-20 sm:px-6 lg:px-8 ${styles.content}`}>
           <div className="max-w-2xl">
             <motion.span
               initial={{
@@ -145,7 +172,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-slate-900 px-[26px] py-[14px] font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-white hover:text-slate-900"
+                className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white bg-slate-900 px-[calc(1.75rem-2px)] py-[calc(1rem-2px)] font-sans text-sm font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.03] hover:bg-white hover:text-slate-900"
               >
                 View Services
               </Link>
@@ -182,7 +209,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* ── Key Services ─────────────────────────────────── */}
       <section className="bg-slate-950 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="What We Do"
             title="Built for Headlights, Horns & Custom Mods"
@@ -199,7 +226,6 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
                       alt={service.imageAlt}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent" />
                     <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[#E11D2E] text-white shadow-[0_0_15px_rgba(225,29,46,0.6)]">
                       <service.icon className="h-6 w-6" />
                     </div>
@@ -231,7 +257,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* ── Featured Products ────────────────────────────── */}
       <section className="border-y border-white/10 bg-slate-900 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="In Store Now"
             title="Featured Products"
@@ -336,7 +362,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
 
       {/* ── Specialized Services & Capabilities Tags Section (SEO & Scope) ── */}
       <section className="border-t border-white/5 bg-slate-950 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center">
               <span className="font-display text-xs font-bold uppercase tracking-widest text-[#E11D2E]">

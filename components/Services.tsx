@@ -13,6 +13,7 @@ export function Services() {
     <div className="relative min-h-screen bg-slate-950 pb-20">
       {/* Services Header */}
       <PageHeader
+        crumb="Services"
         eyebrow="OUR SERVICES"
         title="LIGHTING, SOUND & ELECTRICAL EXPERTS"
         subtitle="Everything from headlight restoration to custom LED builds and horn upgrades — done right the first time."
@@ -20,8 +21,8 @@ export function Services() {
       />
 
       {/* Services List Section */}
-      <section className="relative py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative pb-20 sm:pb-24">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           <div className="space-y-24 sm:space-y-32">
             {SERVICES.map((service, i) => {
               const isEven = i % 2 === 0
@@ -47,9 +48,8 @@ export function Services() {
                         <img
                           src={service.image}
                           alt={service.imageAlt}
-                          className="h-full w-full object-cover opacity-90 transition-transform duration-500 hover:scale-103"
+                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-103"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
                       </div>
                     </Reveal>
                   </div>
@@ -97,7 +97,7 @@ export function Services() {
 
       {/* Before & After Section */}
       <section className="relative border-t border-white/5 bg-slate-950 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center">
             <Reveal>
@@ -124,7 +124,7 @@ export function Services() {
                   className="h-full w-full object-cover brightness-[0.45] contrast-[0.8] grayscale opacity-70 transition-transform duration-500 group-hover:scale-102"
                 />
                 {/* Badge */}
-                <div className="absolute left-4 top-4 rounded border border-white/10 bg-slate-950/80 px-2.5 py-1 font-sans text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="absolute left-4 top-4 rounded border border-white/10 bg-slate-950/80 px-2.5 py-1 font-sans text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400">
                   Before
                 </div>
               </div>
@@ -139,7 +139,7 @@ export function Services() {
                   className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-102"
                 />
                 {/* Badge */}
-                <div className="absolute left-4 top-4 rounded bg-[#E11D2E] px-2.5 py-1 font-sans text-[11px] font-bold uppercase tracking-wider text-white shadow-[0_0_10px_rgba(225,29,46,0.5)]">
+                <div className="absolute left-4 top-4 rounded bg-[#E11D2E] px-2.5 py-1 font-sans text-[0.6875rem] font-bold uppercase tracking-wider text-white shadow-[0_0_10px_rgba(225,29,46,0.5)]">
                   After
                 </div>
               </div>

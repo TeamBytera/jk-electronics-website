@@ -22,7 +22,7 @@ import {
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-slate-900 font-sans">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div className="mx-auto grid max-w-page gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
         {/* About column */}
         <div className="lg:col-span-1">
           <Logo />
@@ -163,7 +163,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-5 bg-slate-950/40">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 text-center text-xs text-slate-500 sm:flex-row sm:justify-between sm:px-6 sm:text-left lg:px-8">
+        <div className="mx-auto flex max-w-page flex-col items-center gap-2 px-4 text-center text-xs text-slate-500 sm:flex-row sm:justify-between sm:px-6 sm:text-left lg:px-8">
           <p>
             © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved. · We accept Koko &amp; Mintpay
           </p>

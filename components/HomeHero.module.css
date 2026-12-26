@@ -1,8 +1,8 @@
 /* The photo behind the home page headline. It sits beside the text (above it on
-   phones and tablets) rather than under it, so it can show at full brightness
-   while the text stays readable. In dark mode its edges fade into the page. In
-   light mode a dark photo fading into white looks smudged, so it keeps clean
-   edges there. */
+   phones and tablets) rather than under it, so it can stay clear while
+   the text stays readable. A slight veil in the page colour softens it, a little
+   stronger on the side nearest the headline. Its edges fade into the page. Each
+   theme has its own photo, dark or light, so the fade matches the page colour. */
 .scene {
   position: absolute;
   inset: 4rem 0 auto;
@@ -10,6 +10,18 @@
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--veil-direction, to top),
+    color-mix(in srgb, var(--color-slate-950) var(--veil-edge, 40%), transparent),
+    color-mix(in srgb, var(--color-slate-950) var(--veil, 20%), transparent) 40%
+  );
+  pointer-events: none;
 }
 
 .scene img {
@@ -23,19 +35,30 @@
   padding-top: 15rem;
 }
 
+.scene .lightPhoto {
+  display: none;
+}
+
+/* The light photo is already pale, so it needs almost no veil, and a shorter
+   fade at the bottom keeps the front of the car clear. */
 :global(:root[data-theme="light"]) .scene {
-  height: 10rem;
-  -webkit-mask-image: none;
-  mask-image: none;
+  --veil-edge: 12%;
+  --veil: 0%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent);
+}
+
+:global(:root[data-theme="light"]) .scene .darkPhoto {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .scene .lightPhoto {
+  display: block;
 }
 
 @media (min-width: 48rem) {
   .scene {
     height: 24rem;
-  }
-
-  :global(:root[data-theme="light"]) .scene {
-    height: 22rem;
   }
 
   .content {
@@ -45,6 +68,7 @@
 
 @media (min-width: 80rem) {
   .scene {
+    --veil-direction: to right;
     inset: 0 0 0 52%;
     height: auto;
     -webkit-mask-image:
@@ -58,9 +82,12 @@
   }
 
   :global(:root[data-theme="light"]) .scene {
-    inset: 5.5rem 0 3rem 55%;
-    height: auto;
-    border-radius: 1.25rem 0 0 1.25rem;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 14%),
+      linear-gradient(to bottom, transparent 3.5rem, #000 8rem, #000 93%, transparent);
+    mask-image:
+      linear-gradient(to right, transparent, #000 14%),
+      linear-gradient(to bottom, transparent 3.5rem, #000 8rem, #000 93%, transparent);
   }
 
   .scene img {
@@ -69,5 +96,15 @@
 
   .content {
     padding-top: 8rem;
+  }
+}
+
+/* Monitors: zoom the photo just enough to end after the car, so the bulbs beside
+   it are not cut in half at the screen edge. Wider windows have room for them. */
+@media (min-width: 96rem) and (max-aspect-ratio: 43/20) {
+  .scene img {
+    width: 190%;
+    max-width: none;
+    object-position: 0% 90%;
   }
 }
