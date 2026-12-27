@@ -19,6 +19,9 @@ const DEFAULT_PAGE_SIZE = 12
 
 type View = PriceView & { category: string; search: string; size: number; page: number }
 
+/** Everything "Clear filters" resets. The page size stays. */
+const NO_FILTERS = { ...NO_PRICE_VIEW, category: 'ALL', search: '' }
+
 const priceField =
   'h-10 rounded-md border border-white/10 bg-slate-900/50 px-3 font-sans text-sm text-slate-200 placeholder-slate-500 outline-none transition-colors focus:border-[#E11D2E]/50 focus:ring-1 focus:ring-[#E11D2E]/30'
 
@@ -48,7 +51,7 @@ function AddressWatcher({ onChange }: { onChange: () => void }) {
 }
 
 export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
-  const [view, setView] = useState<View>({ ...NO_PRICE_VIEW, category: 'ALL', search: '', size: DEFAULT_PAGE_SIZE, page: 1 })
+  const [view, setView] = useState<View>({ ...NO_FILTERS, size: DEFAULT_PAGE_SIZE, page: 1 })
   const listTop = useRef<HTMLElement>(null)
   const followAddress = useCallback(() => {
     rememberProductList()
@@ -88,6 +91,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
   })
   const filteredProducts = applyPrice(matchingProducts, view)
   const hasRange = view.min !== '' || view.max !== ''
+  const isFiltered = hasRange || view.sort !== '' || view.category !== 'ALL' || view.search !== ''
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / view.size))
   const page = Math.min(view.page, totalPages)
@@ -197,13 +201,13 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                 ))}
               </div>
             </fieldset>
-            {(hasRange || view.sort !== '') && (
+            {isFiltered && (
               <button
                 type="button"
-                onClick={() => show(NO_PRICE_VIEW)}
+                onClick={() => show(NO_FILTERS)}
                 className="h-10 font-sans text-sm text-slate-300 underline underline-offset-4 transition-colors hover:text-white"
               >
-                Clear price options
+                Clear filters
               </button>
             )}
           </div>
