@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, MessageCircle, ArrowLeft, CheckCircle2, AlertTriangle, HelpCircle, ImageOff } from 'lucide-react'
 import { Breadcrumbs } from './Breadcrumbs'
+import { ProductPrice } from './ProductPrice'
 import { useProductListAddress } from '@/lib/list-address'
 import type { CatalogProduct } from '@/lib/products-api'
 import { whatsappTo } from '@/lib/whatsapp'
@@ -163,9 +164,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
               {/* Descriptions */}
               <div className="mt-6 space-y-4 text-slate-400 text-sm leading-relaxed sm:text-base">
                 <p>{product.description}</p>
-                {product.price && (
-                  <p className="font-display text-2xl tracking-wider text-white">{product.price}</p>
-                )}
+                <ProductPrice product={product} className="font-display text-2xl tracking-wider" />
                 {product.descriptionHtml && (
                   // Safe to insert: the API keeps only a few formatting tags, without attributes.
                   <div
@@ -199,7 +198,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                     Select Bulb / Fitment Model
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Click on a model to inspect its current store availability:
+                    Click on a model to see its price and availability:
                   </p>
 
                   <div className="mt-3 flex flex-wrap gap-2.5">
@@ -228,6 +227,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                         <p className="text-sm font-semibold text-white mt-0.5">
                           {selectedModel.name}
                         </p>
+                        <ProductPrice product={selectedModel} className="mt-1 font-display text-lg tracking-wide" />
                       </div>
                       <div className="flex flex-col items-end">
                         <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500 mb-1">

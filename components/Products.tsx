@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation'
 import { ImageOff, Loader2, MessageCircle, Search } from 'lucide-react'
 import { PageHeader } from './PageHeader'
 import { Pagination, readPageSize } from './Pagination'
+import { ProductPrice } from './ProductPrice'
 import { Reveal } from './ui/Reveal'
 import { IMAGES, WHATSAPP_LINK } from '@/data/site'
 import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
@@ -239,9 +240,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                             <p className="mt-1 line-clamp-2 break-words font-sans text-xs leading-relaxed text-slate-400">
                               {product.description}
                             </p>
-                            {product.price && (
-                              <p className="mt-1.5 font-display text-sm tracking-wide text-white">{product.price}</p>
-                            )}
+                            <ProductPrice product={product} className="mt-1.5 font-display text-sm tracking-wide" />
 
                             {/* Action Buttons */}
                             <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
