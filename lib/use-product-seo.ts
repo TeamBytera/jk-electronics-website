@@ -22,9 +22,11 @@ function productJsonLd(product: CatalogProduct, url: string) {
     url,
   }
   const pay = product.saleLkr ?? product.priceLkr
+  // Models can share one price and still have their own discounts.
+  const ownDiscounts = product.saleLkr === null && (product.models ?? []).some((m) => m.salePrice !== null)
   // One offer for the product, or one for each model that has a price.
   const offers =
-    pay !== null
+    pay !== null && !ownDiscounts
       ? { ...shared, price: pay }
       : (product.models ?? [])
           .filter((m) => m.payLkr !== null)
