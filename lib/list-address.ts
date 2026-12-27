@@ -6,7 +6,7 @@ const PATH = '/products'
 const KEY = 'jk-list:/products'
 const subscribe = () => () => undefined
 
-/** Keeps the category, search and page now in the product list's address, for the way back from a product. Per browser tab. */
+/** Keeps the category, search, price options and page now in the product list's address, for the way back from a product. Per browser tab. */
 export function rememberProductList() {
   // Ignores a call that arrives when the address has already moved on.
   if (window.location.pathname.replace(/\/$/, '') !== PATH) return
