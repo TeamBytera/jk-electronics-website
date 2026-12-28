@@ -28,7 +28,7 @@ const STATS = [
     label: 'Genuine Parts',
   },
   {
-    value: '4.9★',
+    value: '5★',
     label: 'Customer Rating',
   },
 ]

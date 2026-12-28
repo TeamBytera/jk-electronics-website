@@ -22,6 +22,8 @@ export type ApiProductCard = {
   priceByModel?: boolean
   /** What the customer pays while the item is on sale; null when it is not. */
   salePriceLkr: number | null
+  /** What the customer pays, for each priced model too. An API from before price sorting does not send it. */
+  pricesToPayLkr?: number[]
   image: ApiImage | null
 }
 
@@ -47,6 +49,8 @@ export type CatalogProduct = {
   /** Null when it is not on sale. */
   salePrice: string | null
   saleLkr: number | null
+  /** What the customer pays after the discount, one for each different model price, lowest first. Empty when there is no price. */
+  pricesToPay: number[]
   image: string | null
   imageAlt: string
   additionalImages?: { src: string; alt: string }[]
@@ -70,6 +74,7 @@ export const imageSrc = (url: string) => `${API_BASE}${url}`
 export const productHref = productPath
 
 function fromCard(p: ApiProductCard): CatalogProduct {
+  const onePrice = p.salePriceLkr ?? p.priceMinLkr
   return {
     slug: p.slug,
     name: p.title,
@@ -82,6 +87,7 @@ function fromCard(p: ApiProductCard): CatalogProduct {
     // An API version from before discounts does not send it.
     salePrice: priceLabel(p.salePriceLkr),
     saleLkr: p.salePriceLkr ?? null,
+    pricesToPay: p.pricesToPayLkr ?? (onePrice === null ? [] : [onePrice]),
     image: p.image ? imageSrc(p.image.url) : null,
     imageAlt: p.image?.alt ?? p.title,
   }

@@ -10,19 +10,29 @@ import { ProductPrice } from './ProductPrice'
 import { Reveal } from './ui/Reveal'
 import { IMAGES, WHATSAPP_LINK } from '@/data/site'
 import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
+import { applyPrice, isRangeReversed, NO_PRICE_VIEW, PRICE_SORTS, readSort, wholeRupees, type PriceView } from '@/lib/product-filters'
 import { rememberProductList } from '@/lib/list-address'
 import { whatsappTo } from '@/lib/whatsapp'
 
 /** 4 columns x 3 rows on a laptop, 6 x 2 on a large monitor. */
 const DEFAULT_PAGE_SIZE = 12
 
-type View = { category: string; search: string; size: number; page: number }
+type View = PriceView & { category: string; search: string; size: number; page: number }
+
+/** Everything "Clear filters" resets. The page size stays. */
+const NO_FILTERS = { ...NO_PRICE_VIEW, category: 'ALL', search: '' }
+
+const priceField =
+  'h-10 rounded-md border border-white/10 bg-slate-900/50 px-3 font-sans text-sm text-slate-200 placeholder-slate-500 outline-none transition-colors focus:border-[#E11D2E]/50 focus:ring-1 focus:ring-[#E11D2E]/30'
 
 function readView(): View {
   const params = new URLSearchParams(window.location.search)
   return {
     category: params.get('category') ?? 'ALL',
     search: params.get('q') ?? '',
+    sort: readSort(params.get('sort')),
+    min: wholeRupees(params.get('min') ?? ''),
+    max: wholeRupees(params.get('max') ?? ''),
     size: readPageSize(params.get('size'), DEFAULT_PAGE_SIZE),
     page: Math.max(1, Math.floor(Number(params.get('page'))) || 1),
   }
@@ -41,7 +51,7 @@ function AddressWatcher({ onChange }: { onChange: () => void }) {
 }
 
 export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
-  const [view, setView] = useState<View>({ category: 'ALL', search: '', size: DEFAULT_PAGE_SIZE, page: 1 })
+  const [view, setView] = useState<View>({ ...NO_FILTERS, size: DEFAULT_PAGE_SIZE, page: 1 })
   const listTop = useRef<HTMLElement>(null)
   const followAddress = useCallback(() => {
     rememberProductList()
@@ -54,6 +64,9 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
     const params = new URLSearchParams()
     if (next.category !== 'ALL') params.set('category', next.category)
     if (next.search) params.set('q', next.search)
+    if (next.sort) params.set('sort', next.sort)
+    if (next.min) params.set('min', next.min)
+    if (next.max) params.set('max', next.max)
     if (next.size !== DEFAULT_PAGE_SIZE) params.set('size', String(next.size))
     if (next.page > 1) params.set('page', String(next.page))
     const query = params.toString()
@@ -68,7 +81,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
     ...(catalog.state === 'ready' ? catalog.data.categories : []),
   ]
 
-  const filteredProducts = products.filter((product) => {
+  const matchingProducts = products.filter((product) => {
     const matchesCategory =
       view.category === 'ALL' || product.categoryId === view.category
     const matchesSearch =
@@ -76,6 +89,9 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
       product.description.toLowerCase().includes(view.search.toLowerCase())
     return matchesCategory && matchesSearch
   })
+  const filteredProducts = applyPrice(matchingProducts, view)
+  const hasRange = view.min !== '' || view.max !== ''
+  const isFiltered = hasRange || view.sort !== '' || view.category !== 'ALL' || view.search !== ''
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / view.size))
   const page = Math.min(view.page, totalPages)
@@ -153,6 +169,55 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
               />
             </div>
           </div>
+
+          {/* Price sorting and range */}
+          <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4">
+            <label className="flex w-full flex-col gap-1.5 font-sans text-xs text-slate-400 sm:w-auto">
+              Sort by
+              <select value={view.sort} onChange={(e) => show({ sort: readSort(e.target.value) })} className={`${priceField} sm:w-52 [&>option]:bg-slate-900`}>
+                <option value="">Featured</option>
+                {PRICE_SORTS.map((s) => (
+                  <option key={s.value} value={s.value}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <fieldset className="w-full min-w-0 sm:w-auto">
+              <legend className="mb-1.5 font-sans text-xs text-slate-400">Price range (Rs.)</legend>
+              <div className="flex items-center gap-2">
+                {(['min', 'max'] as const).map((end) => (
+                  <input
+                    key={end}
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={view[end]}
+                    onChange={(e) => show({ [end]: wholeRupees(e.target.value) })}
+                    placeholder={end === 'min' ? 'From' : 'To'}
+                    aria-label={end === 'min' ? 'Lowest price in rupees' : 'Highest price in rupees'}
+                    className={`${priceField} w-full min-w-0 sm:w-28`}
+                  />
+                ))}
+              </div>
+            </fieldset>
+            {isFiltered && (
+              <button
+                type="button"
+                onClick={() => show(NO_FILTERS)}
+                className="h-10 font-sans text-sm text-slate-300 underline underline-offset-4 transition-colors hover:text-white"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+          {hasRange && (
+            <p className="mt-3 font-sans text-xs text-slate-400" role="status">
+              {isRangeReversed(view)
+                ? 'The From price is higher than the To price.'
+                : 'Products without a listed price are not shown while a price range is set.'}
+            </p>
+          )}
         </div>
       </section>
 
@@ -178,7 +243,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
                 No Products Found
               </h3>
               <p className="mt-2 font-sans text-sm text-slate-600">
-                Try adjusting your search query or category filters.
+                Try adjusting your search, category or price range.
               </p>
             </Reveal>
           ) : (
