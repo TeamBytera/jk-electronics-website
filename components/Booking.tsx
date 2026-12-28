@@ -21,6 +21,7 @@ import {
 } from '@/lib/booking-api'
 import { phoneProblem } from '@/lib/phone'
 import { Turnstile } from './Turnstile'
+import { CharCount } from './CharCount'
 import { DateCalendar } from './DateCalendar'
 import { JKSpinner } from './JKSpinner'
 import { NO_VEHICLE, toVehicle, VehicleFields } from './VehicleFields'
@@ -35,6 +36,8 @@ const DAYS_AHEAD = 30
 // The API has the same limits and checks them again.
 const ISSUE_MIN = 5
 const ISSUE_MAX = 500
+const NAME_MAX = 100
+const EMAIL_MAX = 254
 
 const SLOT_NOTE: Record<Slot['status'], string> = {
   AVAILABLE: '',
@@ -279,9 +282,9 @@ export function Booking() {
   const fields: Record<string, string | undefined> = { ...(gaps ?? error?.fields) }
   // Checked while typing, before anything is sent.
   if (!gaps && phone.trim()) fields.phone = phoneProblem(phone, phoneLeft) ?? undefined
-  const aria = (key: string) => ({
+  const aria = (key: string, hint?: string) => ({
     'aria-invalid': fields[key] ? true : undefined,
-    'aria-describedby': fields[key] ? `${key}-error` : undefined,
+    'aria-describedby': [fields[key] ? `${key}-error` : '', hint ?? ''].filter(Boolean).join(' ') || undefined,
   })
   const errText = (key: string) =>
     fields[key] ? (
@@ -395,12 +398,10 @@ export function Booking() {
                 value={issue}
                 onChange={(e) => setIssue(e.target.value)}
                 className={`${input} resize-y`}
-                {...aria('issue')}
+                {...aria('issue', 'issue-count')}
               />
             </label>
-            <span className="mt-1 block text-right font-sans text-xs text-slate-400">
-              {issue.length} / {ISSUE_MAX}
-            </span>
+            <CharCount id="issue-count" length={issue.length} max={ISSUE_MAX} />
             {errText('issue')}
           </div>
           <PhotoPicker photos={photos} onChange={setPhotos} onBusy={setPreparingPhotos} disabled={submitting} />
@@ -419,7 +420,8 @@ export function Booking() {
         <div className="mt-4 grid gap-4">
           <label className={label}>
             Name
-            <input required autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} className={input} {...aria('name')} />
+            <input required autoComplete="name" maxLength={NAME_MAX} value={name} onChange={(e) => setName(e.target.value)} className={input} {...aria('name', 'name-count')} />
+            <CharCount id="name-count" length={name.length} max={NAME_MAX} />
             {errText('name')}
           </label>
           <label className={label}>
@@ -458,12 +460,13 @@ export function Booking() {
               required
               type="email"
               autoComplete="email"
-              maxLength={254}
+              maxLength={EMAIL_MAX}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={input}
-              {...aria('email')}
+              {...aria('email', 'email-count')}
             />
+            <CharCount id="email-count" length={email.length} max={EMAIL_MAX} quiet />
             {errText('email')}
           </label>
           <p className="flex gap-2 font-sans text-xs leading-relaxed text-slate-400">

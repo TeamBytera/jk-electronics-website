@@ -3,6 +3,7 @@
 import { useMemo, type ReactNode } from 'react'
 import { FIRST_VEHICLE_YEAR, KINDS, MAKES, VEHICLES, type Kind } from '@/data/vehicles'
 import type { BookingRequest } from '@/lib/booking-api'
+import { CharCount } from './CharCount'
 import { SearchSelect, type Option } from './SearchSelect'
 
 const OTHER = '__other'
@@ -71,7 +72,7 @@ export function VehicleFields({
   latestYear: number
   labelClass: string
   inputClass: string
-  aria: (key: string) => Record<string, unknown>
+  aria: (key: string, hint?: string) => Record<string, unknown>
   errText: (key: string) => ReactNode
 }) {
   const years = useMemo(() => toOptions(Array.from({ length: latestYear - FIRST_VEHICLE_YEAR + 1 }, (_, i) => String(latestYear - i))), [latestYear])
@@ -80,19 +81,22 @@ export function VehicleFields({
   const models = useMemo(() => modelOptions(value.make), [value.make])
 
   const modelBox = (
-    <input
-      required
-      id={otherMake ? 'vehicle-model' : undefined}
-      autoFocus={otherModel}
-      aria-label="Type the model"
-      placeholder="Type the model"
-      autoComplete="off"
-      maxLength={MODEL_MAX}
-      value={value.modelText}
-      onChange={(e) => onChange({ ...value, modelText: e.target.value })}
-      className={inputClass}
-      {...aria('vehicle.model')}
-    />
+    <>
+      <input
+        required
+        id={otherMake ? 'vehicle-model' : undefined}
+        autoFocus={otherModel}
+        aria-label="Type the model"
+        placeholder="Type the model"
+        autoComplete="off"
+        maxLength={MODEL_MAX}
+        value={value.modelText}
+        onChange={(e) => onChange({ ...value, modelText: e.target.value })}
+        className={inputClass}
+        {...aria('vehicle.model', 'vehicle-model-count')}
+      />
+      <CharCount id="vehicle-model-count" length={value.modelText.length} max={MODEL_MAX} />
+    </>
   )
 
   return (
@@ -113,18 +117,21 @@ export function VehicleFields({
           aria={otherMake ? undefined : aria('vehicle.make')}
         />
         {otherMake && (
-          <input
-            required
-            autoFocus
-            aria-label="Type the brand"
-            placeholder="Type the brand"
-            autoComplete="off"
-            maxLength={MAKE_MAX}
-            value={value.makeText}
-            onChange={(e) => onChange({ ...value, makeText: e.target.value })}
-            className={inputClass}
-            {...aria('vehicle.make')}
-          />
+          <>
+            <input
+              required
+              autoFocus
+              aria-label="Type the brand"
+              placeholder="Type the brand"
+              autoComplete="off"
+              maxLength={MAKE_MAX}
+              value={value.makeText}
+              onChange={(e) => onChange({ ...value, makeText: e.target.value })}
+              className={inputClass}
+              {...aria('vehicle.make', 'vehicle-make-count')}
+            />
+            <CharCount id="vehicle-make-count" length={value.makeText.length} max={MAKE_MAX} />
+          </>
         )}
         {errText('vehicle.make')}
       </div>
