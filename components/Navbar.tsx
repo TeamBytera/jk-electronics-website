@@ -8,6 +8,7 @@ import { Menu, X, MessageCircle, CalendarCheck } from 'lucide-react'
 import { Logo } from './Logo'
 import { SiteNotice } from './SiteNotice'
 import { ThemeToggle } from './ThemeToggle'
+import { SantaSleigh } from './Christmas'
 import { NAV_LINKS, WHATSAPP_LINK } from '../data/site'
 
 export function Navbar() {
@@ -31,6 +32,7 @@ export function Navbar() {
       }`}
     >
       <SiteNotice />
+      <SantaSleigh hidden={scrolled || open} />
       <nav className="mx-auto flex max-w-page items-center justify-between gap-3 px-3 py-3 min-[380px]:px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="JK Electronics home" onClick={() => setOpen(false)} className="min-w-0">
           <Logo />
