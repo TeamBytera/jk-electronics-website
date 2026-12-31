@@ -1,7 +1,10 @@
 import type { CatalogProduct } from '@/lib/products-api'
 
 /** The price of a product or one of its models, or the old price struck through with the sale price in red. */
-export function ProductPrice({ product, className }: { product: Pick<CatalogProduct, 'price' | 'salePrice'>; className: string }) {
+export function ProductPrice({ product, className }: { product: Pick<CatalogProduct, 'price' | 'salePrice'> & Partial<Pick<CatalogProduct, 'priceState'>>; className: string }) {
+  // Keeps the space, so that the cards don't jump when the price arrives.
+  if (product.priceState === 'pending') return <p aria-hidden="true" className={className}>&nbsp;</p>
+  if (product.priceState === 'hidden') return <p className={`text-slate-300 ${className}`}>Contact us for price</p>
   if (!product.price) return null
   if (product.salePrice === null) return <p className={`text-white ${className}`}>{product.price}</p>
   return (

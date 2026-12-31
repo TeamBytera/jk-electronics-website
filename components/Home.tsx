@@ -14,7 +14,7 @@ import {
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
 import { SERVICES, IMAGES, WHATSAPP_LINK } from '../data/site'
-import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
+import { productHref, useCatalog, type CatalogSnapshot } from '@/lib/products-api'
 import { WhatsAppCTAButton } from './WhatsAppChat'
 import { NewYearGreeting } from './NewYear'
 import styles from './HomeHero.module.css'
@@ -54,7 +54,7 @@ const PAYMENT_IMAGES = [
   { src: '/images/card payment 2.png', alt: 'Card payments accepted' }
 ]
 
-export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
+export function Home({ snapshot }: { snapshot: CatalogSnapshot | null }) {
   const catalog = useCatalog(snapshot)
   // The first three in the owner's chosen order (sort order in the portal).
   const featuredProducts = catalog.state === 'ready' ? catalog.data.products.slice(0, 3) : []

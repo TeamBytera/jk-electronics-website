@@ -198,7 +198,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                     Select Bulb / Fitment Model
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Click on a model to see its price and availability:
+                    Click on a model to see its {product.priceState === 'hidden' ? '' : 'price and '}availability:
                   </p>
 
                   <div className="mt-3 flex flex-wrap gap-2.5">
