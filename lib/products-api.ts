@@ -24,6 +24,8 @@ export type ApiProductCard = {
   salePriceLkr: number | null
   /** What the customer pays, for each priced model too. An API from before price sorting does not send it. */
   pricesToPayLkr?: number[]
+  /** False when the shop chose not to show the price; the prices are then left out. An older API does not send it. */
+  showPrice?: boolean
   image: ApiImage | null
 }
 
@@ -51,6 +53,8 @@ export type CatalogProduct = {
   saleLkr: number | null
   /** What the customer pays after the discount, one for each different model price, lowest first. Empty when there is no price. */
   pricesToPay: number[]
+  /** "pending" until the live list has arrived; "hidden" when the shop wants to be asked for it. */
+  priceState: 'shown' | 'hidden' | 'pending'
   image: string | null
   imageAlt: string
   additionalImages?: { src: string; alt: string }[]
@@ -88,6 +92,7 @@ function fromCard(p: ApiProductCard): CatalogProduct {
     salePrice: priceLabel(p.salePriceLkr),
     saleLkr: p.salePriceLkr ?? null,
     pricesToPay: p.pricesToPayLkr ?? (onePrice === null ? [] : [onePrice]),
+    priceState: p.showPrice === false ? 'hidden' : 'shown',
     image: p.image ? imageSrc(p.image.url) : null,
     imageAlt: p.image?.alt ?? p.title,
   }
@@ -123,6 +128,9 @@ async function getJson<T>(path: string): Promise<T> {
 /** What GET /v1/public/products returns. */
 export type CatalogResponse = { categories: { id: string; name: string }[]; products: ApiProductCard[] }
 
+/** The same list without prices, as it is built into the HTML. */
+export type CatalogSnapshot = { categories: CatalogResponse['categories']; products: Omit<ApiProductCard, 'priceMinLkr' | 'priceByModel' | 'salePriceLkr' | 'pricesToPayLkr' | 'showPrice'>[] }
+
 export type Catalog = { categories: { id: string; name: string }[]; products: CatalogProduct[] }
 
 function toCatalog(r: CatalogResponse): Catalog {
@@ -132,10 +140,15 @@ function toCatalog(r: CatalogResponse): Catalog {
   return { categories: r.categories.filter((c) => used.has(c.id)), products }
 }
 
+function fromSnapshot({ categories, products }: CatalogSnapshot): Catalog {
+  const catalog = toCatalog({ categories, products: products.map((p) => ({ ...p, priceMinLkr: null, salePriceLkr: null })) })
+  return { ...catalog, products: catalog.products.map((p) => ({ ...p, priceState: 'pending' })) }
+}
+
 /** The live product list. Starts from the build-time snapshot, when there is one. */
-export function useCatalog(snapshot: CatalogResponse | null): Load<Catalog> {
+export function useCatalog(snapshot: CatalogSnapshot | null): Load<Catalog> {
   const [load, setLoad] = useState<Load<Catalog>>(() =>
-    snapshot ? { state: 'ready', data: toCatalog(snapshot) } : { state: 'loading' },
+    snapshot ? { state: 'ready', data: fromSnapshot(snapshot) } : { state: 'loading' },
   )
   useEffect(() => {
     let live = true

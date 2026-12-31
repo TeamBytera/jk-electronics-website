@@ -9,7 +9,7 @@ import { Pagination, readPageSize } from './Pagination'
 import { ProductPrice } from './ProductPrice'
 import { Reveal } from './ui/Reveal'
 import { IMAGES, WHATSAPP_LINK } from '@/data/site'
-import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
+import { productHref, useCatalog, type CatalogSnapshot } from '@/lib/products-api'
 import { applyPrice, isRangeReversed, NO_PRICE_VIEW, PRICE_SORTS, readSort, wholeRupees, type PriceView } from '@/lib/product-filters'
 import { rememberProductList } from '@/lib/list-address'
 import { whatsappTo } from '@/lib/whatsapp'
@@ -50,7 +50,7 @@ function AddressWatcher({ onChange }: { onChange: () => void }) {
   return null
 }
 
-export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
+export function Products({ snapshot }: { snapshot: CatalogSnapshot | null }) {
   const [view, setView] = useState<View>({ ...NO_FILTERS, size: DEFAULT_PAGE_SIZE, page: 1 })
   const listTop = useRef<HTMLElement>(null)
   const followAddress = useCallback(() => {
@@ -76,6 +76,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
 
   const catalog = useCatalog(snapshot)
   const products = catalog.state === 'ready' ? catalog.data.products : []
+  const pricesPending = products.some((p) => p.priceState === 'pending')
   const categories = [
     { id: 'ALL', name: 'All' },
     ...(catalog.state === 'ready' ? catalog.data.categories : []),
@@ -224,7 +225,7 @@ export function Products({ snapshot }: { snapshot: CatalogResponse | null }) {
       {/* Products Grid Section */}
       <section ref={listTop} className="scroll-mt-20 py-8">
         <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
-          {catalog.state === 'loading' ? (
+          {catalog.state === 'loading' || (pricesPending && (hasRange || view.sort !== '')) ? (
             <p className="flex items-center justify-center gap-2 py-20 font-sans text-sm text-slate-400" role="status">
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Loading products…
             </p>
