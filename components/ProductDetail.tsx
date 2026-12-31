@@ -153,7 +153,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
             <div>
               {/* Category tag */}
               <span className="font-display text-xs font-bold uppercase tracking-widest text-[#E11D2E]">
-                {"// "}{product.category}
+                {product.category}
               </span>
 
               {/* Title */}
