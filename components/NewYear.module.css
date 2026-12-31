@@ -1,0 +1,147 @@
+/* New Year greeting (components/NewYear.tsx). */
+
+/* ---------- Fireworks ---------- */
+
+/* Under the header (z 40), the WhatsApp button (z 40) and the welcome banner.
+   Every touch goes through to the page underneath. */
+.fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Home page greeting ---------- */
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.year {
+  flex: none;
+  height: 3.25rem;
+  width: auto;
+  overflow: visible;
+}
+
+.year path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The unlit fitting. Dark in both themes, so the light reads as light. */
+.housing {
+  stroke: #1e293b;
+  stroke-width: 10;
+}
+
+.tube,
+.core {
+  stroke-dasharray: 1;
+  animation: light-up 0.7s cubic-bezier(0.4, 0, 0.2, 1) calc(1.2s + var(--turn) * 0.35s) backwards;
+}
+
+.tube {
+  stroke: #ffb52e;
+  stroke-width: 5.5;
+  filter: drop-shadow(0 0 5px rgb(255 181 46 / 0.75));
+}
+
+.core {
+  stroke: #fff6dc;
+  stroke-width: 2;
+}
+
+/* The round start of a tube would show as a dot before it lights up. */
+@keyframes light-up {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-slate-300);
+}
+
+.words strong {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+}
+
+@media (min-width: 40rem) {
+  .greeting {
+    gap: 1.25rem;
+  }
+
+  .year {
+    height: 4rem;
+  }
+
+  .words {
+    font-size: 0.9375rem;
+  }
+
+  .words strong {
+    font-size: 1.75rem;
+  }
+}
+
+/* ---------- One line under the header, other pages ---------- */
+
+.line {
+  position: absolute;
+  inset: calc(100% - 0.25rem) 0 auto;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.06em;
+  color: var(--color-slate-200);
+  pointer-events: none;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.line b {
+  font-weight: 700;
+  color: #ffc24b;
+}
+
+:global([data-theme='light']) .line b {
+  color: #a15c00;
+}
+
+.lineHidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Less movement asked for: the greeting stays, already lit, with no fireworks. */
+@media (prefers-reduced-motion: reduce) {
+  .fireworks {
+    display: none;
+  }
+
+  .tube,
+  .core {
+    animation: none;
+  }
+}

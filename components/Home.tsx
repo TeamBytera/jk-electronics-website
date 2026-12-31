@@ -16,6 +16,7 @@ import { Reveal } from './ui/Reveal'
 import { SERVICES, IMAGES, WHATSAPP_LINK } from '../data/site'
 import { productHref, useCatalog, type CatalogResponse } from '@/lib/products-api'
 import { WhatsAppCTAButton } from './WhatsAppChat'
+import { NewYearGreeting } from './NewYear'
 import styles from './HomeHero.module.css'
 
 const FEATURED_SERVICES = SERVICES.slice(0, 3)
@@ -95,6 +96,7 @@ export function Home({ snapshot }: { snapshot: CatalogResponse | null }) {
 
         <div className={`relative mx-auto w-full max-w-page px-4 pb-20 sm:px-6 lg:px-8 ${styles.content}`}>
           <div className="max-w-2xl">
+            <NewYearGreeting />
             <motion.span
               initial={{
                 opacity: 0,

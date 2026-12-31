@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { PageLoader } from "@/components/PageLoader";
 import { FloatingWhatsAppButton } from "@/components/WhatsAppChat";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
-import { ChristmasSnow } from "@/components/Christmas";
+import { Fireworks } from "@/components/NewYear";
 import { INDEXABLE, jsonLd, pageMetadata, shopJsonLd } from "@/lib/seo";
 import { themeScript } from "@/lib/theme";
 
@@ -34,7 +34,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />
-        <ChristmasSnow />
+        <Fireworks />
         <FloatingWhatsAppButton />
         <WelcomeBanner />
       </body>
