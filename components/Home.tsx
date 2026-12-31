@@ -314,7 +314,7 @@ export function Home({ snapshot }: { snapshot: CatalogSnapshot | null }) {
         <Reveal>
           <div className="mb-6 text-center">
             <span className="font-display text-xs font-bold uppercase tracking-widest text-[#E11D2E]">
-              {"// "}Payment Options
+              Payment Options
             </span>
             <h2 className="mt-2 font-display text-3xl font-normal uppercase tracking-wider text-white sm:text-4xl">
               We Accept
@@ -368,7 +368,7 @@ export function Home({ snapshot }: { snapshot: CatalogSnapshot | null }) {
           <Reveal>
             <div className="text-center">
               <span className="font-display text-xs font-bold uppercase tracking-widest text-[#E11D2E]">
-                {"// "}Complete Capabilities
+                Complete Capabilities
               </span>
               <h2 className="mt-2 font-display text-3xl font-normal uppercase tracking-wider text-white sm:text-4xl">
                 OUR SPECIALIZED LIGHTING SERVICES
